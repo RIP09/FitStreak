@@ -23,161 +23,33 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
   }
 
-  let lang = read(K.lang, 'en') === 'hi' ? 'hi' : 'en';
+  const LANGS = (window.FS_I18N && window.FS_I18N.langs) || [{ code: 'en', label: 'English', native: 'English' }];
+  function isLang(code) { return LANGS.some(function (l) { return l.code === code; }); }
+  const storedLang = read(K.lang, 'en');
+  let lang = isLang(storedLang) ? storedLang : 'en';
+  function dict() { return (window.FS_I18N && window.FS_I18N.dict[lang]) || {}; }
+  function say() { return (window.FS_I18N && window.FS_I18N.say[lang]) || {}; }
+  function langNative() {
+    const hit = LANGS.filter(function (l) { return l.code === lang; })[0];
+    return hit ? hit.native : 'English';
+  }
   let easy = Boolean(read(K.easy, false));
 
   /* ---------------- translations ---------------- */
-  const HI = {
-    /* menu + shared chrome */
-    'Menu': 'मेन्यू',
-    'Home': 'होम',
-    'Dashboard': 'डैशबोर्ड',
-    'Esports log & titles': 'ईस्पोर्ट्स लॉग और गेम्स',
-    'Global activities': 'दुनिया भर की गतिविधियाँ',
-    'Customize activities': 'गतिविधियाँ बदलें',
-    'Guide & legal': 'गाइड और कानूनी जानकारी',
-    'Load demo data': 'डेमो डेटा डालें',
-    'Backup & export': 'बैकअप और एक्सपोर्ट',
-    'Clear all my data': 'मेरा सारा डेटा हटाएँ',
-    'Demo & data': 'डेमो और डेटा',
-    'Admin console': 'एडमिन कंसोल',
-    'Accessibility & help': 'सुविधा और मदद',
-    'Easy mode': 'आसान मोड',
-    'Language': 'भाषा',
-    'Help & how it works': 'मदद और कैसे काम करता है',
-    'Show me around': 'मुझे घुमाकर दिखाएँ',
-    'Close': 'बंद करें',
-    'Next': 'आगे',
-    'Back': 'पीछे',
-    'Skip': 'छोड़ें',
-    'Done': 'पूरा हुआ',
-    /* homepage */
-    'Track the movement that counts. Gaming has its own log.': 'जो हलचल मायने रखती है उसे दर्ज करें। गेमिंग का अपना अलग लॉग है।',
-    'Choose how to start': 'शुरू कैसे करें चुनें',
-    'Try it with demo data': 'डेमो डेटा से देखें',
-    'Load demo data & open': 'डेमो डेटा डालें और खोलें',
-    'Start with your own data': 'अपने डेटा से शुरू करें',
-    'Start fresh': 'खाली शुरू करें',
-    'What is inside': 'ऐप में क्या है',
-    'Log an entry': 'एंट्री जोड़ें',
-    'Saved history': 'सेव हुआ इतिहास',
-    'Edit and delete': 'बदलें और हटाएँ',
-    'Filter and search': 'छाँटें और खोजें',
-    'Goal and dashboard': 'लक्ष्य और डैशबोर्ड',
-    'Smart alerts': 'स्मार्ट अलर्ट',
-    'How esports works': 'ईस्पोर्ट्स कैसे काम करता है',
-    'Other screens': 'दूसरी स्क्रीन',
-    'Customize': 'बदलें',
-    'Open the app': 'ऐप खोलें',
-    'Open the esports directory': 'ईस्पोर्ट्स गेम्स देखें',
-    'Laptop dashboard': 'लैपटॉप डैशबोर्ड',
-    'Phone layout': 'फ़ोन लेआउट',
-    'Smart movement tracker for students': 'छात्रों के लिए स्मार्ट मूवमेंट ट्रैकर',
-    /* dashboard + phone */
-    'Weekly active-minutes goal': 'हफ़्ते के सक्रिय मिनट का लक्ष्य',
-    'Weekly goal': 'हफ़्ते का लक्ष्य',
-    'Total active time': 'कुल सक्रिय समय',
-    'Active days': 'सक्रिय दिन',
-    'Rolling 7-day week': 'पिछले 7 दिन',
-    'Exam-Week Mode': 'परीक्षा सप्ताह मोड',
-    'Exam Mode': 'परीक्षा मोड',
-    'Edit goal': 'लक्ष्य बदलें',
-    'Edit': 'बदलें',
-    'Activity history': 'गतिविधि इतिहास',
-    'Saved history': 'सेव हुआ इतिहास',
-    'Minutes by activity': 'गतिविधि के हिसाब से मिनट',
-    'Last 7 days breakdown': 'पिछले 7 दिन का हिसाब',
-    'Clear filters': 'फ़िल्टर हटाएँ',
-    'Overview': 'सारांश',
-    'Activity Log': 'गतिविधि लॉग',
-    'Coach & Milestones': 'कोच और उपलब्धियाँ',
-    'History': 'इतिहास',
-    'Coach': 'कोच',
-    'AI Fitness Coach': 'एआई फिटनेस कोच',
-    'Live advice': 'लाइव सलाह',
-    'Movement timer': 'मूवमेंट टाइमर',
-    'Start': 'शुरू',
-    'Reset': 'रीसेट',
-    'Weekly comparison & personal bests': 'हफ़्ते की तुलना और बेस्ट रिकॉर्ड',
-    'This week vs last week': 'इस हफ़्ते बनाम पिछले हफ़्ते',
-    'Personal best day': 'सबसे अच्छा दिन',
-    'All-time logged': 'अब तक कुल',
-    'Campus Challenges': 'कैंपस चुनौतियाँ',
-    'Copy Streak Card': 'स्ट्रीक कार्ड कॉपी करें',
-    'Esports log — tracked, not counted': 'ईस्पोर्ट्स लॉग — दर्ज होता है, गिना नहीं जाता',
-    'Log an esports session': 'ईस्पोर्ट्स सेशन जोड़ें',
-    'Browse esports titles': 'ईस्पोर्ट्स गेम्स देखें',
-    'Esports this week': 'इस हफ़्ते ईस्पोर्ट्स',
-    'Esports all time': 'अब तक ईस्पोर्ट्स',
-    'Top title': 'सबसे ज़्यादा खेला गेम',
-    'Last session': 'पिछला सेशन',
-    'No sessions saved yet': 'अभी कोई सेशन सेव नहीं है',
-    'Log my first activity': 'मेरी पहली गतिविधि जोड़ें',
-    'Minutes': 'मिनट',
-    'Category': 'श्रेणी',
-    'Date': 'तारीख',
-    'Energy after (1–5)': 'बाद में ऊर्जा (1–5)',
-    'Choose activity (tap one)': 'गतिविधि चुनें (एक पर टैप करें)',
-    'Save entry': 'एंट्री सेव करें',
-    'Cancel': 'रद्द करें',
-    'Log activity': 'गतिविधि जोड़ें',
-    'Log a session': 'सेशन जोड़ें',
-    'Hydration': 'पानी',
-    'Demo data is loaded.': 'डेमो डेटा लोड है।',
-    'Clear demo data': 'डेमो डेटा हटाएँ',
-    'Clear': 'हटाएँ',
-    /* guidance */
-    'You are in easy mode': 'आप आसान मोड में हैं',
-    'Plain summary': 'सरल सारांश',
-    'This week you moved': 'इस हफ़्ते आपने',
-    'Your goal is': 'आपका लक्ष्य है',
-    'Add my activity': 'मेरी गतिविधि जोड़ें',
-    'Show me how': 'मुझे तरीका दिखाएँ',
-    'Welcome to FitStreak': 'फिटस्ट्रीक में आपका स्वागत है',
-    'FitStreak tracks how much you move': 'फिटस्ट्रीक दर्ज करता है कि आप कितना चलते-फिरते हैं',
-    'Log now': 'अभी दर्ज करें',
-    'Days with movement this week': 'इस हफ़्ते हलचल वाले दिन',
-    'Personalized from your recent sessions': 'आपके हाल के सेशन से बनी सलाह',
-    'Time a break & log in one tap': 'ब्रेक लें, एक टैप में दर्ज करें',
-    'Avg. energy after': 'सेशन के बाद औसत ऊर्जा',
-    'Esports': 'ईस्पोर्ट्स',
-    'Global MCQ': 'वैश्विक गतिविधियाँ',
-    'Guide & Legal': 'गाइड और कानूनी',
-    'Rolling 7d': 'पिछले 7 दिन',
-    'Log it': 'इसे दर्ज करें',
-    'Rebuild plan': 'योजना फिर बनाएँ',
-    'Weekly report': 'साप्ताहिक रिपोर्ट',
-    'Today\'s plan, built from your data': 'आज की योजना, आपके डेटा से',
-    'Automations running now': 'अभी चल रहे ऑटोमेशन'
-  };
-
   function t(text) {
-    if (lang !== 'hi' || !text) return text;
+    if (!text) return text;
     const key = String(text).trim();
-    if (HI[key]) return HI[key];
-    /* dynamic sentences */
-    let m = key.match(/^You're (\d+) minutes short of this week's goal\.$/);
-    if (m) return 'इस हफ़्ते का लक्ष्य ' + m[1] + ' मिनट दूर है।';
-    m = key.match(/^Weekly goal reached! Keep building momentum\.$/);
-    if (m) return 'हफ़्ते का लक्ष्य पूरा! ऐसे ही चलते रहें।';
-    m = key.match(/^No activity logged for (\d+) days\. Time to move!$/);
-    if (m) return m[1] + ' दिन से कोई गतिविधि दर्ज नहीं है। चलिए शुरू करें!';
-    m = key.match(/^No activity logged yet\. Log your first session today!$/);
-    if (m) return 'अभी कोई गतिविधि दर्ज नहीं है। आज अपना पहला सेशन जोड़ें!';
-    m = key.match(/^No activity logged yet\. Time to move!$/);
-    if (m) return 'अभी कोई गतिविधि दर्ज नहीं है। चलिए शुरू करें!';
-    m = key.match(/^(\d+) minutes left to reach your (\d+)-minute weekly target\.$/);
-    if (m) return 'हफ़्ते का ' + m[2] + ' मिनट लक्ष्य पूरा करने के लिए ' + m[1] + ' मिनट बाकी हैं।';
-    m = key.match(/^(\d+) \/ (\d+) min$/);
-    if (m) return m[1] + ' / ' + m[2] + ' मिनट';
-    m = key.match(/^Across (\d+) sessions? in 7 days$/);
-    if (m) return '7 दिन में ' + m[1] + ' सेशन';
-    m = key.match(/^(\d+) sample sessions, so the charts and both alerts have something to show\. Clear it before you log your own week\.$/);
-    if (m) return m[1] + ' नमूना सेशन, ताकि चार्ट और दोनों अलर्ट कुछ दिखा सकें। अपना डेटा डालने से पहले इसे हटाएँ।';
-    m = key.match(/^(\d+) min$/);
-    if (m) return m[1] + ' मिनट';
-    m = key.match(/^(\d+) \/ 7$/);
-    if (m) return m[1] + ' / 7';
+    const d = dict();
+    if (d[key]) return d[key];
+    const S = say();
+    let m;
+    if (S.shortfall && (m = key.match(/^You're (\d+) minutes short of this week's goal\.$/))) return S.shortfall(m[1]);
+    if (S.goalReached && /^Weekly goal reached! Keep building momentum\.$/.test(key)) return S.goalReached();
+    if (S.inactivity && (m = key.match(/^No activity logged for (\d+) days\. Time to move!$/))) return S.inactivity(m[1]);
+    if (S.noActivity && /^No activity logged yet\./.test(key)) return S.noActivity();
+    if (S.goalSubtext && (m = key.match(/^(\d+) minutes left to reach your (\d+)-minute/))) return S.goalSubtext(m[1], m[2]);
+    if (S.across && (m = key.match(/^Across (\d+) sessions? in 7 days$/))) return S.across(m[1]);
+    if (S.mins && (m = key.match(/^(\d+) min$/))) return S.mins(m[1]);
     return text;
   }
 
@@ -188,13 +60,9 @@
     if (!textOriginals.has(node)) textOriginals.set(node, raw);
     const original = textOriginals.get(node);
     const trimmed = original.trim();
-    if (lang === 'hi') {
-      let mapped = HI[trimmed];
-      if (!mapped) {
-        const guess = t(trimmed);
-        if (guess !== trimmed) mapped = guess;
-      }
-      node.nodeValue = mapped ? original.replace(trimmed, mapped) : original;
+    if (lang !== 'en') {
+      const mapped = t(trimmed);
+      node.nodeValue = mapped !== trimmed ? original.replace(trimmed, mapped) : original;
     } else {
       node.nodeValue = original;
     }
@@ -246,19 +114,17 @@
       main.insertBefore(card, main.firstChild);
     }
     card.hidden = false;
-    const s = weekStats();
-    const hi = lang === 'hi';
+    const stats = weekStats();
+    const S = say();
+    const body = stats.total === 0
+      ? (S.summaryEmpty ? S.summaryEmpty() : 'Nothing is logged yet. Press "Add my activity" and write down what you did today.')
+      : (S.summary ? S.summary(stats.minutes, stats.days, stats.goal, stats.remaining) : 'This week you moved ' + stats.minutes + ' minutes.');
     card.innerHTML =
-      '<h2>' + (hi ? 'सरल सारांश' : 'Plain summary') + '</h2>'
-      + '<p>' + (s.total === 0
-        ? (hi ? 'अभी कोई गतिविधि दर्ज नहीं है। नीचे "मेरी गतिविधि जोड़ें" दबाएँ और आज जो किया वह लिखें।' : 'Nothing is logged yet. Press "Add my activity" and write down what you did today.')
-        : (hi
-          ? 'इस हफ़्ते आपने ' + s.minutes + ' मिनट हलचल की और ' + s.days + ' दिन सक्रिय रहे। आपका लक्ष्य ' + s.goal + ' मिनट है' + (s.remaining > 0 ? ', ' + s.remaining + ' मिनट बाकी हैं।' : ' और वह पूरा हो गया।')
-          : 'This week you moved for ' + s.minutes + ' minutes across ' + s.days + ' active days. Your goal is ' + s.goal + ' minutes' + (s.remaining > 0 ? ', ' + s.remaining + ' to go.' : ', and you have reached it.')))
-      + '</p>'
+      '<h2>' + t('Plain summary') + '</h2>'
+      + '<p>' + body + '</p>'
       + '<div class="fs-easy-summary-actions">'
-      + '<button type="button" class="fs-btn fs-btn-primary" data-easy-add>' + (hi ? 'मेरी गतिविधि जोड़ें' : 'Add my activity') + '</button>'
-      + '<button type="button" class="fs-btn fs-btn-ghost" data-easy-tour>' + (hi ? 'मुझे तरीका दिखाएँ' : 'Show me how') + '</button>'
+      + '<button type="button" class="fs-btn fs-btn-primary" data-easy-add>' + t('Add my activity') + '</button>'
+      + '<button type="button" class="fs-btn fs-btn-ghost" data-easy-tour>' + t('Show me how') + '</button>'
       + '</div>';
     const addBtn = card.querySelector('[data-easy-add]');
     if (addBtn) addBtn.addEventListener('click', function () {
@@ -270,10 +136,11 @@
   }
 
   function applyLanguage() {
-    document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+    document.documentElement.setAttribute('lang', lang);
     document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
-      btn.textContent = (lang === 'hi' ? 'भाषा' : 'Language') + ': ' + (lang === 'hi' ? 'हिंदी' : 'English');
+      btn.textContent = t('Language') + ': ' + langNative();
     });
+    legalNote();
     translateTree(document.body);
     renderEasySummary();
     const label = document.querySelector('#fs-menu-btn .fs-menu-btn-label');
@@ -298,24 +165,22 @@
   function hideSheet(id) { const el = document.getElementById(id); if (el) el.hidden = true; }
 
   function welcomeHTML() {
-    const hi = lang === 'hi';
+    const W = say().welcome || [
+      'Every time you walk, play or stretch, add it with "Log activity".',
+      'Your data stays in this browser. No login, no server.',
+      'Esports is logged separately and never counted towards the physical goal.'
+    ];
     return '<div class="fs-sheet">'
-      + '<h2>' + (hi ? 'फिटस्ट्रीक में आपका स्वागत है' : 'Welcome to FitStreak') + '</h2>'
-      + '<p>' + (hi
-        ? 'फिटस्ट्रीक दर्ज करता है कि आप दिन में कितना चलते-फिरते हैं, और उसे हफ़्ते के लक्ष्य से मिलाता है।'
-        : 'FitStreak records how much you move each day and measures it against a weekly goal.') + '</p>'
-      + '<ul>'
-      + '<li>' + (hi ? 'हर बार जब आप चलें, खेलें या योग करें, उसे "गतिविधि जोड़ें" से दर्ज करें।' : 'Every time you walk, play or stretch, add it with "Log activity".') + '</li>'
-      + '<li>' + (hi ? 'आपका डेटा सिर्फ़ इस ब्राउज़र में रहता है। कोई लॉगिन नहीं, कोई सर्वर नहीं।' : 'Your data stays in this browser. No login, no server.') + '</li>'
-      + '<li>' + (hi ? 'ईस्पोर्ट्स अलग लॉग में दर्ज होता है और शारीरिक लक्ष्य में नहीं गिना जाता।' : 'Esports is logged separately and never counted towards the physical goal.') + '</li>'
-      + '</ul>'
+      + '<h2>' + t('Welcome to FitStreak') + '</h2>'
+      + '<p>' + (lang === 'en' ? 'FitStreak records how much you move each day and measures it against a weekly goal.' : t('FitStreak tracks how much you move')) + '</p>'
+      + '<ul>' + W.map(function (line) { return '<li>' + line + '</li>'; }).join('') + '</ul>'
       + '<div class="fs-sheet-actions">'
-      + '<button type="button" class="fs-btn fs-btn-primary" data-welcome-tour>' + (hi ? 'मुझे घुमाकर दिखाएँ' : 'Show me around') + '</button>'
-      + '<button type="button" class="fs-btn fs-btn-ghost" data-welcome-skip>' + (hi ? 'छोड़ें' : 'Skip for now') + '</button>'
+      + '<button type="button" class="fs-btn fs-btn-primary" data-welcome-tour>' + t('Show me around') + '</button>'
+      + '<button type="button" class="fs-btn fs-btn-ghost" data-welcome-skip>' + t('Skip') + '</button>'
       + '</div>'
       + '<div class="fs-toggle-row">'
-      + '<button type="button" class="fs-toggle" data-easy-toggle aria-pressed="false">Easy mode</button>'
-      + '<button type="button" class="fs-toggle" data-lang-toggle>Language</button>'
+      + '<button type="button" class="fs-toggle" data-easy-toggle aria-pressed="false">' + t('Easy mode') + '</button>'
+      + '<button type="button" class="fs-toggle" data-lang-toggle>' + t('Language') + '</button>'
       + '</div>'
       + '</div>';
   }
@@ -479,7 +344,7 @@
     document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
       if (btn.dataset.bound) return;
       btn.dataset.bound = '1';
-      btn.addEventListener('click', function () { toggleLanguage(); });
+      btn.addEventListener('click', function () { openLanguageSheet(); });
     });
   }
 
@@ -491,14 +356,43 @@
     const live = document.getElementById('fs-a11y-status');
     if (live) live.textContent = (lang === 'hi' ? 'आसान मोड' : 'Easy mode') + ': ' + (easy ? 'on' : 'off');
   }
-  function toggleLanguage() {
-    lang = lang === 'hi' ? 'en' : 'hi';
+  function setLanguage(code) {
+    lang = isLang(code) ? code : 'en';
     write(K.lang, lang);
     applyLanguage();
     applyEasy();
     try { document.dispatchEvent(new CustomEvent('fs:language', { detail: { lang: lang } })); } catch (e) {}
     const live = document.getElementById('fs-a11y-status');
-    if (live) live.textContent = lang === 'hi' ? 'भाषा: हिंदी' : 'Language: English';
+    if (live) live.textContent = t('Language') + ': ' + langNative();
+  }
+
+  function openLanguageSheet() {
+    const sheet = buildSheet('fs-lang');
+    sheet.innerHTML = '<div class="fs-sheet"><h2>' + t('Choose a language') + '</h2>'
+      + LANGS.map(function (l) {
+        return '<button type="button" class="fs-lang-option' + (l.code === lang ? ' is-active' : '') + '" data-lang="' + l.code + '">'
+          + '<strong>' + l.native + '</strong><span>' + l.label + '</span></button>';
+      }).join('')
+      + '<p>' + (lang === 'en' ? 'Legal and privacy pages stay in English.' : (say().legalNote || 'Legal and privacy pages stay in English.')) + '</p>'
+      + '<div class="fs-sheet-actions"><button type="button" class="fs-btn fs-btn-ghost" data-lang-close>' + t('Close') + '</button></div></div>';
+    sheet.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLanguage(b.getAttribute('data-lang')); hideSheet('fs-lang'); });
+    });
+    const close = sheet.querySelector('[data-lang-close]');
+    if (close) close.addEventListener('click', function () { hideSheet('fs-lang'); });
+    showSheet('fs-lang');
+  }
+
+  function legalNote() {
+    if (lang === 'en') return;
+    if (!/\/legal-/.test(location.pathname)) return;
+    if (document.getElementById('fs-legal-note')) return;
+    const bar = document.createElement('div');
+    bar.id = 'fs-legal-note';
+    bar.className = 'fs-legal-note';
+    bar.textContent = say().legalNote || 'Legal text is in English.';
+    const main = document.querySelector('main');
+    if (main) main.insertBefore(bar, main.firstChild);
   }
 
   function addMenuExtras() {
@@ -518,7 +412,7 @@
     langBtn.type = 'button';
     langBtn.className = 'fs-menu-item fs-menu-a11y';
     langBtn.setAttribute('data-lang-toggle', '');
-    langBtn.textContent = t('Language') + ': ' + (lang === 'hi' ? 'हिंदी' : 'English');
+    langBtn.textContent = t('Language') + ': ' + langNative();
     const helpBtn = document.createElement('button');
     helpBtn.type = 'button';
     helpBtn.className = 'fs-menu-item fs-menu-a11y';
@@ -581,20 +475,17 @@
   function consentBar() {
     if (read(K.consent, null)) return;
     if (document.getElementById('fs-consent')) return;
-    const hi = lang === 'hi';
     const bar = document.createElement('div');
     bar.id = 'fs-consent';
     bar.className = 'fs-consent';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Storage notice');
     bar.innerHTML = '<p class="fs-consent-text">'
-      + (hi
-        ? '<strong>आपका डेटा इसी ब्राउज़र में रहता है।</strong> फिटस्ट्रीक आपकी एंट्रियाँ local storage में रखता है ताकि रीलोड के बाद भी बनी रहें। कोई कुकी नहीं, कोई ट्रैकर नहीं, कोई सर्वर नहीं।'
-        : '<strong>Your data stays in this browser.</strong> FitStreak keeps your entries in local storage so they survive a reload. No cookies, no trackers, no server.')
+      + (say().consent || '<strong>Your data stays in this browser.</strong> FitStreak keeps your entries in local storage so they survive a reload. No cookies, no trackers, no server.')
       + '</p>'
       + '<div class="fs-consent-actions">'
-      + '<button type="button" class="fs-btn fs-btn-primary" data-consent-ok>' + (hi ? 'समझ गया' : 'Got it') + '</button>'
-      + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('legal-privacy/PrivacyPolicy.html') + '">' + (hi ? 'प्राइवेसी पेज' : 'Privacy page') + '</a>'
+      + '<button type="button" class="fs-btn fs-btn-primary" data-consent-ok>' + t('Got it') + '</button>'
+      + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('legal-privacy/PrivacyPolicy.html') + '">' + t('Privacy page') + '</a>'
       + '</div>';
     document.body.appendChild(bar);
     bar.querySelector('[data-consent-ok]').addEventListener('click', function () {

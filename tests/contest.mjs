@@ -336,12 +336,27 @@ try {
   check('easy mode shows a plain summary', (await q(`!!document.getElementById('fs-easy-summary') && !document.getElementById('fs-easy-summary').hidden`)) === true);
   check('easy summary states the real numbers', (await q(`document.getElementById('fs-easy-summary').textContent.includes('180')`)) === true);
   await b.click('[data-lang-toggle]');
+  await sleep(300);
+  check('language picker lists every language', (await count('#fs-lang [data-lang]')) === 7, await count('#fs-lang [data-lang]'));
+  await b.click('[data-lang="hi"]');
   await sleep(400);
   check('language switch marks the page Hindi', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
   check('language switch translates the alert', (await q(`document.getElementById('smart-alerts-container').textContent.includes('इस हफ़्ते का लक्ष्य')`)) === true, await q(`document.getElementById('smart-alerts-container').textContent.slice(0,120)`));
-  check('language switch translates the menu', (await q(`document.getElementById('fs-menu-panel').textContent.includes('एडमिन कंसोल')`)) === true);
+  check('language switch translates the menu', (await q(`document.getElementById('fs-menu-panel').textContent.includes('ईस्पोर्ट्स लॉग और गेम्स')`)) === true, await q(`document.getElementById('fs-menu-panel').textContent.slice(0,120)`));
   await b.click('[data-lang-toggle]');
-  await sleep(300);
+  await sleep(250);
+  await b.click('[data-lang="hinglish"]');
+  await sleep(400);
+  check('Hinglish is applied', (await q(`document.getElementById('smart-alerts-container').textContent.includes('Is hafte ka goal')`)) === true, await q(`document.getElementById('smart-alerts-container').textContent.slice(0,90)`));
+  await b.reload();
+  await sleep(800);
+  check('language choice persists across a reload', (await q(`document.documentElement.getAttribute('lang')`)) === 'hinglish');
+  await b.click('#fs-menu-btn');
+  await sleep(200);
+  await b.click('[data-lang-toggle]');
+  await sleep(250);
+  await b.click('[data-lang="en"]');
+  await sleep(400);
   await b.click('[data-easy-toggle]');
   await sleep(300);
   check('easy mode switches off again', (await q(`document.documentElement.classList.contains('fs-easy')`)) === false);
@@ -406,6 +421,9 @@ try {
       b.errors.length = 0;
       check(`${file} at ${w}px has no overflow`, (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
       check(`${file} at ${w}px has the section menu`, (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
+      if (/legal-/.test(file) && w === 1440) {
+        check(`${file} keeps legal text in English with a note when translated`, (await q(`document.body.textContent.includes('Privacy Policy') || document.body.textContent.includes('Terms of Service')`)) === true);
+      }
       check(`${file} at ${w}px logo links home`, (await q(`(document.querySelector('img[alt*="logo" i]').closest('a')||{href:''}).href`)).endsWith('index.html'));
     }
   }

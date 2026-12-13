@@ -1,7 +1,0 @@
-WEBVTT
-
-00:00:00.000 --> 00:00:08.690
-Organisers get an admin console: dataset health checks, a records table, import and export, and an audit log.
-
-00:00:08.690 --> 00:00:15.620
-It administers the data in this browser, because this build has no server and no login.

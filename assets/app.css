@@ -238,3 +238,11 @@ html.dark .fs-tut-num{color:#06251c;}
 .fs-tut-item-main strong{font-size:14px;color:var(--fs-on-surface);}
 .fs-tut-item-main span{font-size:12px;color:var(--fs-on-surface-variant);line-height:1.4;}
 .fs-tut-len{font-family:var(--fs-mono);font-size:12px;color:var(--fs-on-surface-variant);}
+
+/* ---- language picker and legal notice ---- */
+.fs-lang-option{display:flex;align-items:baseline;gap:10px;padding:11px 14px;border-radius:10px;border:1px solid var(--fs-outline);background:var(--fs-surface-low);cursor:pointer;font-family:var(--fs-body);text-align:left;width:100%;}
+.fs-lang-option strong{font-size:15px;color:var(--fs-on-surface);}
+.fs-lang-option span{font-size:12px;color:var(--fs-on-surface-variant);}
+.fs-lang-option:hover{background:var(--fs-surface-high);}
+.fs-lang-option.is-active{border-color:var(--fs-primary);background:var(--fs-primary-soft);}
+.fs-legal-note{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--fs-outline);background:var(--fs-surface-low);font-family:var(--fs-body);font-size:13px;line-height:1.5;color:var(--fs-on-surface-variant);}
