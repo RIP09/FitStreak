@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — Student Fitness &amp; Activity Tracker</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <script>
+    /* Phones get the dedicated mobile layout, larger screens get the dashboard.
+       Both screens share the same browser storage, so data carries across. */
+    (function () {
+      var phone = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
+        || window.matchMedia('(max-width: 767px)').matches;
+      var target = phone ? 'fitstreak-mobile/FitStreakMobile.html' : 'fitstreak-desktop/FitStreakDashboard.html';
+      document.documentElement.setAttribute('data-entry', target);
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex items-center justify-center p-gutter-lg">
+  <main class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl max-w-md w-full flex flex-col items-center gap-gutter-md text-center">
+    <img src="assets/logo.png" alt="FitStreak logo" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shadow-sm">
+    <h1 class="font-headline text-headline-md text-light-on-surface">FitStreak</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">Smart movement tracker for students. No login, no server: every entry stays in this browser.</p>
+    <div class="flex flex-col gap-gutter-sm w-full">
+      <a href="fitstreak-desktop/FitStreakDashboard.html" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Open the dashboard (laptop &amp; desktop)</a>
+      <a href="fitstreak-mobile/FitStreakMobile.html" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">Open the mobile layout</a>
+    </div>
+  </main>
+</body>
+</html>

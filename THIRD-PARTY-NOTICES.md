@@ -1,0 +1,56 @@
+# Third-party notices
+
+FitStreak's own code and content are copyright © 2026 Deepanshu Murmu, under the terms in
+`NOTICE.md`. The components below belong to their authors and are used under their own licences.
+Those licences are not narrowed by `NOTICE.md`. The full licence texts are in
+`third-party/LICENSES/`.
+
+## Tailwind CSS 3.4
+
+- Copyright (c) Tailwind Labs, Inc.
+- MIT License. Full text: `third-party/LICENSES/MIT-tailwindcss.txt`.
+- Used as a build-time tool; the generated stylesheet is `assets/app.css`, which carries the
+  Tailwind licence header.
+
+## Bricolage Grotesque
+
+- Copyright 2022 The Bricolage Grotesque Project Authors
+  (https://github.com/ateliertriay/bricolage).
+- SIL Open Font License 1.1, as recorded in the embedded font's own metadata.
+- Full text: `third-party/LICENSES/OFL-1.1.txt`. Embedded in `assets/fonts.css`.
+
+## Manrope
+
+- Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope).
+- SIL Open Font License 1.1, as recorded in the embedded font's own metadata.
+- Full text: `third-party/LICENSES/OFL-1.1.txt`. Embedded in `assets/fonts.css`.
+
+## Spline Sans Mono
+
+- Copyright 2022 The Spline Sans Mono Project Authors
+  (https://github.com/SorkinType/SplineSansMono).
+- SIL Open Font License 1.1, as recorded in the embedded font's own metadata.
+- Full text: `third-party/LICENSES/OFL-1.1.txt`. Embedded in `assets/fonts.css`.
+
+## Material Symbols Outlined
+
+- Copyright 2026 Google LLC. All Rights Reserved, as recorded in the embedded font's own metadata.
+- Distributed by Google with the Material Design icons under the Apache License 2.0
+  (`third-party/LICENSES/Apache-2.0-material-design-icons.txt`). The embedded subset keeps the
+  icon font's own copyright line above; it is used only for the interface icons.
+- A 40 KB subset is embedded in `assets/fonts.css`.
+
+## Design and logo
+
+The FitStreak logo and the "Crisp Track" visual design come from the author's own Google Stitch
+design export, which he supplied. The author treats the logo and the design as his own work, and
+Google's Terms of Service state that content you create stays yours. Google's Stitch-specific
+output terms could not be retrieved when this notice was written, so this line records the
+author's position and is not a clearance from Google. The brief allows AI tools and app builders,
+and the README discloses them.
+
+## Names in the activity lists
+
+Sport, game and tournament names in the activity, esports and sports catalogues (for example BGMI,
+Free Fire MAX, cricket, badminton) belong to their respective owners. They are used only to label
+an activity entry, and nothing here suggests any affiliation with or endorsement by those owners.

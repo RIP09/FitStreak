@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — First-Time Onboarding Tutorial</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased relative overflow-x-hidden">
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-secondary-container/50 dark:bg-dark-secondary-container/30 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-light-tertiary-container/15 dark:bg-dark-tertiary-container/20 blur-3xl"></div>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col">
+    <!-- Frosted Glass Header -->
+    <header class="bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="../assets/logo.png" alt="FitStreak logo" class="w-10 h-10 rounded-md object-cover shrink-0 shadow-sm border border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">First-Time Tutorial</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4-step quick start guide</p>
+          </div>
+        </div>
+
+        <nav aria-label="Onboarding navigation" class="hidden md:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../fitstreak-desktop/FitStreakDashboard.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Dashboard</a>
+          <a href="../esports-directory/EsportsDirectory.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Esports</a>
+          <a href="../global-discovery/TraditionalGlobalDiscovery.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Global MCQ</a>
+          <a href="../sports-customization/SportsCustomizationDashboard.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Customize</a>
+          <a hidden href="#" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Pricing</a>
+          <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary">Tutorial</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../fitstreak-desktop/FitStreakDashboard.html" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Open Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Interactive 4-Step First-Time Onboarding Tutorial -->
+      <section class="bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span id="ob-step-pill" class="font-label text-label-md px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Step 1 of 4</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-gutter-xs">Welcome to FitStreak — Quick Start Tutorial</h2>
+          </div>
+          <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Tutorial steps">
+            <button type="button" data-ob-step="1" class="ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-primary text-light-on-primary">1. Goal</button>
+            <button type="button" data-ob-step="2" class="ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">2. MCQ Log</button>
+            <button type="button" data-ob-step="3" class="ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">3. Breaks</button>
+            <button type="button" data-ob-step="4" class="ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">4. Backup</button>
+          </div>
+        </header>
+
+        <!-- Step 1 -->
+        <div id="ob-panel-1" class="ob-panel grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="md:col-span-7 flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">1. Set Your Weekly Active-Minutes Target</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Start with a realistic weekly goal (for example, 180 or 300 minutes). During heavy exam weeks, turn on <strong>Exam-Week Mode</strong> to halve your target automatically without losing your streak.</p>
+          </div>
+          <div class="md:col-span-5 flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-preset-goal="150" class="ob-goal-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">150 min/wk</button>
+            <button type="button" data-preset-goal="300" class="ob-goal-btn px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">300 min/wk</button>
+            <button type="button" data-preset-goal="420" class="ob-goal-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">420 min/wk</button>
+            <span id="ob-goal-saved" class="font-body text-body-sm text-light-primary dark:text-dark-primary">Current target: 300 min/week</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="ob-panel-2" hidden class="ob-panel flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">2. Pick Any Global Sport, Traditional Game, or Esports Title Like an MCQ</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No typing needed. Choose a category—<strong>Sports</strong> (Cricket, Kabaddi, Kho-Kho, Football, Badminton, Swimming), <strong>Esports</strong> (BGMI, Valorant, CS2, Chess.com), <strong>Yoga</strong>, or <strong>Martial Arts</strong>—and tap your exact activity from the MCQ grid.</p>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Cricket</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Kabaddi</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">BGMI</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Valorant</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Surya Namaskar</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Kalaripayattu</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="ob-panel-3" hidden class="ob-panel flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">3. Stay Healthy with 20-20-20 Eye-Rest Breaks &amp; Hostel Challenges</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">During study or esports sessions, use the <strong>20-20-20 Eye-Rest &amp; Posture Timer</strong> in the Esports Directory. Join <strong>Campus &amp; Hostel Challenges</strong> on your dashboard and copy your weekly streak card to share with friends.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="ob-panel-4" hidden class="ob-panel flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">4. 100% Browser-Local Privacy &amp; Instant CSV / JSON Backup</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Your logs never leave your device. Open the cloud backup icon in the top header anytime to copy your full history as CSV or JSON, or restore a saved backup on any browser.</p>
+        </div>
+
+        <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="ob-prev-btn" type="button" disabled class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer disabled:opacity-40">Previous</button>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../fitstreak-desktop/FitStreakDashboard.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:underline">Skip tutorial</a>
+            <button id="ob-next-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">Next Step</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/OnboardingTutorial.js"></script>
+
+  <!-- Floating Bottom Glassmorphism Hydration Dock -->
+  <div class="fixed bottom-4 inset-x-0 z-40 pointer-events-none flex justify-center px-gutter-md">
+    <div class="pointer-events-auto bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-full shadow-lg px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hydration</span>
+        <span id="hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0 / 8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="hydration-minus" type="button" aria-label="Remove one glass of water" class="w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">-</button>
+        <button id="hydration-plus" type="button" aria-label="Add one glass of water" class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md cursor-pointer">+</button>
+      </div>
+    </div>
+  </div>
+  <script src="../js/OnboardingTutorial-2.js"></script>
+
+
+</body></html>

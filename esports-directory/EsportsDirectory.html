@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — Esports Games Directory &amp; Title Selection</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased relative overflow-x-hidden">
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-secondary-container/50 dark:bg-dark-secondary-container/30 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-light-tertiary-container/15 dark:bg-dark-tertiary-container/20 blur-3xl"></div>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col">
+    <!-- Shared Frosted Glass Header -->
+    <header class="bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="../assets/logo.png" alt="FitStreak logo" class="w-10 h-10 rounded-md object-cover shrink-0 shadow-sm border border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Esports Directory</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">India &amp; worldwide competitive titles</p>
+          </div>
+        </div>
+
+        <nav aria-label="Directory navigation" class="hidden md:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../fitstreak-desktop/FitStreakDashboard.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Dashboard</a>
+          <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary">Esports</span>
+          <a href="../global-discovery/TraditionalGlobalDiscovery.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Global MCQ</a>
+          <a href="../sports-customization/SportsCustomizationDashboard.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Customize</a>
+          <a href="../onboarding-tutorial/OnboardingTutorial.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Guide &amp; Legal</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <span id="fav-count-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md tabular-nums">0 pinned</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- 20-20-20 Eye-Rest & Posture-Stretch Timer -->
+      <section class="bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">20-20-20 Eye-Rest &amp; Posture Break</h2>
+              <span id="break-mode-pill" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary">Focus cycle</span>
+            </div>
+            <p id="break-hint-text" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Every 20 min of gaming or coding, look 20 ft away for 20 sec &amp; roll your shoulders.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="eye-timer-display" class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums px-gutter-md py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">20:00</span>
+          <button id="eye-timer-start" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">Start</button>
+          <button id="eye-timer-break-now" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md cursor-pointer">20s Eye Rest</button>
+          <button id="eye-timer-reset" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">Reset</button>
+          <button id="eye-log-stretch-btn" type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md cursor-pointer">+ Log 5m Stretch</button>
+        </div>
+      </section>
+
+      <!-- Search & Platform Filter Bar -->
+      <section class="bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Select &amp; Log Esports Titles</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Esports is tracked as a competitive sport. Pin your main games or log a focused session with posture-break reminders.</p>
+          </div>
+          <label class="relative flex items-center w-full sm:w-72">
+            <span class="sr-only">Search esports titles</span>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="esports-search" type="search" placeholder="Search BGMI, Valorant, CS2..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container pl-9 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+
+        <div id="platform-chips" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by platform"></div>
+      </section>
+
+      <!-- Feedback Toast -->
+      <div id="esports-toast" role="status" hidden class="px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md"></div>
+
+      <!-- Directory Grid -->
+      <section id="esports-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"></section>
+    </main>
+  </div>
+
+  <script src="../js/EsportsDirectory.js"></script>
+
+  <!-- Floating Bottom Glassmorphism Hydration Dock -->
+  <div class="fixed bottom-4 inset-x-0 z-40 pointer-events-none flex justify-center px-gutter-md">
+    <div class="pointer-events-auto bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-full shadow-lg px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hydration</span>
+        <span id="hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0 / 8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="hydration-minus" type="button" aria-label="Remove one glass of water" class="w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">-</button>
+        <button id="hydration-plus" type="button" aria-label="Add one glass of water" class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">+</button>
+      </div>
+    </div>
+  </div>
+  <script src="../js/EsportsDirectory-2.js"></script>
+
+
+</body></html>

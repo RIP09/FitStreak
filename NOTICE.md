@@ -1,0 +1,1 @@
+Copyright © 2026 Deepanshu Murmu. All rights reserved for the original FitStreak material. The IAIB organizers may inspect and run the project for judging. No additional permission to reuse, redistribute, or sell the original material is granted. GitHub's terms and third-party licenses still apply.

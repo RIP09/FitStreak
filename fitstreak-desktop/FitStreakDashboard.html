@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — Student Fitness &amp; Activity Tracker</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms cubic-bezier(0.2, 0, 0, 1), transform 420ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Subtle Atmospheric Backdrop for Glassmorphism -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-secondary-container/50 dark:bg-dark-secondary-container/30 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-light-tertiary-container/15 dark:bg-dark-tertiary-container/20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-light-secondary-container/35 dark:bg-dark-secondary-container/20 blur-3xl"></div>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col">
+    <!-- Frosted Glass Sticky Header -->
+    <header class="bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant/80 dark:border-dark-outline-variant sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="../assets/logo.png" alt="FitStreak logo" class="w-10 h-10 rounded-md object-cover shrink-0 shadow-sm border border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">FitStreak</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Smart movement tracker for students</p>
+          </div>
+        </div>
+
+        <!-- Unified Top Navigation -->
+        <nav aria-label="Primary destinations" class="hidden md:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant">
+          <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary">Dashboard</span>
+          <a href="../esports-directory/EsportsDirectory.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Esports</a>
+          <a href="../global-discovery/TraditionalGlobalDiscovery.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Global MCQ</a>
+          <a href="../sports-customization/SportsCustomizationDashboard.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Customize</a>
+          <a href="../onboarding-tutorial/OnboardingTutorial.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Guide &amp; Legal</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Backup / Export Button -->
+          <button id="open-backup-btn" type="button" aria-label="Backup &amp; Export CSV/JSON" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_download</span>
+          </button>
+
+          <!-- Onboarding Guide & Legal Link -->
+          <a href="../onboarding-tutorial/OnboardingTutorial.html" aria-label="First-Time Tutorial &amp; Legal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          </a>
+
+          <!-- Streak Badge -->
+          <div id="streak-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_fire_department</span>
+            <span id="streak-text" class="tabular-nums">0-day streak</span>
+          </div>
+
+          <!-- Primary CTA -->
+          <button id="open-log-modal-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span>Log activity</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Glassmorphism Section Tabs -->
+      <div role="tablist" aria-label="Dashboard views" class="inline-flex self-start items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant">
+        <button type="button" data-tab="overview" class="nav-tab-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span>Overview</span>
+        </button>
+        <button type="button" data-tab="history" class="nav-tab-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span>Activity Log</span>
+        </button>
+        <button type="button" data-tab="coach" class="nav-tab-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span>Coach &amp; Milestones</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-panel-overview" class="tab-panel flex flex-col gap-gutter-lg">
+
+        <!-- F6: Smart Alerts Strip -->
+        <section aria-label="Smart activity alerts" id="smart-alerts-container" class="reveal-section is-visible grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></section>
+
+        <!-- F5: Hero Weekly Goal Ring + 7-Day KPIs -->
+        <section aria-label="Weekly progress and metrics" class="reveal-section is-visible grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Weekly Goal Glass Card (6 cols) -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <span id="goal-period-badge" class="font-label text-label-md text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full inline-block mb-gutter-sm">Rolling 7-day week</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Weekly active-minutes goal</h2>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button id="exam-mode-toggle-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+                  <span id="exam-mode-label">Exam-Week Mode</span>
+                </button>
+                <button id="edit-goal-toggle-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container cursor-pointer shrink-0">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit goal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg">
+              <!-- Animated SVG Progress Ring -->
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" class="text-light-surface-container-high"></circle>
+                  <circle id="goal-ring-circle" cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="100.5" class="text-light-primary transition-all duration-surface-enter" style="transform-box: fill-box; transform-origin: center;"></circle>
+                </svg>
+                <span id="goal-percent-text" class="absolute font-mono text-mono-md text-light-primary tabular-nums">60%</span>
+              </div>
+
+              <div class="flex-1 flex flex-col gap-gutter-sm">
+                <p id="goal-fraction-text" class="font-display text-display-lg text-light-on-surface tabular-nums">180 / 300 min</p>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="goal-progress-bar-wrap">
+                  <div id="goal-progress-bar" class="h-full rounded-full bg-light-primary transition-all duration-surface-enter" style="width: 60%;"></div>
+                </div>
+                <p id="goal-subtext" class="font-body text-body-sm text-light-on-surface-variant">120 minutes left to reach your 300-minute weekly target.</p>
+              </div>
+            </div>
+
+            <!-- Inline Goal Editor -->
+            <form id="goal-edit-form" novalidate hidden class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-end gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs flex-1 min-w-40">
+                <span class="font-label text-label-md text-light-on-surface">Weekly target (minutes)</span>
+                <input id="goal-input" type="number" min="10" max="3000" step="10" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">
+                <span>Update goal</span>
+              </button>
+              <button id="goal-cancel-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface cursor-pointer">
+                <span>Cancel</span>
+              </button>
+              <p id="goal-error" role="alert" hidden class="w-full font-body text-body-sm text-light-error"></p>
+            </form>
+          </article>
+
+          <!-- Total Active Minutes KPI (3 cols) -->
+          <article class="lg:col-span-3 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Total active time</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+            </header>
+            <div>
+              <p id="kpi-total-minutes" class="font-display text-display-lg text-light-on-surface tabular-nums">180 min</p>
+              <p id="kpi-session-count" class="font-body text-body-sm text-light-on-surface-variant">Across 5 sessions in 7 days</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Avg. energy after</span>
+              <span id="kpi-avg-energy" class="font-mono text-mono-md text-light-primary tabular-nums">4.4 / 5</span>
+            </div>
+          </article>
+
+          <!-- Active Days KPI (3 cols) -->
+          <article class="lg:col-span-3 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Active days</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">calendar_today</span>
+            </header>
+            <div>
+              <p id="kpi-active-days" class="font-display text-display-lg text-light-on-surface tabular-nums">4 / 7</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Days with movement this week</p>
+            </div>
+            <div id="seven-day-dots" class="pt-gutter-sm border-t border-light-outline-variant grid grid-cols-7 gap-gutter-xs" aria-label="Last 7 days activity indicator"></div>
+          </article>
+        </section>
+
+        <!-- AI Coach Spotlight + Quick Movement Timer Row -->
+        <section class="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Bonus: AI Fitness Coach -->
+          <article class="lg:col-span-7 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+                </div>
+                <div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">AI Fitness Coach</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Personalized from your recent sessions</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full">Live advice</span>
+            </header>
+            <p id="coach-advice-text" class="font-body text-body-md text-light-on-surface"></p>
+            <div id="coach-quick-actions" class="flex flex-wrap items-center gap-gutter-sm"></div>
+          </article>
+
+          <!-- Bonus: Quick Movement Timer -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Movement timer</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Time a break &amp; log in one tap</p>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">timer</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm">
+              <span id="timer-display" class="font-mono text-headline-lg text-light-on-surface tabular-nums">00:00</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="timer-toggle-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">
+                  <span>Start</span>
+                </button>
+                <button id="timer-reset-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface cursor-pointer">
+                  <span>Reset</span>
+                </button>
+                <button id="timer-log-btn" type="button" hidden class="px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md cursor-pointer">
+                  <span>Log</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Weekly Comparison & Personal Best Trends -->
+        <section class="reveal-section bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Weekly comparison &amp; personal bests</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Momentum over the last 14 days and all-time records</p>
+            </div>
+            <span id="trend-delta-badge" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">Comparing 7d vs prior 7d</span>
+          </header>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">This week vs last week</span>
+              <p id="trend-week-compare" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">180 vs 0 min</p>
+              <span id="trend-week-sub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rolling 7-day comparison</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Personal best day</span>
+              <p id="trend-best-day" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">65 min</p>
+              <span id="trend-best-day-date" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Highest single-day total</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">All-time logged</span>
+              <p id="trend-all-time" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">180 min</p>
+              <span id="trend-all-sessions" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Across 5 saved sessions</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Campus & Hostel Challenges + Shareable Streak Card -->
+        <section class="reveal-section bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Campus &amp; Hostel Challenges</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Join friendly group goals with classmates or copy your shareable weekly streak card</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="share-streak-status" class="font-label text-label-md text-light-primary dark:text-dark-primary" hidden>Streak card copied!</span>
+              <button id="copy-streak-card-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+                <span>Copy Streak Card</span>
+              </button>
+            </div>
+          </header>
+          <div id="campus-challenges-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+        </section>
+
+        <!-- Split Workspace: Chart + Recent History -->
+        <section class="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- F5: Minutes by Activity Type Chart -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Minutes by activity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 7 days breakdown</p>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rolling 7d</span>
+            </header>
+            <div id="activity-chart" class="flex flex-col gap-gutter-md" aria-live="polite"></div>
+          </article>
+
+          <!-- F2, F3, F4: Saved Activity History -->
+          <article class="lg:col-span-7 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Activity history</h2>
+                <p id="history-count-label" class="font-body text-body-sm text-light-on-surface-variant">Showing 5 saved records, newest first</p>
+              </div>
+              <button id="clear-filters-btn" type="button" hidden class="font-label text-label-md text-light-primary hover:underline cursor-pointer">
+                <span>Clear filters</span>
+              </button>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+              <label class="sm:col-span-6 relative flex items-center">
+                <span class="sr-only">Search activities</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-input" type="search" placeholder="Search walking, cycling, sports..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <label class="sm:col-span-3 flex flex-col">
+                <span class="sr-only">From date</span>
+                <input id="filter-from-date" type="date" aria-label="From date" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <label class="sm:col-span-3 flex flex-col">
+                <span class="sr-only">To date</span>
+                <input id="filter-to-date" type="date" aria-label="To date" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+            </div>
+
+            <div id="category-chips" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by activity category"></div>
+            <div id="history-list" class="flex flex-col gap-gutter-sm"></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- TAB 2: ACTIVITY LOG (Focused View) -->
+      <div id="tab-panel-history" hidden class="tab-panel flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Full Activity Log</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">All saved sessions persist in your browser—edit, delete, or filter anytime.</p>
+            </div>
+            <button type="button" id="log-tab-add-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span>Add entry</span>
+            </button>
+          </div>
+          <div id="full-history-mirror" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: COACH & MILESTONES -->
+      <div id="tab-panel-coach" hidden class="tab-panel flex flex-col gap-gutter-lg">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Streak Badges</h2>
+              <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">local_fire_department</span>
+            </header>
+            <div id="streak-badges-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Personal Milestones</h2>
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">trophy</span>
+            </header>
+            <div id="milestones-list" class="flex flex-col gap-gutter-sm"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Legal, Intellectual Property (IP), Terms & Privacy Footer -->
+    <footer class="max-w-6xl w-full mx-auto px-gutter-lg pb-gutter-lg">
+      <div class="bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-low/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">© 2026 Deepanshu Murmu. All rights reserved. FitStreak name, logo, activity taxonomy and code belong to Deepanshu Murmu.</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">100% browser-local privacy (zero external servers). Wellness &amp; 20-20-20 reminders are informational only, not medical advice.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+          <a href="../legal-terms/TermsOfService.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">Terms</a>
+          <a href="../legal-privacy/PrivacyPolicy.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">Privacy</a>
+          <a href="../legal-ip/IntellectualProperty.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">IP Notice</a>
+          <a href="../legal-disclaimers/Disclaimers.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">Disclaimers</a>
+          <a href="../onboarding-tutorial/OnboardingTutorial.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">Tutorial</a>
+          <a href="../fitstreak-mobile/FitStreakMobile.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">Mobile view</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- F1 & F3: Glassmorphism Log / Edit Activity Modal -->
+  <div id="activity-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant rounded-lg w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface">Log activity</h2>
+        <button id="close-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container hover:text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="activity-form" novalidate class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="entry-id-input">
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Date</span>
+          <input id="entry-date-input" type="date" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="entry-activity-select" class="font-label text-label-md text-light-on-surface">Category</label>
+          <select id="entry-activity-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <option value="Walking">Walking</option>
+            <option value="Cycling">Cycling</option>
+            <option value="Sports">Sports (India &amp; Worldwide)</option>
+            <option value="Esports">Esports (India &amp; Worldwide)</option>
+            <option value="Running">Running &amp; Athletics</option>
+            <option value="Yoga">Yoga &amp; Pranayama</option>
+            <option value="Fitness">Fitness, Gym &amp; Calisthenics</option>
+            <option value="Dance">Dance &amp; Martial Arts</option>
+            <option value="Custom">Other (custom)</option>
+          </select>
+          <input id="entry-custom-activity-input" type="text" hidden placeholder="e.g. Rock Climbing, Rowing" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </div>
+
+        <div id="subactivity-wrap" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="subactivity-search-input" class="font-label text-label-md text-light-on-surface">Choose activity (tap one)</label>
+            <span id="subactivity-count-badge" class="font-body text-body-sm text-light-on-surface-variant"></span>
+          </div>
+          <input id="subactivity-search-input" type="search" placeholder="Search 100+ global &amp; traditional activities..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          <div id="entry-subactivity-mcq" role="radiogroup" aria-label="Activity title options" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-xs max-h-48 overflow-y-auto p-1"></div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Minutes</span>
+          <input id="entry-minutes-input" type="number" min="1" max="600" placeholder="e.g. 30" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Energy after (1–5)</span>
+          <div id="energy-rating-group" class="grid grid-cols-5 gap-gutter-xs" role="radiogroup" aria-label="Energy after activity">
+            <button type="button" data-energy="1" class="energy-btn py-gutter-sm rounded border border-light-outline-variant font-mono text-mono-md text-light-on-surface bg-light-surface-container-low cursor-pointer">1</button>
+            <button type="button" data-energy="2" class="energy-btn py-gutter-sm rounded border border-light-outline-variant font-mono text-mono-md text-light-on-surface bg-light-surface-container-low cursor-pointer">2</button>
+            <button type="button" data-energy="3" class="energy-btn py-gutter-sm rounded border border-light-outline-variant font-mono text-mono-md text-light-on-surface bg-light-surface-container-low cursor-pointer">3</button>
+            <button type="button" data-energy="4" class="energy-btn py-gutter-sm rounded border border-light-outline-variant font-mono text-mono-md text-light-on-surface bg-light-surface-container-low cursor-pointer">4</button>
+            <button type="button" data-energy="5" class="energy-btn py-gutter-sm rounded border border-light-outline-variant font-mono text-mono-md text-light-on-surface bg-light-surface-container-low cursor-pointer">5</button>
+          </div>
+        </div>
+
+        <p id="form-error-msg" role="alert" hidden class="px-gutter-md py-gutter-sm rounded bg-light-error-container text-light-on-error-container font-body text-body-sm"></p>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="cancel-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span>Cancel</span>
+          </button>
+          <button id="save-entry-btn" type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">
+            <span>Save activity</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CSV / JSON Export & Backup Modal -->
+  <div id="backup-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-lg w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 id="backup-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Export &amp; Backup</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy your browser history as CSV or JSON, or restore from JSON.</p>
+        </div>
+        <button id="close-backup-btn" type="button" aria-label="Close backup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Live Backup Preview</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="copy-csv-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md cursor-pointer">Copy CSV</button>
+            <button id="copy-json-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">Copy JSON</button>
+          </div>
+        </div>
+        <textarea id="backup-preview-box" readonly rows="5" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+        <p id="backup-copy-status" class="font-body text-body-sm text-light-primary dark:text-dark-primary" hidden></p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <label for="restore-json-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Restore from JSON</label>
+        <textarea id="restore-json-input" rows="3" placeholder="Paste JSON array here, e.g. [{&#34;date&#34;:&#34;2026-12-10&#34;,&#34;activity&#34;:&#34;Walking&#34;,&#34;detail&#34;:&#34;Brisk Walk&#34;,&#34;minutes&#34;:30,&#34;energy&#34;:4}]" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p id="restore-status-msg" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" hidden></p>
+          <button id="restore-json-btn" type="button" class="ml-auto px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">Restore JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/FitStreakDashboard.js"></script>
+
+  <!-- Floating Bottom Glassmorphism Hydration Dock -->
+  <div class="fixed bottom-4 inset-x-0 z-40 pointer-events-none flex justify-center px-gutter-md">
+    <div class="pointer-events-auto bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-full shadow-lg px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hydration</span>
+        <span id="hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0 / 8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="hydration-minus" type="button" aria-label="Remove one glass of water" class="w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">-</button>
+        <button id="hydration-plus" type="button" aria-label="Add one glass of water" class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">+</button>
+      </div>
+    </div>
+  </div>
+  <script src="../js/FitStreakDashboard-2.js"></script>
+
+
+</body></html>
