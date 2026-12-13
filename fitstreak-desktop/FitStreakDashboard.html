@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     [hidden] { display: none !important; }
     .reveal-section {
       opacity: 0;
@@ -57,28 +53,28 @@
         <div class="flex items-center gap-gutter-sm">
           <!-- Dark Mode Toggle -->
           <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span id="theme-icon"  aria-hidden="true"></span>
           </button>
 
           <!-- Backup / Export Button -->
-          <button id="open-backup-btn" type="button" aria-label="Backup and export the log" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_download</span>
+          <button id="open-backup-btn" type="button" aria-label="Backup &amp; Export CSV/JSON" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span  aria-hidden="true" data-fs-icon="arrow-down-tray" data-fs-icon-class="text-title-md"></span>
           </button>
 
           <!-- Onboarding Guide & Legal Link -->
           <a href="../onboarding-tutorial/OnboardingTutorial.html" aria-label="First-Time Tutorial &amp; Legal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span  aria-hidden="true" data-fs-icon="question-mark-circle" data-fs-icon-class="text-title-md"></span>
           </a>
 
           <!-- Streak Badge -->
           <div id="streak-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_fire_department</span>
+            <span  aria-hidden="true" data-fs-icon="fire" data-fs-icon-class="text-body-lg"></span>
             <span id="streak-text" class="tabular-nums">0-day streak</span>
           </div>
 
           <!-- Primary CTA -->
           <button id="open-log-modal-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span  aria-hidden="true" data-fs-icon="plus" data-fs-icon-class="text-title-lg"></span>
             <span>Log activity</span>
           </button>
         </div>
@@ -121,11 +117,11 @@
               </div>
               <div class="flex items-center gap-gutter-xs shrink-0">
                 <button id="exam-mode-toggle-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+                  <span  aria-hidden="true" data-fs-icon="book-open" data-fs-icon-class="text-body-lg"></span>
                   <span id="exam-mode-label">Exam-Week Mode</span>
                 </button>
                 <button id="edit-goal-toggle-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container cursor-pointer shrink-0">
-                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span  aria-hidden="true" data-fs-icon="pencil" data-fs-icon-class="text-body-lg"></span>
                   <span>Edit goal</span>
                 </button>
               </div>
@@ -170,7 +166,7 @@
           <article class="lg:col-span-3 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Total active time</h3>
-              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+              <span  aria-hidden="true" data-fs-icon="clock" data-fs-icon-class="text-title-lg text-light-primary"></span>
             </header>
             <div>
               <p id="kpi-total-minutes" class="font-display text-display-lg text-light-on-surface tabular-nums">180 min</p>
@@ -186,7 +182,7 @@
           <article class="lg:col-span-3 bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Active days</h3>
-              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">calendar_today</span>
+              <span  aria-hidden="true" data-fs-icon="calendar-days" data-fs-icon-class="text-title-lg text-light-primary"></span>
             </header>
             <div>
               <p id="kpi-active-days" class="font-display text-display-lg text-light-on-surface tabular-nums">4 / 7</p>
@@ -203,7 +199,7 @@
             <header class="flex items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+                  <span  aria-hidden="true" data-fs-icon="light-bulb" data-fs-icon-class="text-title-lg"></span>
                 </div>
                 <div>
                   <h2 class="font-headline text-title-lg text-light-on-surface">AI Fitness Coach</h2>
@@ -223,7 +219,7 @@
                 <h2 class="font-headline text-title-lg text-light-on-surface">Movement timer</h2>
                 <p class="font-body text-body-sm text-light-on-surface-variant">Time a break &amp; log in one tap</p>
               </div>
-              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">timer</span>
+              <span  aria-hidden="true" data-fs-icon="clock" data-fs-icon-class="text-title-lg text-light-primary"></span>
             </header>
             <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm">
               <span id="timer-display" class="font-mono text-headline-lg text-light-on-surface tabular-nums">00:00</span>
@@ -280,7 +276,7 @@
             <div class="flex items-center gap-gutter-sm">
               <span id="share-streak-status" class="font-label text-label-md text-light-primary dark:text-dark-primary" hidden>Streak card copied!</span>
               <button id="copy-streak-card-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+                <span  aria-hidden="true" data-fs-icon="share" data-fs-icon-class="text-body-lg"></span>
                 <span>Share card</span>
               </button>
             </div>
@@ -292,7 +288,7 @@
         <section id="esports-panel" aria-label="Esports tracking" class="reveal-section fs-card">
           <div class="fs-card-head">
             <div class="fs-card-head-main">
-              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+              <span  aria-hidden="true" data-fs-icon="computer-desktop" data-fs-icon-class="fs-card-icon"></span>
               <div>
                 <h2 class="fs-card-title">Esports log &mdash; tracked, not counted</h2>
                 <p class="fs-card-sub">Gaming sessions are saved with your history and measured here on their own. They never add to active minutes, active days, your weekly goal, streaks or either alert, because this build scores physical activity. Log one and watch the physical numbers stay exactly where they are.</p>
@@ -336,7 +332,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
               <label class="sm:col-span-6 relative flex items-center">
                 <span class="sr-only">Search activities</span>
-                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <span  aria-hidden="true" data-fs-icon="magnifying-glass" data-fs-icon-class="text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none"></span>
                 <input id="search-input" type="search" placeholder="Search walking, cycling, sports..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
               </label>
               <label class="sm:col-span-3 flex flex-col">
@@ -357,7 +353,7 @@
         <section id="automation-panel" class="reveal-section fs-card" aria-label="Automations">
           <div class="fs-card-head">
             <div class="fs-card-head-main">
-              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">smart_toy</span>
+              <span  aria-hidden="true" data-fs-icon="cpu-chip" data-fs-icon-class="fs-card-icon"></span>
               <div>
                 <h2 class="fs-card-title">Automations running now</h2>
                 <p class="fs-card-sub">These are not placeholders: each one is computed from your saved data every time the dashboard renders.</p>
@@ -378,7 +374,7 @@
               <p class="font-body text-body-md text-light-on-surface-variant">All saved sessions persist in your browser—edit, delete, or filter anytime.</p>
             </div>
             <button type="button" id="log-tab-add-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span  aria-hidden="true" data-fs-icon="plus" data-fs-icon-class="text-title-lg"></span>
               <span>Add entry</span>
             </button>
           </div>
@@ -391,7 +387,7 @@
       <section id="coach-plan-card" class="reveal-section fs-card" aria-label="This week's plan">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">route</span>
+            <span  aria-hidden="true" data-fs-icon="arrow-path" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Today's plan, built from your data</h2>
               <p class="fs-card-sub">The coach reads your week, works out the gap to your goal and offers sessions you can log in one tap. Nothing is pre-filled and nothing is logged until you press the button.</p>
@@ -418,7 +414,7 @@
           <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <header class="flex items-center justify-between">
               <h2 class="font-headline text-headline-md text-light-on-surface">Streak Badges</h2>
-              <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">local_fire_department</span>
+              <span  aria-hidden="true" data-fs-icon="fire" data-fs-icon-class="text-headline-md text-light-tertiary"></span>
             </header>
             <div id="streak-badges-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
           </article>
@@ -426,7 +422,7 @@
           <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <header class="flex items-center justify-between">
               <h2 class="font-headline text-headline-md text-light-on-surface">Personal Milestones</h2>
-              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">trophy</span>
+              <span  aria-hidden="true" data-fs-icon="trophy" data-fs-icon-class="text-headline-md text-light-primary"></span>
             </header>
             <div id="milestones-list" class="flex flex-col gap-gutter-sm"></div>
           </article>
@@ -459,7 +455,7 @@
       <header class="flex items-center justify-between gap-gutter-sm">
         <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface">Log activity</h2>
         <button id="close-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container hover:text-light-on-surface cursor-pointer">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span  aria-hidden="true" data-fs-icon="x-mark" data-fs-icon-class="text-title-lg"></span>
         </button>
       </header>
 
@@ -529,14 +525,14 @@
 
   <!-- CSV / JSON Export & Backup Modal -->
   <div id="backup-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
-    <div class="fs-modal-panel bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-lg w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-lg w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
       <header class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 id="backup-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Export &amp; Backup</h2>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Download your log in any format, print it, or restore from JSON.</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy your browser history as CSV or JSON, or restore from JSON.</p>
         </div>
         <button id="close-backup-btn" type="button" aria-label="Close backup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span  aria-hidden="true" data-fs-icon="x-mark" data-fs-icon-class="text-title-lg"></span>
         </button>
       </header>
 
@@ -575,13 +571,13 @@
   <script src="../js/restore.js" defer></script>
   <script src="../js/export.js" defer></script>
   <script src="../js/push.js" defer></script>
-  <script src="../js/FitStreakDashboard.js"></script>
+  <script src="../js/FitStreakDashboard.js" defer></script>
 
   <!-- Floating Bottom Glassmorphism Hydration Dock -->
   <div class="fixed bottom-4 inset-x-0 z-40 pointer-events-none flex justify-center px-gutter-md">
     <div class="pointer-events-auto bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-full shadow-lg px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
       <div class="flex items-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span  aria-hidden="true" data-fs-icon="beaker" data-fs-icon-class="text-title-md text-light-primary dark:text-dark-primary"></span>
         <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hydration</span>
         <span id="hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0 / 8</span>
       </div>
@@ -591,7 +587,7 @@
       </div>
     </div>
   </div>
-  <script src="../js/FitStreakDashboard-2.js"></script>
+  <script src="../js/FitStreakDashboard-2.js" defer></script>
 
 
 </body></html>

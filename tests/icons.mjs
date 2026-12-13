@@ -17,6 +17,9 @@ const PREVIEW = process.env.ICONS_PREVIEW_DIR;
 /* Converted in this batch. Add a page here when its swap lands. */
 const CONVERTED = [
   'index.html',
+  'fitstreak-desktop/FitStreakDashboard.html',
+  'fitstreak-mobile/FitStreakMobile.html',
+  'admin/AdminConsole.html',
   'legal-terms/TermsOfService.html',
   'legal-privacy/PrivacyPolicy.html',
   'legal-ip/IntellectualProperty.html',
@@ -77,7 +80,8 @@ try {
           var empty = slots.filter(function (s) { return !s.querySelector('svg'); })
             .map(function (s) { return s.getAttribute('data-fs-icon'); });
           var stray = document.body.textContent.match(/accessibility_new|water_drop|dark_mode|light_mode|sports_esports|smart_display|graphic_eq/g) || [];
-          var theme = document.getElementById('theme-icon') || document.getElementById('home-theme-icon');
+          var theme = document.getElementById('theme-icon') || document.getElementById('home-theme-icon')
+            || document.getElementById('m-theme-icon');
           var a11y = document.getElementById('fs-a11y-btn');
           return {
             slots: slots.length,
@@ -96,7 +100,8 @@ try {
         assert(state.overflow <= 1, page + ' overflows at ' + width + 'px: ' + state.overflow);
 
         const place = await b.evaluate(`(function () {
-          var tb = document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn');
+          var tb = document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn')
+            || document.getElementById('m-theme-btn');
           var t = tb.getBoundingClientRect();
           var l = document.getElementById('fs-lang-btn');
           var lr = l ? l.getBoundingClientRect() : null;
@@ -111,8 +116,10 @@ try {
         }
 
         const swapped = await b.evaluate(`(function () {
-          var btn = document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn');
-          var icon = document.getElementById('theme-icon') || document.getElementById('home-theme-icon');
+          var btn = document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn')
+            || document.getElementById('m-theme-btn');
+          var icon = document.getElementById('theme-icon') || document.getElementById('home-theme-icon')
+            || document.getElementById('m-theme-icon');
           var before = icon.innerHTML;
           var wasDark = document.documentElement.classList.contains('dark');
           btn.click();
@@ -121,14 +128,15 @@ try {
         })()`);
         assert.notEqual(swapped.before, swapped.after, page + ' theme icon did not change on click');
         assert.notEqual(swapped.wasDark, swapped.nowDark, page + ' theme did not switch on click');
-        await b.evaluate(`(document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn')).click()`);
+        await b.evaluate(`(document.getElementById('theme-toggle-btn') || document.getElementById('home-theme-btn') || document.getElementById('m-theme-btn')).click()`);
       }
       if (PREVIEW) {
-        for (const page of ['index.html', 'legal-terms/TermsOfService.html', 'tutorials/Tutorials.html',
-          'esports-directory/EsportsDirectory.html', 'notes/FAQ.html']) {
+        for (const page of ['index.html', 'fitstreak-desktop/FitStreakDashboard.html', 'fitstreak-mobile/FitStreakMobile.html',
+          'admin/AdminConsole.html', 'legal-terms/TermsOfService.html', 'tutorials/Tutorials.html']) {
           await b.goto(base + page);
           await sleep(300);
-          await b.screenshot(`${PREVIEW}/${page === 'index.html' ? 'home' : page.split('/')[0]}-${width}.png`);
+          const name = page === 'index.html' ? 'home' : page.split('/')[0];
+          await b.screenshot(`${PREVIEW}/${name}-${width}.png`);
         }
       }
       assert.deepEqual(b.errors, []);

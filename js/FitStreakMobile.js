@@ -147,7 +147,7 @@
         if (!banner) return;
         if (!demoMode) { banner.hidden = true; banner.innerHTML = ''; return; }
         banner.hidden = false;
-        banner.innerHTML = '<span class="fs-demo-banner-text"><span class="material-symbols-outlined" aria-hidden="true">science</span><span><strong>Demo data is loaded.</strong> ' + entries.length + ' sample sessions. Clear it before you log your own week.</span></span>'
+        banner.innerHTML = '<span class="fs-demo-banner-text">' + window.FS_ICON('beaker') + '<span><strong>Demo data is loaded.</strong> ' + entries.length + ' sample sessions. Clear it before you log your own week.</span></span>'
           + '<button type="button" id="m-demo-clear" class="fs-demo-banner-btn">Clear</button>';
         const btn = banner.querySelector('#m-demo-clear');
         if (btn) btn.addEventListener('click', () => { clearAllData(); render(); });
@@ -227,7 +227,7 @@ function render() {
         const tr = (window.FS_UX && window.FS_UX.t) ? window.FS_UX.t : function (x) { return x; };
         document.getElementById('m-alerts-container').innerHTML = alerts.map(a => `
           <div role="alert" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md ${a.v === 'warning' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container/90 backdrop-blur-md text-light-on-secondary-container border border-light-outline-variant'}">
-            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${a.icon}</span>
+            ${window.FS_ICON(window.FS_ICON_NAME(a.icon), 'text-title-md shrink-0')}
             <span class="font-body text-body-sm" data-design-text-token="body-sm">${tr(a.text)}</span>
           </div>
         `).join('');
@@ -346,7 +346,7 @@ function render() {
         if (entries.length === 0) {
           mHistoryList.innerHTML = `
             <div class="fs-empty" id="m-empty-state">
-              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">exercise</span>
+              ${window.FS_ICON('heart', 'text-headline-md text-light-primary')}
               <h3>No sessions saved yet</h3>
               <p>Your log is empty, so the ring, active days and alerts stay at zero until you add something. Nothing is pre-filled: the numbers are always your own.</p>
               <div class="fs-empty-actions">
@@ -368,7 +368,7 @@ function render() {
           <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest/85 border border-light-outline-variant">
             <div class="flex items-center gap-gutter-sm min-w-0">
               <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">${ICONS[item.activity] || 'fitness_center'}</span>
+                ${window.FS_ICON(window.FS_ICON_NAME(ICONS[item.activity] || 'fitness_center'), 'text-title-md')}
               </div>
               <div class="min-w-0">
                 <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${titleText}</p>
@@ -378,10 +378,10 @@ function render() {
             <div class="flex items-center gap-gutter-xs shrink-0">
               <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">${item.minutes}m</span>
               <button type="button" data-edit="${item.id}" aria-label="Edit ${titleText}" class="m-edit-btn w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                ${window.FS_ICON('pencil', 'text-body-lg')}
               </button>
               <button type="button" data-del="${item.id}" aria-label="Delete ${titleText}" class="m-del-btn w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                ${window.FS_ICON('trash', 'text-body-lg')}
               </button>
             </div>
           </div>
@@ -560,7 +560,7 @@ function render() {
       function applyMobileTheme(mode) {
         const isDark = mode === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
-        if (mThemeIcon) mThemeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (mThemeIcon && window.FS_THEME_ICON) window.FS_THEME_ICON(mThemeIcon, isDark);
       }
       applyMobileTheme(safeRead(THEME_KEY, 'light'));
       if (mThemeBtn) {
@@ -669,7 +669,7 @@ function render() {
             { activity: 'Yoga', detail: 'Surya Namaskar', minutes: 20, label: 'Short on time' }
           ];
         box.innerHTML = ideas.map((idea, i) => '<div class="fs-admin-row">'
-          + '<span class="material-symbols-outlined" aria-hidden="true">' + (ICONS[idea.activity] || 'fitness_center') + '</span>'
+          + window.FS_ICON(window.FS_ICON_NAME(ICONS[idea.activity] || 'fitness_center'))
           + '<div class="fs-admin-row-main"><p class="fs-admin-row-title">' + idea.activity + ' ' + idea.minutes + ' min</p>'
           + '<p class="fs-admin-row-sub">' + idea.label + (remaining ? ' · ' + remaining + ' min left this week' : '') + '</p></div>'
           + '<button type="button" class="fs-btn fs-btn-primary" data-mplan="' + i + '">Log</button></div>').join('');

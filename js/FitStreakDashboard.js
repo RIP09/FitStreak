@@ -259,7 +259,7 @@ function computeStats() {
         container.innerHTML = alerts.map(a => `
           <div role="alert" data-component-id="alert-${a.variant}" data-component-type="alert" data-component-variant="${a.variant}" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md ${a.variant === 'warning' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container/90 backdrop-blur-md text-light-on-secondary-container border border-light-outline-variant'}">
             <div class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">${a.icon}</span>
+              ${window.FS_ICON(window.FS_ICON_NAME(a.icon), 'text-title-lg shrink-0')}
               <span class="font-body text-body-md" data-design-text-token="body-md">${tr(a.text)}</span>
             </div>
             ${a.actionLabel ? `<button type="button" class="alert-log-trigger px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shrink-0 cursor-pointer"><span data-design-text-token="label-md">${a.actionLabel}</span></button>` : ''}
@@ -314,7 +314,7 @@ function computeStats() {
           return `
             <button type="button" data-day="${iso}" aria-label="${label}" title="${label}" class="day-pick-btn flex flex-col items-center gap-gutter-xs rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
               <span class="w-6 h-6 rounded-full flex items-center justify-center ${active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-high text-light-on-surface-variant'}">
-                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">${active ? 'check' : 'remove'}</span>
+                ${window.FS_ICON(window.FS_ICON_NAME(active ? 'check' : 'remove'), 'text-body-sm')}
               </span>
               <span class="font-label text-label-sm text-light-on-surface-variant">${dayShort}</span>
             </button>
@@ -387,7 +387,7 @@ function computeStats() {
         ];
         document.getElementById('streak-badges-grid').innerHTML = badges.map(b => `
           <div class="p-gutter-md rounded-md border flex flex-col items-center text-center gap-gutter-xs ${b.unlocked ? 'bg-light-secondary-container border-light-primary text-light-on-secondary-container' : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface-variant'}">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">${b.icon}</span>
+            ${window.FS_ICON(window.FS_ICON_NAME(b.icon), 'text-headline-md')}
             <p class="font-label text-label-md">${b.title}</p>
             <span class="font-body text-body-sm">${b.unlocked ? 'Unlocked' : stats.streak + '/' + b.req + ' days'}</span>
           </div>
@@ -431,7 +431,7 @@ function computeStats() {
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-xs">
-                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">${ACTIVITY_ICONS[name] || 'fitness_center'}</span>
+                  ${window.FS_ICON(window.FS_ICON_NAME(ACTIVITY_ICONS[name] || 'fitness_center'), 'text-title-md text-light-primary')}
                   <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${name}</span>
                 </div>
                 <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${mins} min (${sharePct}%)</span>
@@ -454,7 +454,7 @@ function computeStats() {
             <div class="flex flex-col gap-gutter-xs opacity-70">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-xs">
-                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">${ACTIVITY_ICONS[name] || 'fitness_center'}</span>
+                  ${window.FS_ICON(window.FS_ICON_NAME(ACTIVITY_ICONS[name] || 'fitness_center'), 'text-title-md text-light-on-surface-variant')}
                   <span class="font-label text-label-lg text-light-on-surface">${name}</span>
                 </div>
                 <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${mins} min</span>
@@ -487,7 +487,7 @@ function computeStats() {
           <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low/90 border border-light-outline-variant">
             <div class="flex items-center gap-gutter-md min-w-0">
               <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${icon}</span>
+                ${window.FS_ICON(window.FS_ICON_NAME(icon), 'text-title-lg')}
               </div>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -501,10 +501,10 @@ function computeStats() {
             <div class="flex items-center gap-gutter-sm shrink-0 ml-auto">
               <span class="font-mono text-mono-md text-light-primary tabular-nums mr-gutter-xs" data-design-text-token="mono-md">${item.minutes} min</span>
               <button type="button" data-edit-id="${item.id}" aria-label="Edit ${titleText}" class="edit-entry-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                ${window.FS_ICON('pencil', 'text-body-lg')}
               </button>
               <button type="button" data-delete-id="${item.id}" aria-label="Delete ${titleText}" class="delete-entry-btn inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                ${window.FS_ICON('trash', 'text-body-lg')}
               </button>
             </div>
           </div>
@@ -550,7 +550,7 @@ function computeStats() {
         if (entries.length === 0) {
           const emptyLogHTML = `
             <div class="fs-empty" id="fs-empty-state">
-              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">exercise</span>
+              ${window.FS_ICON('heart', 'text-headline-md text-light-primary')}
               <h3>No sessions saved yet</h3>
               <p>Your log is empty, so every total above stays at zero until you add something. Nothing is pre-filled: the numbers you see are always your own.</p>
               <div class="fs-empty-actions">
@@ -635,7 +635,7 @@ function computeStats() {
                   ${joined ? 'Joined Challenge' : 'Join Challenge'}
                 </button>
                 <button type="button" data-challenge-share="${ch.id}" class="fs-challenge-share">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">ios_share</span>
+                  ${window.FS_ICON('arrow-up-tray', 'text-body-md')}
                   <span>${joined ? 'Share my progress' : 'Share this challenge'}</span>
                 </button>
               </div>
@@ -691,7 +691,7 @@ function computeStats() {
         if (!banner) return;
         if (!demoMode) { banner.hidden = true; banner.innerHTML = ''; return; }
         banner.hidden = false;
-        banner.innerHTML = '<span class="fs-demo-banner-text"><span class="material-symbols-outlined" aria-hidden="true">science</span><span><strong>Demo data is loaded.</strong> ' + entries.length + ' sample sessions, so the charts and both alerts have something to show. Clear it before you log your own week.</span></span>'
+        banner.innerHTML = '<span class="fs-demo-banner-text">' + window.FS_ICON('beaker') + '<span><strong>Demo data is loaded.</strong> ' + entries.length + ' sample sessions, so the charts and both alerts have something to show. Clear it before you log your own week.</span></span>'
           + '<button type="button" id="demo-banner-clear" class="fs-demo-banner-btn">Clear demo data</button>';
         const clearBtn = banner.querySelector('#demo-banner-clear');
         if (clearBtn) clearBtn.addEventListener('click', function () { clearAllData(); renderAll(); });
@@ -772,7 +772,7 @@ function computeStats() {
         const ideas = planIdeas(stats);
         box.innerHTML = ideas.map(function (idea, i) {
           return '<div class="fs-admin-row">'
-            + '<span class="material-symbols-outlined" aria-hidden="true">' + (ACTIVITY_ICONS[idea.activity] || 'fitness_center') + '</span>'
+            + window.FS_ICON(window.FS_ICON_NAME(ACTIVITY_ICONS[idea.activity] || 'fitness_center'))
             + '<div class="fs-admin-row-main">'
             + '<p class="fs-admin-row-title">' + tr(idea.headline) + ' &middot; ' + idea.activity + ' ' + idea.minutes + ' min</p>'
             + '<p class="fs-admin-row-sub">' + tr(idea.reason) + '</p>'
@@ -837,7 +837,7 @@ function computeStats() {
         ];
         box.innerHTML = rows.map(function (r) {
           return '<div class="fs-admin-row">'
-            + '<span class="material-symbols-outlined" aria-hidden="true">' + r.icon + '</span>'
+            + window.FS_ICON(window.FS_ICON_NAME(r.icon))
             + '<div class="fs-admin-row-main"><p class="fs-admin-row-title">' + tr(r.title) + ' &middot; ' + tr(r.state) + '</p>'
             + '<p class="fs-admin-row-sub">' + tr(r.detail) + '</p></div></div>';
         }).join('');
@@ -1141,7 +1141,7 @@ function computeStats() {
       function applyTheme(mode) {
         const isDark = mode === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
-        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeIcon && window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, isDark);
       }
       applyTheme(safeRead(THEME_KEY, 'light'));
       if (themeToggleBtn) {

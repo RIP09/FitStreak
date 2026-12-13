@@ -462,4 +462,5 @@ body:has(.fs-note-main) .fs-a11y-panel{position:static;margin:0 auto 24px;left:a
 .fs-sensor-notice{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(200,120,20,.12);border:1px solid rgba(200,120,20,.35);font-size:12.5px;line-height:1.55;color:var(--fs-on-surface);}
 
 .fs-icon{width:20px;height:20px;display:inline-block;flex:0 0 auto;vertical-align:-4px;}
+.fs-icon.text-title-lg,.fs-icon.text-title-md,.fs-icon.text-headline-md,.fs-icon.text-body-lg,.fs-icon.text-body-md,.fs-icon.text-body-sm{width:1em;height:1em;}
 .fs-menu-btn .fs-icon,.fs-sports-btn .fs-icon{width:18px;height:18px;}

@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -24,7 +20,7 @@
     </a>
     <div class="fs-home-header-actions">
       <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
-        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        <span id="theme-icon"  aria-hidden="true"></span>
       </button>
       <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-ghost">Open dashboard</a>
     </div>
@@ -34,7 +30,7 @@
     <section class="fs-card" aria-label="What this console is">
       <div class="fs-card-head">
         <div class="fs-card-head-main">
-          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">admin_panel_settings</span>
+          <span  aria-hidden="true" data-fs-icon="shield-check" data-fs-icon-class="fs-card-icon"></span>
           <div>
             <h2 class="fs-card-title">Admin console</h2>
             <p class="fs-card-sub">This console administers the activity dataset stored in <strong>this browser</strong>. The contest build has no server and no accounts, so there is nothing to sign in to and no student data leaves the device. Use it to inspect and repair the dataset, load or clear the demo week, and move data between devices with export and import.</p>
@@ -63,7 +59,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">health_and_safety</span>
+            <span  aria-hidden="true" data-fs-icon="shield-check" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Dataset health</h2>
               <p class="fs-card-sub">Checks run against every saved record. Anything that fails is listed with a one-click repair.</p>
@@ -79,7 +75,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">bolt</span>
+            <span  aria-hidden="true" data-fs-icon="bolt" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Quick actions</h2>
               <p class="fs-card-sub">The same actions the student has, plus the repair tools above.</p>
@@ -101,7 +97,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">table_rows</span>
+            <span  aria-hidden="true" data-fs-icon="table-cells" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Records</h2>
               <p class="fs-card-sub">Every saved session, newest first. Edit minutes in place, delete a row, or act on everything the filters match.</p>
@@ -132,7 +128,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">add_circle</span>
+            <span  aria-hidden="true" data-fs-icon="plus-circle" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Add a record</h2>
               <p class="fs-card-sub">For a record the student forgot to log. It goes through the same validation as the app.</p>
@@ -167,7 +163,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">tune</span>
+            <span  aria-hidden="true" data-fs-icon="adjustments-horizontal" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Goal and mode</h2>
               <p class="fs-card-sub">These are the student's own settings, exposed here so an organiser can reset them before a demo.</p>
@@ -187,7 +183,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">delete_forever</span>
+            <span  aria-hidden="true" data-fs-icon="trash" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Reset</h2>
               <p class="fs-card-sub">Clears records, goal, exam mode, challenges, hydration and the demo flag in this browser. The audit log is kept unless you clear it.</p>
@@ -205,7 +201,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">swap_vert</span>
+            <span  aria-hidden="true" data-fs-icon="arrows-up-down" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Move data in and out</h2>
               <p class="fs-card-sub">This is how a dataset travels between devices, because nothing is stored on a server. Export gives you a file; import validates it and shows a preview before anything is written.</p>
@@ -223,7 +219,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">upload_file</span>
+            <span  aria-hidden="true" data-fs-icon="arrow-up-tray" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Import a JSON backup</h2>
               <p class="fs-card-sub">Paste a backup or choose the file. Nothing is written until you press Apply, and the preview tells you exactly what will land.</p>
@@ -245,7 +241,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">history</span>
+            <span  aria-hidden="true" data-fs-icon="clock" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">Audit log</h2>
               <p class="fs-card-sub">Every admin action taken in this browser, newest first, kept in local storage so a judging session can be reconstructed.</p>
@@ -264,7 +260,7 @@
       <div class="fs-card">
         <div class="fs-card-head">
           <div class="fs-card-head-main">
-            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">info</span>
+            <span  aria-hidden="true" data-fs-icon="information-circle" data-fs-icon-class="fs-card-icon"></span>
             <div>
               <h2 class="fs-card-title">What this admin console can and cannot do</h2>
               <p class="fs-card-sub">Written down so nobody has to guess what "admin" means in a browser-only build.</p>
@@ -287,5 +283,5 @@
   <script src="../js/a11y.js" defer></script>
   <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
-  <script src="../js/AdminConsolePage.js"></script>
+  <script src="../js/AdminConsolePage.js" defer></script>
 </body></html>

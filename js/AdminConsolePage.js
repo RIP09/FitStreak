@@ -62,7 +62,7 @@
   function applyTheme(mode) {
     const dark = mode === 'dark';
     document.documentElement.classList.toggle('dark', dark);
-    if (themeIcon) themeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
+    if (themeIcon && window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, dark);
   }
   applyTheme(read(K.theme, 'light'));
   if (themeBtn) themeBtn.addEventListener('click', function () {
@@ -154,7 +154,7 @@
     box.innerHTML = checks.map(function (c) {
       const ok = c.items.length === 0;
       return '<div class="fs-admin-row">'
-        + '<span class="material-symbols-outlined" aria-hidden="true">' + (ok ? 'check_circle' : 'error') + '</span>'
+        + window.FS_ICON(window.FS_ICON_NAME(ok ? 'check_circle' : 'error'))
         + '<div class="fs-admin-row-main"><p class="fs-admin-row-title">' + escapeHTML(c.label) + '</p>'
         + '<p class="fs-admin-row-sub">' + (ok ? 'Clean' : c.items.length + ' record' + (c.items.length === 1 ? '' : 's') + ' affected') + '</p></div>'
         + (ok || !c.action ? '' : '<button type="button" class="fs-btn fs-btn-ghost" data-fix="' + c.id + '">' + escapeHTML(c.fix) + '</button>')
@@ -502,7 +502,7 @@
     const esports = cleaned.filter(function (e) { return !isPhysical(e); }).length;
     if (box) {
       box.hidden = false;
-      box.innerHTML = '<div class="fs-admin-row"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span><div class="fs-admin-row-main">'
+      box.innerHTML = '<div class="fs-admin-row">' + window.FS_ICON('clipboard-document-check') + '<div class="fs-admin-row-main">'
         + '<p class="fs-admin-row-title">Preview: ' + cleaned.length + ' valid record(s)' + (invalid ? ', ' + invalid + ' skipped' : '') + '</p>'
         + '<p class="fs-admin-row-sub">' + (cleaned.length ? dates[0] + ' → ' + dates[dates.length - 1] : 'nothing to import')
         + ' · ' + (cleaned.length - esports) + ' physical · ' + esports + ' esports</p></div></div>';

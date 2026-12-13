@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     [hidden] { display: none !important; }
     .reveal-section {
       opacity: 0;
@@ -42,16 +38,16 @@
         </div>
         <div class="flex items-center gap-gutter-xs">
           <button id="m-theme-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-            <span id="m-theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+            <span id="m-theme-icon"  aria-hidden="true"></span>
           </button>
-          <button id="m-backup-btn" type="button" aria-label="Backup and export the log" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">cloud_download</span>
+          <button id="m-backup-btn" type="button" aria-label="Backup CSV/JSON" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <span  aria-hidden="true" data-fs-icon="arrow-down-tray" data-fs-icon-class="text-body-lg"></span>
           </button>
           <a href="../onboarding-tutorial/OnboardingTutorial.html" aria-label="First-Time Tutorial &amp; Legal" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">help</span>
+            <span  aria-hidden="true" data-fs-icon="question-mark-circle" data-fs-icon-class="text-body-lg"></span>
           </a>
           <div id="m-streak-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_fire_department</span>
+            <span  aria-hidden="true" data-fs-icon="fire" data-fs-icon-class="text-body-md"></span>
             <span id="m-streak-text" class="tabular-nums">0-day streak</span>
           </div>
         </div>
@@ -81,11 +77,11 @@
             <span id="m-goal-badge" class="font-label text-label-md text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full">Weekly goal</span>
             <div class="flex items-center gap-gutter-xs">
               <button id="m-exam-mode-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+                <span  aria-hidden="true" data-fs-icon="book-open" data-fs-icon-class="text-body-md"></span>
                 <span id="m-exam-mode-label">Exam Mode</span>
               </button>
               <button id="m-edit-goal-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                <span  aria-hidden="true" data-fs-icon="pencil" data-fs-icon-class="text-body-md"></span>
                 <span>Edit</span>
               </button>
             </div>
@@ -164,7 +160,7 @@
         <article id="m-esports-card" class="reveal-section fs-card">
           <div class="fs-card-head">
             <div class="fs-card-head-main">
-              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+              <span  aria-hidden="true" data-fs-icon="computer-desktop" data-fs-icon-class="fs-card-icon"></span>
               <div>
                 <h2 class="fs-card-title">Esports &mdash; tracked, not counted</h2>
                 <p class="fs-card-sub">Gaming sessions are saved in your history with their own numbers. They never add to active minutes, active days, the goal, the streak or the alerts.</p>
@@ -191,7 +187,7 @@
 
         <label class="relative flex items-center">
           <span class="sr-only">Search activities</span>
-          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <span  aria-hidden="true" data-fs-icon="magnifying-glass" data-fs-icon-class="text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none"></span>
           <input id="m-search-input" type="search" placeholder="Search activities..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest/80 pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
         </label>
 
@@ -203,7 +199,7 @@
       <div id="m-panel-coach" hidden class="flex flex-col gap-gutter-md">
         <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">psychology</span>
+            <span  aria-hidden="true" data-fs-icon="light-bulb" data-fs-icon-class="text-title-lg text-light-primary"></span>
             <h2 class="font-headline text-title-md text-light-on-surface">AI Fitness Coach</h2>
           </div>
           <p id="m-coach-text" class="font-body text-body-md text-light-on-surface"></p>
@@ -212,7 +208,7 @@
         <article class="reveal-section fs-card" aria-label="Today's plan">
           <div class="fs-card-head">
             <div class="fs-card-head-main">
-              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">route</span>
+              <span  aria-hidden="true" data-fs-icon="arrow-path" data-fs-icon-class="fs-card-icon"></span>
               <div>
                 <h2 class="fs-card-title">Today's plan</h2>
                 <p class="fs-card-sub">Built from your week. Tap a session to log it.</p>
@@ -233,7 +229,7 @@
           <div class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Campus Challenges</h2>
             <button id="m-copy-streak-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm cursor-pointer">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+              <span  aria-hidden="true" data-fs-icon="share" data-fs-icon-class="text-body-md"></span>
               <span>Share card</span>
             </button>
           </div>
@@ -252,13 +248,13 @@
     <!-- Floating Bottom Glassmorphism Hydration & Log Dock -->
     <div class="fixed bottom-3 inset-x-3 z-30 bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-2xl shadow-lg p-gutter-sm flex items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span  aria-hidden="true" data-fs-icon="beaker" data-fs-icon-class="text-title-md text-light-primary dark:text-dark-primary"></span>
         <span id="m-hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0/8</span>
         <button id="m-hydration-minus" type="button" aria-label="Remove one glass" class="w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md cursor-pointer">-</button>
         <button id="m-hydration-plus" type="button" aria-label="Add one glass" class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md cursor-pointer">+</button>
       </div>
       <button id="m-open-log-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span  aria-hidden="true" data-fs-icon="plus" data-fs-icon-class="text-title-md"></span>
         <span>Log activity</span>
       </button>
     </div>
@@ -270,7 +266,7 @@
       <header class="flex items-center justify-between">
         <h2 id="m-modal-title" class="font-headline text-title-lg text-light-on-surface">Log activity</h2>
         <button id="m-close-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant cursor-pointer">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span  aria-hidden="true" data-fs-icon="x-mark" data-fs-icon-class="text-title-lg"></span>
         </button>
       </header>
 
@@ -328,11 +324,11 @@
 
   <!-- Mobile CSV / JSON Export & Backup Modal -->
   <div id="m-backup-modal" hidden class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="m-backup-title">
-    <div class="fs-modal-panel bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border-t sm:border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl sm:rounded-lg w-full max-w-md p-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border-t sm:border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl sm:rounded-lg w-full max-w-md p-gutter-lg flex flex-col gap-gutter-sm">
       <header class="flex items-center justify-between">
         <h2 id="m-backup-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Export &amp; Backup</h2>
         <button id="m-close-backup-btn" type="button" aria-label="Close backup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span  aria-hidden="true" data-fs-icon="x-mark" data-fs-icon-class="text-title-lg"></span>
         </button>
       </header>
       <div class="flex items-center gap-gutter-xs">
@@ -361,8 +357,8 @@
   <script src="../js/restore.js" defer></script>
   <script src="../js/export.js" defer></script>
   <script src="../js/push.js" defer></script>
-  <script src="../js/FitStreakMobile.js"></script>
-  <script src="../js/FitStreakMobile-2.js"></script>
+  <script src="../js/FitStreakMobile.js" defer></script>
+  <script src="../js/FitStreakMobile-2.js" defer></script>
 
 
 </body></html>

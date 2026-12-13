@@ -8,7 +8,7 @@
       function applyTheme(m) {
         const d = m === 'dark';
         document.documentElement.classList.toggle('dark', d);
-        themeIcon.textContent = d ? 'light_mode' : 'dark_mode';
+        if (window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, d);
       }
       applyTheme(safeRead(THEME_KEY, 'light'));
       themeBtn.addEventListener('click', () => {
