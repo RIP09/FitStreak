@@ -210,9 +210,9 @@ try {
   check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
   await b.click('#fs-menu-btn');
   await sleep(150);
-  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 14, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 13, await count('#fs-menu-panel .fs-menu-item'));
   check('menu carries the tutorials', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Tutorials')`)) === true);
-  check('menu carries the admin console', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Admin console')`)) === true);
+  check('menu has no admin entry', (await q(`document.getElementById('fs-menu-panel').textContent.toLowerCase().includes('admin')`)) === false);
   check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
   check('menu carries the data actions', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Load demo data') && document.getElementById('fs-menu-panel').textContent.includes('Clear all my data')`)) === true);
   await b.click('#fs-menu-btn');
@@ -410,7 +410,7 @@ try {
     }
   }
   check('no dead links to removed pricing screens', (await q(`Array.from(document.querySelectorAll('a[href]')).filter(a => /pricing/i.test(a.getAttribute('href'))).length`)) === 0);
-  check('admin links point at the real console page', (await q(`Array.from(document.querySelectorAll('a[href*="admin" i]')).filter(a => !/AdminConsole\.html/.test(a.getAttribute('href'))).length`)) === 0);
+  check('the app never links to the admin console', (await q(`Array.from(document.querySelectorAll('a[href]')).filter(a => /admin/i.test(a.getAttribute('href'))).length`)) === 0);
 } finally {
   await b.close();
   server.close();

@@ -334,7 +334,6 @@
       + '<div class="fs-sheet-actions">'
       + '<button type="button" class="fs-btn fs-btn-primary" data-help-tour>' + (hi ? 'टूर दोबारा देखें' : 'Replay the tour') + '</button>'
       + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('onboarding-tutorial/OnboardingTutorial.html') + '">' + (hi ? 'पूरा गाइड' : 'Full guide') + '</a>'
-      + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('admin/AdminConsole.html') + '">' + (hi ? 'एडमिन कंसोल' : 'Admin console') + '</a>'
       + '</div>'
       + '<div class="fs-toggle-row">'
       + '<button type="button" class="fs-toggle" data-easy-toggle aria-pressed="false">Easy mode</button>'

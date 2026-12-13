@@ -131,7 +131,13 @@ network request, because the build has no server and no login; that is also why 
 number it cannot compute. The automation panel lists what runs on every render: auto-save, smart
 alerts, goal tracking, demo guard, exam-week protection, plan refresh and the backup reminder.
 
-## Admin console
+## Admin console (separate tool, not part of the submitted entry)
+
+The console is not linked from the app, not in the menu, not on the homepage and not in the guide:
+the FitStreak entry never routes to it. It is reachable only by its own URL,
+`/admin/AdminConsole`. It stays in this repository because the live deployment is built from it, so
+deleting the folder would break that URL; it is a separate folder with its own page and script, and
+nothing in the contest entry imports it.
 
 `admin/AdminConsole.html` administers the dataset in this browser: overview with dataset health
 checks and one-click repairs, a records table with search, filters, inline minute edits, delete,
