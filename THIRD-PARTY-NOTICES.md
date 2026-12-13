@@ -32,14 +32,6 @@ Those licences are not narrowed by `NOTICE.md`. The full licence texts are in
 - SIL Open Font License 1.1, as recorded in the embedded font's own metadata.
 - Full text: `third-party/LICENSES/OFL-1.1.txt`. Embedded in `assets/fonts.css`.
 
-## Material Symbols Outlined
-
-- Copyright 2026 Google LLC. All Rights Reserved, as recorded in the embedded font's own metadata.
-- Distributed by Google with the Material Design icons under the Apache License 2.0
-  (`third-party/LICENSES/Apache-2.0-material-design-icons.txt`). The embedded subset keeps the
-  icon font's own copyright line above; it is used only for the interface icons.
-- A 40 KB subset is embedded in `assets/fonts.css`.
-
 ## Design and logo
 
 The FitStreak logo and the "Crisp Track" visual design come from the author's own Google Stitch
@@ -80,8 +72,6 @@ Heroicons, MIT licensed, copyright (c) Tailwind Labs, Inc.
 The 24px outline SVGs are embedded inline in `js/icons.js` and in the pages, so no icon
 font and no network request is needed at runtime. Path data is unmodified.
 
-Material Symbols is still used by the pages that have not been converted yet; it is
-attributed below and will be removed from this file once the last page is converted.
 
 ## Optional scheduled reminders (server only)
 

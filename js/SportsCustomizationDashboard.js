@@ -34,7 +34,7 @@
             <div class="flex items-center gap-gutter-xs">
               <button type="button" data-run="${p.id}" class="cp-run-btn px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">+ Log</button>
               <button type="button" data-del="${p.id}" aria-label="Remove ${p.name}" class="cp-del-btn w-8 h-8 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center cursor-pointer">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                ${window.FS_ICON('trash', 'text-body-lg')}
               </button>
             </div>
           </div>

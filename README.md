@@ -197,7 +197,6 @@ the bundled audio and the app's own JavaScript.
 | **Google Stitch** | Design source. The "Crisp Track" design system, the screens and the logo were exported by the author from Stitch and ported by hand. | `assets/logo.png`, layout and tokens in `assets/app.css` |
 | **Tailwind CSS 3.4** with the forms plugin | Utility CSS, compiled once at build time. No Tailwind script or CDN is loaded at runtime. | `assets/app.css` |
 | **Bricolage Grotesque, Manrope, Spline Sans Mono** (SIL OFL 1.1) | Typefaces, embedded as data URIs so nothing is fetched from the network. | `assets/fonts.css` |
-| **Material Symbols Outlined** (Apache 2.0) | Interface icons, embedded subset. | `assets/fonts.css` |
 | **Plain JavaScript (ES2017)** | The browser app. No framework, bundler or third-party browser script. | `js/*.js` |
 | **Node.js 22** | Runs the test suite and the local static server used while testing. | `tests/` |
 | **Google Chrome, headless, over the Chrome DevTools Protocol** | Drives the 225 automated checks, and recorded every tutorial clip frame by frame. | `tests/cdp.mjs`, `tests/record-tutorials.mjs` |
@@ -228,7 +227,7 @@ This repository is public so the IAIB organisers can inspect and run it. The not
 > redistribute, or sell the original material is granted. GitHub's terms and third-party licenses
 > still apply.
 
-Third-party components (Tailwind CSS, the three fonts, Material Symbols) stay under their own
+Third-party components (Tailwind CSS, the three text fonts, Heroicons) stay under their own
 licences, with the full texts and attributions in `THIRD-PARTY-NOTICES.md` and
 `third-party/LICENSES/`. A public repository on GitHub can still be viewed and forked by other
 GitHub users, and the notice does not change that.

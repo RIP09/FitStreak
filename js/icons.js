@@ -62,9 +62,9 @@ window.FS_ICONS = {
   'minus-circle': "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z\"/>",
   'plus': "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4.5v15m7.5-7.5h-15\"/>",
 };
-/* Some lists in the app still carry the old Material Symbols names (the
-   activity categories, the alert rules, the sensor rows). This table maps them
-   once, here, instead of renaming the data on every page. */
+/* Some lists in the app still carry the old icon-font names (the activity
+   categories, the alert rules, the sensor rows). This table maps them once,
+   here, instead of renaming the data on every page. */
 window.FS_ICON_ALIASES = {
   directions_walk: 'map-pin', directions_run: 'bolt', directions_bike: 'arrow-path',
   sports_basketball: 'trophy', sports_soccer: 'trophy', sports_tennis: 'trophy',
