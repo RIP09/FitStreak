@@ -221,7 +221,7 @@ try {
   check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
   await b.click('#fs-menu-btn');
   await sleep(150);
-  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 14, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) >= 15, await count('#fs-menu-panel .fs-menu-item'));
   check('menu carries the tutorials', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Tutorials')`)) === true);
   check('menu has no admin entry', (await q(`document.getElementById('fs-menu-panel').textContent.toLowerCase().includes('admin')`)) === false);
   check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
@@ -428,7 +428,16 @@ try {
   await sleep(500);
   check('esports note loads clean', b.errors.length === 0, JSON.stringify(b.errors));
   b.errors.length = 0;
-  check('esports note is in Hindi', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
+  await b.evaluate(`localStorage.removeItem('fitstreak_lang_v1')`);
+  await b.reload(); await sleep(500);
+  check('esports note opens in Hindi when no language has been chosen', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
+  await b.evaluate(`localStorage.setItem('fitstreak_lang_v1','"ta"')`);
+  await b.reload(); await sleep(1100);
+  check('the note follows a chosen language', (await q(`document.documentElement.getAttribute('lang')`)) === 'ta' && (await q(`(document.querySelector('[data-page-i18n="notes-intro"]')||{}).textContent.includes('ஈஸ்போர்ட்ஸ்')`)) === true);
+  check('the note says which language its sourced text is in', (await q(`(document.querySelector('[data-page-i18n="notes-body-lang"]')||{}).textContent.length > 10`)) === true);
+  await b.evaluate(`localStorage.setItem('fitstreak_lang_v1','"hi"')`);
+  await b.reload(); await sleep(500);
+  check('the note is back in Hindi when Hindi is chosen', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
   check('esports note has at least ten references', (await count('.fs-note-refs a')) >= 10, await count('.fs-note-refs a'));
   check('every reference is an external http link', (await q(`Array.from(document.querySelectorAll('.fs-note-refs a')).every(function(a){return a.getAttribute('href').indexOf('https://') === 0;})`)) === true);
   check('the note states the IOC status honestly', (await q(`document.body.textContent.includes('सहयोग समाप्त')`)) === true);

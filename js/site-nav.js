@@ -14,6 +14,7 @@
   var sections = [
     { label: 'Home', icon: 'home', href: href('index.html') },
     { label: 'Dashboard', icon: 'dashboard', href: href(DASH) },
+    { label: 'Multi-sports', icon: 'sports_soccer', href: href('multi-sports/MultiSports.html') },
     { label: 'Esports log & titles', icon: 'sports_esports', href: href('esports-directory/EsportsDirectory.html') },
     { label: 'Global activities', icon: 'public', href: href('global-discovery/TraditionalGlobalDiscovery.html') },
     { label: 'Customize activities', icon: 'tune', href: href('sports-customization/SportsCustomizationDashboard.html') },
@@ -93,19 +94,67 @@
     return row || null;
   }
 
+  /* A language button that sits in the header on every page, so the choice is
+     always one tap away and not buried inside the menu. */
+  function buildLangButton() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'fs-lang-btn';
+    btn.className = 'fs-menu-btn fs-lang-btn';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-label', 'Change language');
+    btn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">translate</span>'
+      + '<span class="fs-lang-btn-code">' + currentLangCode().toUpperCase() + '</span>';
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (window.FS_UX && window.FS_UX.openLanguage) window.FS_UX.openLanguage();
+    });
+    document.addEventListener('fs:language', function () {
+      var code = currentLangCode();
+      btn.querySelector('.fs-lang-btn-code').textContent = code.toUpperCase();
+      btn.setAttribute('aria-label', 'Change language, now ' + code);
+    });
+    return btn;
+  }
+  /* Multi-sports is a visible top-level control on every page, not a menu item
+     only: it is the page that puts esports next to the other sports. */
+  function buildSportsButton() {
+    var a = document.createElement('a');
+    a.id = 'fs-sports-btn';
+    a.className = 'fs-menu-btn fs-sports-btn';
+    a.href = href('multi-sports/MultiSports.html');
+    a.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">sports_soccer</span>'
+      + '<span class="fs-sports-btn-label">Multi-sports</span>';
+    if (isCurrent(a.href)) a.setAttribute('aria-current', 'page');
+    return a;
+  }
+
+  function currentLangCode() {
+    try { return (localStorage.getItem('fitstreak_lang_v1') || '"en"').replace(/"/g, ''); } catch (e) { return 'en'; }
+  }
+
   function placeMenu() {
     var wrap = buildMenu();
+    var langBtn = buildLangButton();
+    var sportsBtn = buildSportsButton();
     var row = headerRow();
-    if (!row) { document.body.appendChild(wrap); return; }
+    if (!row) { document.body.appendChild(sportsBtn); document.body.appendChild(langBtn); document.body.appendChild(wrap); return; }
 
     /* On phone widths the header is already tight, so the menu takes the slot
        of the tutorial "?" shortcut (the same destination lives in the menu). */
     if (window.matchMedia('(max-width: 767px)').matches) {
       var help = row.querySelector('a[href*="OnboardingTutorial"]');
-      if (help && help.parentNode) { help.parentNode.replaceChild(wrap, help); return; }
+      if (help && help.parentNode) {
+        help.parentNode.replaceChild(wrap, help);
+        wrap.parentNode.insertBefore(langBtn, wrap);
+        wrap.parentNode.insertBefore(sportsBtn, langBtn);
+        return;
+      }
     }
     var controls = row.lastElementChild;
-    if (controls && controls.tagName === 'DIV') { controls.appendChild(wrap); return; }
+    if (controls && controls.tagName === 'DIV') { controls.appendChild(sportsBtn); controls.appendChild(langBtn); controls.appendChild(wrap); return; }
+    row.appendChild(sportsBtn);
+    row.appendChild(langBtn);
     row.appendChild(wrap);
   }
 
@@ -124,7 +173,50 @@
     a.setAttribute('title', 'FitStreak home');
   }
 
-  function init() { linkLogo(); placeMenu(); }
+  /* If a page hides its header actions at some width (the desktop layout does on
+     a phone), the two controls move to a small fixed bar so they stay visible. */
+  function ensureVisible(controls) {
+    controls.forEach(function (el) { el.__fsHome = el.parentNode; });
+    var check = function () {
+      /* Judge the slot, not the buttons: once moved into the fixed bar the
+         buttons are visible, which would flip the decision back and forth. */
+      var hidden = controls.some(function (el) {
+        var home = el.__fsHome || el.parentNode;
+        if (!home || !home.getBoundingClientRect) return false;
+        var st = window.getComputedStyle(home);
+        var r = home.getBoundingClientRect();
+        return st.display === 'none' || st.visibility === 'hidden' || !r.height;
+      });
+      var bar = document.getElementById('fs-topbar-fixed');
+      if (hidden) {
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'fs-topbar-fixed';
+          bar.className = 'fs-topbar-fixed';
+          document.body.appendChild(bar);
+        }
+        controls.forEach(function (el) {
+          if (!el.__fsHome) el.__fsHome = el.parentNode;
+          if (el.parentNode !== bar) bar.appendChild(el);
+        });
+      } else if (bar) {
+        /* Put the controls back where they belong before the bar goes, or they
+           would leave the document with it. */
+            controls.forEach(function (el) { if (el.__fsHome) el.__fsHome.appendChild(el); });
+        bar.remove();
+      }
+    };
+    check();
+    [120, 400, 900, 1600].forEach(function (ms) { setTimeout(check, ms); });
+    window.addEventListener('resize', check);
+    window.addEventListener('scroll', check, { passive: true });
+  }
+
+  function init() {
+    linkLogo();
+    placeMenu();
+    ensureVisible([document.getElementById('fs-sports-btn'), document.getElementById('fs-lang-btn')].filter(Boolean));
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

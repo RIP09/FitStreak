@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="hi" data-fixed-lang="hi" class="scroll-smooth"><head>
+<!DOCTYPE html><html lang="hi" data-default-lang="hi" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FitStreak — सवाल और जवाब (FAQ)</title>
@@ -36,6 +36,8 @@
       <h1>जो सबसे ज़्यादा पूछा जाता है</h1>
       <p>हर जवाब छोटा रखा गया है। जहाँ कोई बाहरी तथ्य है, उसका स्रोत साथ में है। पूरा नोट <a href="EsportsNote.html">इस पन्ने</a> पर है।</p>
     </div>
+      <p class="fs-note-langline" data-page-i18n="faq-intro"></p>
+      <p class="fs-note-langline fs-note-langline-sub" data-page-i18n="faq-body-lang"></p>
 
     <article class="fs-note-paper fs-faq">
       <section>
@@ -92,7 +94,17 @@
         <h2>एडमिन कंसोल कहाँ है?</h2>
         <p>यह ऐप का हिस्सा नहीं है और ऐप से कहीं जुड़ा नहीं है। इसे जानबूझकर अलग रखा गया है ताकि सबमिशन में सिर्फ़ वही हो जो योजना में है।</p>
       </section>
-    </article>
+    
+      <section>
+        <h2>ऐप फ़ोन के सेंसर इस्तेमाल करता है या नहीं?</h2>
+        <p>करता है, पर सिर्फ़ तब जब आप खुद शुरू करें। वॉक शुरू करने पर ब्राउज़र से लोकेशन मिलती है जिससे दूरी जुड़ती है, और मोशन सेंसर से कदमों का अंदाज़ा बनता है। वॉक के दौरान स्क्रीन जागती रहती है, और सेशन सेव होने पर हल्का कंपन होता है। निर्देशांक कहीं सेव नहीं होते और कहीं भेजे नहीं जाते — दूरी और कदम बस आपके सेशन में लिखे जाते हैं।</p>
+      </section>
+
+      <section>
+        <h2>अगर मैं लोकेशन या सेंसर की अनुमति न दूँ तो क्या होगा?</h2>
+        <p>कुछ नहीं बिगड़ता। ऐप वैसे ही चलता रहेगा, और सेंसर कार्ड साफ़ बता देगा कि कौन सी चीज़ उपलब्ध नहीं है। लैपटॉप पर मोशन और लोकेशन आम तौर पर नहीं मिलते, और कार्ड वहीं लिख देता है। नोटिफ़िकेशन भी आपकी मर्ज़ी से चालू होते हैं, और वे सिर्फ़ तब दिख सकते हैं जब पेज खुला हो, क्योंकि ऐप का कोई सर्वर नहीं है।</p>
+      </section>
+</article>
 
     <div class="fs-note-foot">
       <p>पूरा नोट, स्रोतों के साथ</p>
@@ -102,6 +114,7 @@
 
   <script src="../js/site-nav.js" defer></script>
   <script src="../js/i18n-data.js" defer></script>
+  <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
   <script>
     (function () {

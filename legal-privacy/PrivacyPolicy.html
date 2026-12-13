@@ -63,22 +63,36 @@
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">2. Information We Do Not Collect</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">We do not collect names, email addresses, GPS locations, biometric identifiers, advertising IDs, or third-party analytics cookies. No personal fitness or esports logs are ever transmitted to external servers or sold to advertisers.</p>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">2. Device Sensors (Location, Motion, Screen, Vibration, Notifications)</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">FitStreak asks the browser for a sensor only when you tap something that needs it, and every reading is used on your device only:</p>
+          <ul class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" style="margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong>Location:</strong> while a walk is being recorded, the browser reports your position every few seconds. The app uses it to add up distance between points. Coordinates are not written to storage, not shown to anyone else, and not sent anywhere. Stopping the walk ends the reading.</li>
+            <li><strong>Motion:</strong> while a walk is being recorded, the motion sensor is used to estimate a step count. Only the count is kept, inside the session you save.</li>
+            <li><strong>Screen wake lock:</strong> the screen is kept awake only while a walk is being recorded, and released when it stops.</li>
+            <li><strong>Vibration:</strong> a short vibration confirms a saved session. It carries no data.</li>
+            <li><strong>Notifications:</strong> if you switch them on, the app can show a local notification when your weekly goal is reached. It appears only while the page is open, because there is no server to deliver one later. You can switch it off again in the same card.</li>
+            <li><strong>Camera and microphone:</strong> not requested. No feature in the app needs them.</li>
+          </ul>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every one of these is optional. If you refuse a permission, or your device does not have the sensor, the app keeps working and says plainly which reading is unavailable.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">3. Your Data Rights (Access, Portability &amp; Erasure)</h3>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">3. Information We Do Not Collect</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">We do not collect names, email addresses, biometric identifiers, advertising IDs, or third-party analytics cookies. No personal fitness or esports logs are ever transmitted to external servers or sold to advertisers. Location is read only in the way section 2 describes, and coordinates are never stored or sent.</p>
+        </section>
+
+        <section class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">4. Your Data Rights (Access, Portability &amp; Erasure)</h3>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You have full control over your records: (a) <strong>Access &amp; Portability:</strong> Use the built-in Backup &amp; Export modal to copy your complete history in CSV or JSON format; (b) <strong>Erasure:</strong> Delete individual entries or clear your browser storage at any time to permanently erase all local data.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">4. Children&#39;s Privacy</h3>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">5. Children&#39;s Privacy</h3>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Because FitStreak operates entirely on-device without accounts or server collection, no personal data of children under 13 (or 16 where applicable) is collected or stored by Deepanshu Murmu.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">5. Privacy Inquiries</h3>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">6. Privacy Inquiries</h3>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">For any questions regarding this Privacy Policy or platform compliance, contact the Data Controller &amp; Product Owner: <strong>Deepanshu Murmu</strong>.</p>
         </section>
       </article>
@@ -101,6 +115,7 @@
   </div>
   <script src="../js/site-nav.js" defer></script>
   <script src="../js/i18n-data.js" defer></script>
+  <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
   <script src="../js/PrivacyPolicy.js"></script>
 

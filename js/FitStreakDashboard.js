@@ -123,6 +123,8 @@
         clearAllData: function () { clearAllData(); renderAll(); },
         isDemo: function () { return demoMode; }
       };
+      let pendingChallengeInvite = null;
+      let pendingLogCategory = null;
       /* The homepage and the shared menu hand work over through the URL, so demo,
          reset and backup work from any screen. */
       (function applyUrlAction() {
@@ -131,7 +133,13 @@
           if (params.get('demo') === '1') loadDemoData();
           else if (params.get('reset') === '1') clearAllData();
           if (params.get('backup') === '1') pendingBackupOpen = true;
-          if (params.has('demo') || params.has('reset') || params.has('backup')) {
+          /* A shared challenge card carries ?challenge=<id>, so opening it joins that group goal. */
+          const invite = params.get('challenge');
+          if (invite) pendingChallengeInvite = invite;
+          /* The multi-sports page hands a category over as ?log=Walking. */
+          const logCat = params.get('log');
+          if (logCat) pendingLogCategory = logCat;
+          if (params.has('demo') || params.has('reset') || params.has('backup') || params.has('challenge') || params.has('log')) {
             window.history.replaceState({}, '', window.location.pathname);
           }
         } catch (e) {}
@@ -594,6 +602,15 @@ function computeStats() {
         { id: 'c_esports_fit', title: 'Esports + Stretch Combo', meta: 'Demo group · 14 members', target: 4, metric: 'sessions' }
       ];
 
+      /* A shared challenge link (?challenge=<id>) joins that group goal on open. */
+      if (pendingChallengeInvite) {
+        if (CAMPUS_CHALLENGES.some(function (c) { return c.id === pendingChallengeInvite; }) && joinedChallenges.indexOf(pendingChallengeInvite) === -1) {
+          joinedChallenges = joinedChallenges.concat([pendingChallengeInvite]);
+          safeWrite('fitstreak_challenges_v1', joinedChallenges);
+        }
+        pendingChallengeInvite = null;
+      }
+
       function renderCampusChallenges(stats) {
         const grid = document.getElementById('campus-challenges-grid');
         if (!grid) return;
@@ -613,9 +630,15 @@ function computeStats() {
                   <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: ${pct}%;"></div>
                 </div>
               </div>
-              <button type="button" data-challenge-id="${ch.id}" class="join-challenge-btn w-full py-gutter-xs rounded border font-label text-label-md cursor-pointer ${joined ? 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border-light-primary dark:border-dark-primary' : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant'}">
-                ${joined ? 'Joined Challenge' : 'Join Challenge'}
-              </button>
+              <div class="flex flex-col gap-gutter-xs">
+                <button type="button" data-challenge-id="${ch.id}" class="join-challenge-btn w-full py-gutter-xs rounded border font-label text-label-md cursor-pointer ${joined ? 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border-light-primary dark:border-dark-primary' : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant'}">
+                  ${joined ? 'Joined Challenge' : 'Join Challenge'}
+                </button>
+                <button type="button" data-challenge-share="${ch.id}" class="fs-challenge-share">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">ios_share</span>
+                  <span>${joined ? 'Share my progress' : 'Share this challenge'}</span>
+                </button>
+              </div>
             </div>
           `;
         }).join('');
@@ -628,6 +651,21 @@ function computeStats() {
               : [...joinedChallenges, cid];
             safeWrite('fitstreak_challenges_v1', joinedChallenges);
             renderAll();
+          });
+        });
+
+        grid.querySelectorAll('[data-challenge-share]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ch = CAMPUS_CHALLENGES.filter(c => c.id === btn.getAttribute('data-challenge-share'))[0];
+            if (!ch || !window.FS_SHARE) return;
+            const curr = ch.metric === 'days' ? stats.activeDays : (ch.metric === 'min' ? stats.totalMinutes : stats.weekEntries.length);
+            window.FS_SHARE.open({
+              challenge: {
+                id: ch.id,
+                title: ch.title,
+                progress: Math.min(curr, ch.target) + '/' + ch.target + ' ' + ch.metric + ' this week'
+              }
+            });
           });
         });
       }
@@ -644,19 +682,7 @@ function computeStats() {
       const copyStreakBtn = document.getElementById('copy-streak-card-btn');
       if (copyStreakBtn) {
         copyStreakBtn.addEventListener('click', () => {
-          const s = computeStats();
-          const cardText = 'FitStreak Weekly Card | ' + s.streak + '-day streak | ' + s.totalMinutes + '/' + getEffectiveGoal() + ' active min (' + s.activeDays + '/7 days) | Best day: ' + s.bestDayMinutes + ' min';
-          const statusEl = document.getElementById('share-streak-status');
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(cardText).then(() => {
-              if (statusEl) { statusEl.textContent = 'Streak card copied!'; statusEl.hidden = false; }
-            }).catch(() => {
-              if (statusEl) { statusEl.textContent = cardText; statusEl.hidden = false; }
-            });
-          } else if (statusEl) {
-            statusEl.textContent = cardText;
-            statusEl.hidden = false;
-          }
+          if (window.FS_SHARE) window.FS_SHARE.open({});
         });
       }
 
@@ -1000,6 +1026,11 @@ function computeStats() {
       }
 
       document.getElementById('open-log-modal-btn').addEventListener('click', () => openModal(null));
+      if (pendingLogCategory) {
+        const cat = pendingLogCategory;
+        pendingLogCategory = null;
+        setTimeout(function () { openModal(null, null, CATEGORIES.indexOf(cat) === -1 ? 'Walking' : cat); }, 400);
+      }
       const logEsportsBtn = document.getElementById('log-esports-btn');
       if (logEsportsBtn) logEsportsBtn.addEventListener('click', () => openModal(null, null, 'Esports'));
       document.getElementById('log-tab-add-btn').addEventListener('click', () => openModal(null));

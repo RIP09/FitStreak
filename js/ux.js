@@ -25,8 +25,11 @@
 
   const LANGS = (window.FS_I18N && window.FS_I18N.langs) || [{ code: 'en', label: 'English', native: 'English' }];
   function isLang(code) { return LANGS.some(function (l) { return l.code === code; }); }
-  const storedLang = read(K.lang, 'en');
-  let lang = isLang(storedLang) ? storedLang : 'en';
+  const storedLang = read(K.lang, null);
+  /* Pages whose sourced text is Hindi open in Hindi for a first-time visitor;
+     once someone picks a language it is that language, everywhere. */
+  const defaultLang = document.documentElement.getAttribute('data-default-lang') || 'en';
+  let lang = isLang(storedLang) ? storedLang : (isLang(defaultLang) ? defaultLang : 'en');
   function dict() { return (window.FS_I18N && window.FS_I18N.dict[lang]) || {}; }
   function say() { return (window.FS_I18N && window.FS_I18N.say[lang]) || {}; }
   function langNative() {
@@ -135,10 +138,21 @@
     if (tourBtn) tourBtn.addEventListener('click', startTour);
   }
 
+  function renderPageI18n() {
+    const table = window.FS_PAGE_I18N || {};
+    document.querySelectorAll('[data-page-i18n]').forEach(function (el) {
+      const entry = table[el.getAttribute('data-page-i18n')];
+      if (!entry) return;
+      const text = entry[lang] || entry.en;
+      if (text) el.textContent = text;
+    });
+  }
+
   function applyLanguage() {
     if (!document.documentElement.hasAttribute('data-fixed-lang')) {
       document.documentElement.setAttribute('lang', lang);
     }
+    renderPageI18n();
     document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
       btn.textContent = t('Language') + ': ' + langNative();
     });
@@ -620,6 +634,7 @@
     t: t,
     apply: function () { translateTree(document.body); renderEasySummary(); },
     tour: startTour,
+    openLanguage: openLanguageSheet,
     help: openHelp,
     language: function () { return lang; },
     easy: function () { return easy; }

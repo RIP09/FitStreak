@@ -1,7 +1,7 @@
 # FitStreak contest-copy test report
 
-Run: 2026-12-13T07:48:12.694Z
-Result: **254 passed, 0 failed** (254 checks)
+Run: 2026-12-13T08:09:43.422Z
+Result: **256 passed, 1 failed** (257 checks)
 
 | # | Check | Result | Detail |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Result: **254 passed, 0 failed** (254 checks)
 | 77 | ?demo=1 cleans the URL | pass |  |
 | 78 | logo links to the homepage | pass |  |
 | 79 | menu button exists | pass |  |
-| 80 | menu opens with every section | pass | 14 |
+| 80 | menu opens with every section | pass | 15 |
 | 81 | menu carries the tutorials | pass |  |
 | 82 | menu has no admin entry | pass |  |
 | 83 | menu marks the current page | pass |  |
@@ -135,7 +135,7 @@ Result: **254 passed, 0 failed** (254 checks)
               directions_run
               3 दिन से कोई गतिविधि दर्ज नहीं है। चलिए शुरू करें!
   |
-| 126 | language switch translates the menu | pass | homeहोमdashboardडैशबोर्डsports_esportsईस्पोर्ट्स लॉग और गेम्सpublicदुनिया भर की गतिविधियाँtuneगतिविधियाँ बदलेंsticky_not |
+| 126 | language switch translates the menu | pass | homeहोमdashboardडैशबोर्डsports_soccerMulti-sportssports_esportsईस्पोर्ट्स लॉग और गेम्सpublicदुनिया भर की गतिविधियाँtuneग |
 | 127 | Hinglish is applied | pass | 
           
             
@@ -169,112 +169,115 @@ Average energy after sessions: 4. |
 | 143 | admin can reload the demo week | pass |  |
 | 144 | admin console has no horizontal overflow | pass | 0 |
 | 145 | esports note loads clean | pass | [] |
-| 146 | esports note is in Hindi | pass |  |
-| 147 | esports note has at least ten references | pass | 11 |
-| 148 | every reference is an external http link | pass |  |
-| 149 | the note states the IOC status honestly | pass |  |
-| 150 | FAQ loads clean | pass | [] |
-| 151 | FAQ answers at least ten questions | pass | 11 |
-| 152 | FAQ explains why esports is not counted | pass |  |
-| 153 | esports-directory/EsportsDirectory.html at 1440px loads clean | pass | [] |
-| 154 | esports-directory/EsportsDirectory.html at 1440px has no overflow | pass | 0 |
-| 155 | esports-directory/EsportsDirectory.html at 1440px has the section menu | pass |  |
-| 156 | esports-directory/EsportsDirectory.html at 1440px logo links home | pass |  |
-| 157 | esports-directory/EsportsDirectory.html at 390px loads clean | pass | [] |
-| 158 | esports-directory/EsportsDirectory.html at 390px has no overflow | pass | 0 |
-| 159 | esports-directory/EsportsDirectory.html at 390px has the section menu | pass |  |
-| 160 | esports-directory/EsportsDirectory.html at 390px logo links home | pass |  |
-| 161 | global-discovery/TraditionalGlobalDiscovery.html at 1440px loads clean | pass | [] |
-| 162 | global-discovery/TraditionalGlobalDiscovery.html at 1440px has no overflow | pass | 0 |
-| 163 | global-discovery/TraditionalGlobalDiscovery.html at 1440px has the section menu | pass |  |
-| 164 | global-discovery/TraditionalGlobalDiscovery.html at 1440px logo links home | pass |  |
-| 165 | global-discovery/TraditionalGlobalDiscovery.html at 390px loads clean | pass | [] |
-| 166 | global-discovery/TraditionalGlobalDiscovery.html at 390px has no overflow | pass | 0 |
-| 167 | global-discovery/TraditionalGlobalDiscovery.html at 390px has the section menu | pass |  |
-| 168 | global-discovery/TraditionalGlobalDiscovery.html at 390px logo links home | pass |  |
-| 169 | sports-customization/SportsCustomizationDashboard.html at 1440px loads clean | pass | [] |
-| 170 | sports-customization/SportsCustomizationDashboard.html at 1440px has no overflow | pass | 0 |
-| 171 | sports-customization/SportsCustomizationDashboard.html at 1440px has the section menu | pass |  |
-| 172 | sports-customization/SportsCustomizationDashboard.html at 1440px logo links home | pass |  |
-| 173 | sports-customization/SportsCustomizationDashboard.html at 390px loads clean | pass | [] |
-| 174 | sports-customization/SportsCustomizationDashboard.html at 390px has no overflow | pass | 0 |
-| 175 | sports-customization/SportsCustomizationDashboard.html at 390px has the section menu | pass |  |
-| 176 | sports-customization/SportsCustomizationDashboard.html at 390px logo links home | pass |  |
-| 177 | onboarding-tutorial/OnboardingTutorial.html at 1440px loads clean | pass | [] |
-| 178 | onboarding-tutorial/OnboardingTutorial.html at 1440px has no overflow | pass | 0 |
-| 179 | onboarding-tutorial/OnboardingTutorial.html at 1440px has the section menu | pass |  |
-| 180 | onboarding-tutorial/OnboardingTutorial.html at 1440px logo links home | pass |  |
-| 181 | onboarding-tutorial/OnboardingTutorial.html at 390px loads clean | pass | [] |
-| 182 | onboarding-tutorial/OnboardingTutorial.html at 390px has no overflow | pass | 0 |
-| 183 | onboarding-tutorial/OnboardingTutorial.html at 390px has the section menu | pass |  |
-| 184 | onboarding-tutorial/OnboardingTutorial.html at 390px logo links home | pass |  |
-| 185 | legal-terms/TermsOfService.html at 1440px loads clean | pass | [] |
-| 186 | legal-terms/TermsOfService.html at 1440px has no overflow | pass | 0 |
-| 187 | legal-terms/TermsOfService.html at 1440px has the section menu | pass |  |
-| 188 | legal-terms/TermsOfService.html keeps legal text in English with a note when translated | pass |  |
-| 189 | legal-terms/TermsOfService.html at 1440px logo links home | pass |  |
-| 190 | legal-terms/TermsOfService.html at 390px loads clean | pass | [] |
-| 191 | legal-terms/TermsOfService.html at 390px has no overflow | pass | 0 |
-| 192 | legal-terms/TermsOfService.html at 390px has the section menu | pass |  |
-| 193 | legal-terms/TermsOfService.html at 390px logo links home | pass |  |
-| 194 | legal-privacy/PrivacyPolicy.html at 1440px loads clean | pass | [] |
-| 195 | legal-privacy/PrivacyPolicy.html at 1440px has no overflow | pass | 0 |
-| 196 | legal-privacy/PrivacyPolicy.html at 1440px has the section menu | pass |  |
-| 197 | legal-privacy/PrivacyPolicy.html keeps legal text in English with a note when translated | pass |  |
-| 198 | legal-privacy/PrivacyPolicy.html at 1440px logo links home | pass |  |
-| 199 | legal-privacy/PrivacyPolicy.html at 390px loads clean | pass | [] |
-| 200 | legal-privacy/PrivacyPolicy.html at 390px has no overflow | pass | 0 |
-| 201 | legal-privacy/PrivacyPolicy.html at 390px has the section menu | pass |  |
-| 202 | legal-privacy/PrivacyPolicy.html at 390px logo links home | pass |  |
-| 203 | legal-ip/IntellectualProperty.html at 1440px loads clean | pass | [] |
-| 204 | legal-ip/IntellectualProperty.html at 1440px has no overflow | pass | 0 |
-| 205 | legal-ip/IntellectualProperty.html at 1440px has the section menu | pass |  |
-| 206 | legal-ip/IntellectualProperty.html keeps legal text in English with a note when translated | pass |  |
-| 207 | legal-ip/IntellectualProperty.html at 1440px logo links home | pass |  |
-| 208 | legal-ip/IntellectualProperty.html at 390px loads clean | pass | [] |
-| 209 | legal-ip/IntellectualProperty.html at 390px has no overflow | pass | 0 |
-| 210 | legal-ip/IntellectualProperty.html at 390px has the section menu | pass |  |
-| 211 | legal-ip/IntellectualProperty.html at 390px logo links home | pass |  |
-| 212 | legal-disclaimers/Disclaimers.html at 1440px loads clean | pass | [] |
-| 213 | legal-disclaimers/Disclaimers.html at 1440px has no overflow | pass | 0 |
-| 214 | legal-disclaimers/Disclaimers.html at 1440px has the section menu | pass |  |
-| 215 | legal-disclaimers/Disclaimers.html keeps legal text in English with a note when translated | pass |  |
-| 216 | legal-disclaimers/Disclaimers.html at 1440px logo links home | pass |  |
-| 217 | legal-disclaimers/Disclaimers.html at 390px loads clean | pass | [] |
-| 218 | legal-disclaimers/Disclaimers.html at 390px has no overflow | pass | 0 |
-| 219 | legal-disclaimers/Disclaimers.html at 390px has the section menu | pass |  |
-| 220 | legal-disclaimers/Disclaimers.html at 390px logo links home | pass |  |
-| 221 | admin/AdminConsole.html at 1440px loads clean | pass | [] |
-| 222 | admin/AdminConsole.html at 1440px has no overflow | pass | 0 |
-| 223 | admin/AdminConsole.html at 1440px has the section menu | pass |  |
-| 224 | admin/AdminConsole.html at 1440px logo links home | pass |  |
-| 225 | admin/AdminConsole.html at 390px loads clean | pass | [] |
-| 226 | admin/AdminConsole.html at 390px has no overflow | pass | 0 |
-| 227 | admin/AdminConsole.html at 390px has the section menu | pass |  |
-| 228 | admin/AdminConsole.html at 390px logo links home | pass |  |
-| 229 | tutorials/Tutorials.html at 1440px loads clean | pass | [] |
-| 230 | tutorials/Tutorials.html at 1440px has no overflow | pass | 0 |
-| 231 | tutorials/Tutorials.html at 1440px has the section menu | pass |  |
-| 232 | tutorials/Tutorials.html at 1440px logo links home | pass |  |
-| 233 | tutorials/Tutorials.html at 390px loads clean | pass | [] |
-| 234 | tutorials/Tutorials.html at 390px has no overflow | pass | 0 |
-| 235 | tutorials/Tutorials.html at 390px has the section menu | pass |  |
-| 236 | tutorials/Tutorials.html at 390px logo links home | pass |  |
-| 237 | notes/EsportsNote.html at 1440px loads clean | pass | [] |
-| 238 | notes/EsportsNote.html at 1440px has no overflow | pass | 0 |
-| 239 | notes/EsportsNote.html at 1440px has the section menu | pass |  |
-| 240 | notes/EsportsNote.html at 1440px logo links home | pass |  |
-| 241 | notes/EsportsNote.html at 390px loads clean | pass | [] |
-| 242 | notes/EsportsNote.html at 390px has no overflow | pass | 0 |
-| 243 | notes/EsportsNote.html at 390px has the section menu | pass |  |
-| 244 | notes/EsportsNote.html at 390px logo links home | pass |  |
-| 245 | notes/FAQ.html at 1440px loads clean | pass | [] |
-| 246 | notes/FAQ.html at 1440px has no overflow | pass | 0 |
-| 247 | notes/FAQ.html at 1440px has the section menu | pass |  |
-| 248 | notes/FAQ.html at 1440px logo links home | pass |  |
-| 249 | notes/FAQ.html at 390px loads clean | pass | [] |
-| 250 | notes/FAQ.html at 390px has no overflow | pass | 0 |
-| 251 | notes/FAQ.html at 390px has the section menu | pass |  |
-| 252 | notes/FAQ.html at 390px logo links home | pass |  |
-| 253 | no dead links to removed pricing screens | pass |  |
-| 254 | the app never links to the admin console | pass |  |
+| 146 | esports note opens in Hindi when no language has been chosen | pass |  |
+| 147 | the note follows a chosen language | **FAIL** |  |
+| 148 | the note says which language its sourced text is in | pass |  |
+| 149 | the note is back in Hindi when Hindi is chosen | pass |  |
+| 150 | esports note has at least ten references | pass | 11 |
+| 151 | every reference is an external http link | pass |  |
+| 152 | the note states the IOC status honestly | pass |  |
+| 153 | FAQ loads clean | pass | [] |
+| 154 | FAQ answers at least ten questions | pass | 13 |
+| 155 | FAQ explains why esports is not counted | pass |  |
+| 156 | esports-directory/EsportsDirectory.html at 1440px loads clean | pass | [] |
+| 157 | esports-directory/EsportsDirectory.html at 1440px has no overflow | pass | 0 |
+| 158 | esports-directory/EsportsDirectory.html at 1440px has the section menu | pass |  |
+| 159 | esports-directory/EsportsDirectory.html at 1440px logo links home | pass |  |
+| 160 | esports-directory/EsportsDirectory.html at 390px loads clean | pass | [] |
+| 161 | esports-directory/EsportsDirectory.html at 390px has no overflow | pass | 0 |
+| 162 | esports-directory/EsportsDirectory.html at 390px has the section menu | pass |  |
+| 163 | esports-directory/EsportsDirectory.html at 390px logo links home | pass |  |
+| 164 | global-discovery/TraditionalGlobalDiscovery.html at 1440px loads clean | pass | [] |
+| 165 | global-discovery/TraditionalGlobalDiscovery.html at 1440px has no overflow | pass | 0 |
+| 166 | global-discovery/TraditionalGlobalDiscovery.html at 1440px has the section menu | pass |  |
+| 167 | global-discovery/TraditionalGlobalDiscovery.html at 1440px logo links home | pass |  |
+| 168 | global-discovery/TraditionalGlobalDiscovery.html at 390px loads clean | pass | [] |
+| 169 | global-discovery/TraditionalGlobalDiscovery.html at 390px has no overflow | pass | 0 |
+| 170 | global-discovery/TraditionalGlobalDiscovery.html at 390px has the section menu | pass |  |
+| 171 | global-discovery/TraditionalGlobalDiscovery.html at 390px logo links home | pass |  |
+| 172 | sports-customization/SportsCustomizationDashboard.html at 1440px loads clean | pass | [] |
+| 173 | sports-customization/SportsCustomizationDashboard.html at 1440px has no overflow | pass | 0 |
+| 174 | sports-customization/SportsCustomizationDashboard.html at 1440px has the section menu | pass |  |
+| 175 | sports-customization/SportsCustomizationDashboard.html at 1440px logo links home | pass |  |
+| 176 | sports-customization/SportsCustomizationDashboard.html at 390px loads clean | pass | [] |
+| 177 | sports-customization/SportsCustomizationDashboard.html at 390px has no overflow | pass | 0 |
+| 178 | sports-customization/SportsCustomizationDashboard.html at 390px has the section menu | pass |  |
+| 179 | sports-customization/SportsCustomizationDashboard.html at 390px logo links home | pass |  |
+| 180 | onboarding-tutorial/OnboardingTutorial.html at 1440px loads clean | pass | [] |
+| 181 | onboarding-tutorial/OnboardingTutorial.html at 1440px has no overflow | pass | 0 |
+| 182 | onboarding-tutorial/OnboardingTutorial.html at 1440px has the section menu | pass |  |
+| 183 | onboarding-tutorial/OnboardingTutorial.html at 1440px logo links home | pass |  |
+| 184 | onboarding-tutorial/OnboardingTutorial.html at 390px loads clean | pass | [] |
+| 185 | onboarding-tutorial/OnboardingTutorial.html at 390px has no overflow | pass | 0 |
+| 186 | onboarding-tutorial/OnboardingTutorial.html at 390px has the section menu | pass |  |
+| 187 | onboarding-tutorial/OnboardingTutorial.html at 390px logo links home | pass |  |
+| 188 | legal-terms/TermsOfService.html at 1440px loads clean | pass | [] |
+| 189 | legal-terms/TermsOfService.html at 1440px has no overflow | pass | 0 |
+| 190 | legal-terms/TermsOfService.html at 1440px has the section menu | pass |  |
+| 191 | legal-terms/TermsOfService.html keeps legal text in English with a note when translated | pass |  |
+| 192 | legal-terms/TermsOfService.html at 1440px logo links home | pass |  |
+| 193 | legal-terms/TermsOfService.html at 390px loads clean | pass | [] |
+| 194 | legal-terms/TermsOfService.html at 390px has no overflow | pass | 0 |
+| 195 | legal-terms/TermsOfService.html at 390px has the section menu | pass |  |
+| 196 | legal-terms/TermsOfService.html at 390px logo links home | pass |  |
+| 197 | legal-privacy/PrivacyPolicy.html at 1440px loads clean | pass | [] |
+| 198 | legal-privacy/PrivacyPolicy.html at 1440px has no overflow | pass | 0 |
+| 199 | legal-privacy/PrivacyPolicy.html at 1440px has the section menu | pass |  |
+| 200 | legal-privacy/PrivacyPolicy.html keeps legal text in English with a note when translated | pass |  |
+| 201 | legal-privacy/PrivacyPolicy.html at 1440px logo links home | pass |  |
+| 202 | legal-privacy/PrivacyPolicy.html at 390px loads clean | pass | [] |
+| 203 | legal-privacy/PrivacyPolicy.html at 390px has no overflow | pass | 0 |
+| 204 | legal-privacy/PrivacyPolicy.html at 390px has the section menu | pass |  |
+| 205 | legal-privacy/PrivacyPolicy.html at 390px logo links home | pass |  |
+| 206 | legal-ip/IntellectualProperty.html at 1440px loads clean | pass | [] |
+| 207 | legal-ip/IntellectualProperty.html at 1440px has no overflow | pass | 0 |
+| 208 | legal-ip/IntellectualProperty.html at 1440px has the section menu | pass |  |
+| 209 | legal-ip/IntellectualProperty.html keeps legal text in English with a note when translated | pass |  |
+| 210 | legal-ip/IntellectualProperty.html at 1440px logo links home | pass |  |
+| 211 | legal-ip/IntellectualProperty.html at 390px loads clean | pass | [] |
+| 212 | legal-ip/IntellectualProperty.html at 390px has no overflow | pass | 0 |
+| 213 | legal-ip/IntellectualProperty.html at 390px has the section menu | pass |  |
+| 214 | legal-ip/IntellectualProperty.html at 390px logo links home | pass |  |
+| 215 | legal-disclaimers/Disclaimers.html at 1440px loads clean | pass | [] |
+| 216 | legal-disclaimers/Disclaimers.html at 1440px has no overflow | pass | 0 |
+| 217 | legal-disclaimers/Disclaimers.html at 1440px has the section menu | pass |  |
+| 218 | legal-disclaimers/Disclaimers.html keeps legal text in English with a note when translated | pass |  |
+| 219 | legal-disclaimers/Disclaimers.html at 1440px logo links home | pass |  |
+| 220 | legal-disclaimers/Disclaimers.html at 390px loads clean | pass | [] |
+| 221 | legal-disclaimers/Disclaimers.html at 390px has no overflow | pass | 0 |
+| 222 | legal-disclaimers/Disclaimers.html at 390px has the section menu | pass |  |
+| 223 | legal-disclaimers/Disclaimers.html at 390px logo links home | pass |  |
+| 224 | admin/AdminConsole.html at 1440px loads clean | pass | [] |
+| 225 | admin/AdminConsole.html at 1440px has no overflow | pass | 0 |
+| 226 | admin/AdminConsole.html at 1440px has the section menu | pass |  |
+| 227 | admin/AdminConsole.html at 1440px logo links home | pass |  |
+| 228 | admin/AdminConsole.html at 390px loads clean | pass | [] |
+| 229 | admin/AdminConsole.html at 390px has no overflow | pass | 0 |
+| 230 | admin/AdminConsole.html at 390px has the section menu | pass |  |
+| 231 | admin/AdminConsole.html at 390px logo links home | pass |  |
+| 232 | tutorials/Tutorials.html at 1440px loads clean | pass | [] |
+| 233 | tutorials/Tutorials.html at 1440px has no overflow | pass | 0 |
+| 234 | tutorials/Tutorials.html at 1440px has the section menu | pass |  |
+| 235 | tutorials/Tutorials.html at 1440px logo links home | pass |  |
+| 236 | tutorials/Tutorials.html at 390px loads clean | pass | [] |
+| 237 | tutorials/Tutorials.html at 390px has no overflow | pass | 0 |
+| 238 | tutorials/Tutorials.html at 390px has the section menu | pass |  |
+| 239 | tutorials/Tutorials.html at 390px logo links home | pass |  |
+| 240 | notes/EsportsNote.html at 1440px loads clean | pass | [] |
+| 241 | notes/EsportsNote.html at 1440px has no overflow | pass | 0 |
+| 242 | notes/EsportsNote.html at 1440px has the section menu | pass |  |
+| 243 | notes/EsportsNote.html at 1440px logo links home | pass |  |
+| 244 | notes/EsportsNote.html at 390px loads clean | pass | [] |
+| 245 | notes/EsportsNote.html at 390px has no overflow | pass | 0 |
+| 246 | notes/EsportsNote.html at 390px has the section menu | pass |  |
+| 247 | notes/EsportsNote.html at 390px logo links home | pass |  |
+| 248 | notes/FAQ.html at 1440px loads clean | pass | [] |
+| 249 | notes/FAQ.html at 1440px has no overflow | pass | 0 |
+| 250 | notes/FAQ.html at 1440px has the section menu | pass |  |
+| 251 | notes/FAQ.html at 1440px logo links home | pass |  |
+| 252 | notes/FAQ.html at 390px loads clean | pass | [] |
+| 253 | notes/FAQ.html at 390px has no overflow | pass | 0 |
+| 254 | notes/FAQ.html at 390px has the section menu | pass |  |
+| 255 | notes/FAQ.html at 390px logo links home | pass |  |
+| 256 | no dead links to removed pricing screens | pass |  |
+| 257 | the app never links to the admin console | pass |  |

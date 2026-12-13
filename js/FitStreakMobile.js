@@ -661,11 +661,7 @@ function render() {
       const mCopyStreakBtn = document.getElementById('m-copy-streak-btn');
       if (mCopyStreakBtn) {
         mCopyStreakBtn.addEventListener('click', () => {
-          const status = document.getElementById('m-share-status');
-          const text = 'FitStreak Weekly Card | ' + document.getElementById('m-streak-text').textContent + ' | ' + document.getElementById('m-goal-fraction').textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => { if (status) { status.textContent = 'Streak card copied!'; status.hidden = false; } });
-          } else if (status) { status.textContent = text; status.hidden = false; }
+          if (window.FS_SHARE) window.FS_SHARE.open({});
         });
       }
 
