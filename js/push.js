@@ -142,7 +142,7 @@
     s.id = 'fs-push';
     s.className = 'fs-card';
     s.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
-      + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">notifications_active</span>'
+      + '<span class="fs-card-icon" aria-hidden="true">' + window.FS_ICON('bell-alert') + '</span>'
       + '<div><h2 class="fs-card-title">Scheduled reminders</h2><p class="fs-card-sub">One optional evening reminder, between 8 and 9 PM India time. Your activities, goals and history stay in this browser.</p></div></div></div>'
       + '<p class="fs-sensor-readout" id="fs-push-state" aria-live="polite" data-state="off"></p>'
       + '<div class="fs-sensor-actions"><button type="button" class="fs-btn fs-btn-primary" id="fs-push-btn">Turn on evening reminder</button>'

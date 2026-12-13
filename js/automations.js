@@ -99,7 +99,7 @@
     if (!Array.isArray(runs)) runs = [];
     host.innerHTML = AUTOMATIONS.map(function (a) {
       var ran = last && last[a.id];
-      return '<li class="fs-auto-row"><span class="material-symbols-outlined" aria-hidden="true">' + (ran ? 'check_circle' : 'schedule') + '</span>'
+      return '<li class="fs-auto-row">' + window.FS_ICON(ran ? 'check-circle' : 'clock')
         + '<span class="fs-auto-name">' + a.title + '</span>'
         + '<span class="fs-auto-when">' + String(a.hour).padStart(2, '0') + ':' + String(a.minute).padStart(2, '0')
         + (a.days.length === 7 ? ' daily' : ' Monday') + '</span>'
@@ -121,7 +121,7 @@
     s.id = 'fs-automations';
     s.className = 'fs-card';
     s.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
-      + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">bolt</span>'
+      + '<span class="fs-card-icon" aria-hidden="true">' + window.FS_ICON('bolt') + '</span>'
       + '<div><h2 class="fs-card-title">Automations, on a real clock</h2>'
       + '<p class="fs-card-sub">These checks run inside this page at the times below and each one runs at most once a day. Every run is written to a list you can read. They fire only while this page is open. The optional evening reminder is separate.</p></div></div></div>'
       + '<ul class="fs-auto-list" id="fs-auto-list"></ul>'

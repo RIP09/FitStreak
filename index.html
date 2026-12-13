@@ -9,10 +9,6 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -27,7 +23,7 @@
     </a>
     <div class="fs-home-header-actions">
       <button id="home-theme-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
-        <span id="home-theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        <span id="home-theme-icon"  aria-hidden="true"></span>
       </button>
       <a href="fitstreak-desktop/FitStreakDashboard.html" id="home-open-app" class="fs-btn fs-btn-primary">Open the app</a>
     </div>
@@ -35,7 +31,7 @@
 
   <main class="fs-home-main">
     <section class="fs-hero" aria-label="What FitStreak does">
-      <span class="fs-eyebrow"><span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">bolt</span>IAIB 2026 · Health &amp; Fitness</span>
+      <span class="fs-eyebrow"><span  style="font-size:14px" aria-hidden="true" data-fs-icon="bolt"></span>IAIB 2026 · Health &amp; Fitness</span>
       <h2>Track the movement that counts. Gaming has its own log.</h2>
       <p>FitStreak scores your walking, cycling, sports, running, yoga, gym and dance minutes against a weekly goal, with a 7-day ring, active days, streaks and two smart alerts. Esports sessions are saved in a separate esports log with their own numbers: they never add to your physical minutes, days, goal, streak or alerts, so the fitness score stays honest.</p>
       <p>No account. Activity logs stay in this browser. Download JSON to keep a restorable backup, or CSV to use in a spreadsheet. The optional evening reminder is separate.</p>
@@ -62,19 +58,19 @@
     <section aria-label="What you can do">
       <h3 class="fs-section-title">What is inside</h3>
       <div class="fs-features">
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span><div><h4>Log an entry</h4><p>Date, category, activity, minutes and energy. Blank fields, zero minutes and future dates are refused with a reason.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">history</span><div><h4>Saved history</h4><p>Every session is kept in this browser, newest first, and survives a refresh or a restart.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">edit</span><div><h4>Edit and delete</h4><p>Fix a wrong number and the totals, ring, chart, streak and alerts all recalculate.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">filter_alt</span><div><h4>Filter and search</h4><p>Free text, category chips and a date range, with a clear-filters button and an empty state.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">flag</span><div><h4>Goal and dashboard</h4><p>Editable weekly goal, minutes by activity, progress ring, active days and a best-day trend.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span><div><h4>Smart alerts</h4><p>An inactivity nudge and a weekly shortfall line, both computed live from your entries.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="plus-circle"></span><div><h4>Log an entry</h4><p>Date, category, activity, minutes and energy. Blank fields, zero minutes and future dates are refused with a reason.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="clock"></span><div><h4>Saved history</h4><p>Every session is kept in this browser, newest first, and survives a refresh or a restart.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="pencil"></span><div><h4>Edit and delete</h4><p>Fix a wrong number and the totals, ring, chart, streak and alerts all recalculate.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="funnel"></span><div><h4>Filter and search</h4><p>Free text, category chips and a date range, with a clear-filters button and an empty state.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="flag"></span><div><h4>Goal and dashboard</h4><p>Editable weekly goal, minutes by activity, progress ring, active days and a best-day trend.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="bell-alert"></span><div><h4>Smart alerts</h4><p>An inactivity nudge and a weekly shortfall line, both computed live from your entries.</p></div></div>
       </div>
     </section>
 
     <section class="fs-card" aria-label="How esports works">
       <div class="fs-card-head">
         <div class="fs-card-head-main">
-          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+          <span class="fs-card-icon" aria-hidden="true" data-fs-icon="computer-desktop"></span>
           <div>
             <h2 class="fs-card-title">How esports works</h2>
             <p class="fs-card-sub">Gaming is tracked, never counted. Pick a title such as BGMI, Valorant or Free Fire, log the minutes and energy, and the session is saved in your history with a <strong>Tracked · not counted</strong> chip and measured in the esports panel on the dashboard: this week's esports minutes, sessions, top title and your last session. Physical totals, active days, goal progress, streaks and both alerts stay untouched, because the contest scores physical activity.</p>
@@ -89,11 +85,11 @@
     <section aria-label="Other screens">
       <h3 class="fs-section-title">Other screens</h3>
       <div class="fs-features">
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">sticky_note_2</span><div><h4>Notes &amp; FAQ</h4><p>Why esports belongs in a fitness app, with sources. <a href="notes/EsportsNote.html">Read the note</a> · <a href="notes/FAQ.html">FAQ</a>.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">smart_display</span><div><h4>Tutorials</h4><p>Five short narrated walkthroughs with captions, built into the app. <a href="tutorials/Tutorials.html">Watch them</a>.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">public</span><div><h4>Global activities</h4><p>Traditional and worldwide activity discovery, so nobody runs out of ideas.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">tune</span><div><h4>Customize</h4><p>Choose which activity categories and titles your log offers.</p></div></div>
-        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><div><h4>Guide &amp; legal</h4><p>A first-time tutorial plus the terms, privacy, IP and disclaimer pages.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="document-text"></span><div><h4>Notes &amp; FAQ</h4><p>Why esports belongs in a fitness app, with sources. <a href="notes/EsportsNote.html">Read the note</a> · <a href="notes/FAQ.html">FAQ</a>.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="video-camera"></span><div><h4>Tutorials</h4><p>Five short narrated walkthroughs with captions, built into the app. <a href="tutorials/Tutorials.html">Watch them</a>.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="globe-alt"></span><div><h4>Global activities</h4><p>Traditional and worldwide activity discovery, so nobody runs out of ideas.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="adjustments-horizontal"></span><div><h4>Customize</h4><p>Choose which activity categories and titles your log offers.</p></div></div>
+        <div class="fs-feature"><span  aria-hidden="true" data-fs-icon="book-open"></span><div><h4>Guide &amp; legal</h4><p>A first-time tutorial plus the terms, privacy, IP and disclaimer pages.</p></div></div>
       </div>
     </section>
   </main>
@@ -137,7 +133,7 @@
       function applyTheme(mode) {
         var isDark = mode === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
-        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeIcon && window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, isDark);
       }
       applyTheme(readTheme());
       if (themeBtn) themeBtn.addEventListener('click', function () {

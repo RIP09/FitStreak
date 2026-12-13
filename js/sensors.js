@@ -76,7 +76,7 @@
     if (!host) return;
     host.innerHTML = rows(caps()).map(function (r) {
       return '<li class="fs-sensor-row' + (r[1] ? ' is-on' : '') + '">'
-        + '<span class="material-symbols-outlined" aria-hidden="true">' + (r[1] ? 'check_circle' : 'remove_circle') + '</span>'
+        + window.FS_ICON(r[1] ? 'check-circle' : 'minus-circle')
         + '<span class="fs-sensor-name">' + label(r[0], r[0]) + '</span>'
         + '<span class="fs-sensor-state">' + r[2] + '</span></li>';
     }).join('');
@@ -257,13 +257,13 @@
     el.id = 'fs-sensors';
     el.className = 'fs-card fs-sensors';
     el.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
-      + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sensors</span>'
+      + '<span class="fs-card-icon" aria-hidden="true">' + window.FS_ICON('signal') + '</span>'
       + '<div><h2 class="fs-card-title">' + label('Device sensors', 'Device sensors') + '</h2>'
       + '<p class="fs-card-sub">' + label('Device sensors sub', 'A walk can be measured with the phone itself: distance from GPS, steps from the motion sensor. Everything is calculated here and saved in this browser. Nothing is uploaded.') + '</p></div></div></div>'
       + '<ul class="fs-sensor-list">'
       + rows(c).map(function (r) {
         return '<li class="fs-sensor-row' + (r[1] ? ' is-on' : '') + '">'
-          + '<span class="material-symbols-outlined" aria-hidden="true">' + (r[1] ? 'check_circle' : 'remove_circle') + '</span>'
+          + window.FS_ICON(r[1] ? 'check-circle' : 'minus-circle')
           + '<span class="fs-sensor-name">' + label(r[0], r[0]) + '</span>'
           + '<span class="fs-sensor-state">' + r[2] + '</span></li>';
       }).join('')
@@ -473,7 +473,7 @@
     c.id = 'fs-esp-session';
     c.className = 'fs-card';
     c.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
-      + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>'
+      + '<span class="fs-card-icon" aria-hidden="true">' + window.FS_ICON('computer-desktop') + '</span>'
       + '<div><h2 class="fs-card-title">Gaming session timer</h2>'
       + '<p class="fs-card-sub">Times the session, keeps the screen awake while it runs, and nudges a stretch break after a long stretch of sitting. It reads the clock and the screen wake lock only. An esports session stays tracked and never counted, so nothing here adds physical minutes.</p></div></div></div>'
       + '<p class="fs-sensor-readout" id="fs-esp-readout">No session running.</p>'
