@@ -416,3 +416,31 @@ html.fs-a11y-dyslexia body{font-family:Verdana,"Trebuchet MS",system-ui,sans-ser
 html.fs-a11y-cb{--fs-primary:#1565c0;--fs-secondary:#e8710a;--fs-error:#e8710a;--fs-success:#1565c0;}
 html.fs-a11y-tap button,html.fs-a11y-tap a,html.fs-a11y-tap input[type="checkbox"]{min-height:44px;min-width:44px;}
 html.fs-a11y-focus :focus-visible{outline:3px solid #1565c0!important;outline-offset:2px!important;}
+
+/* ---------------- one design scale ---------------- */
+:root{
+  --fs-radius-sm:8px;--fs-radius-md:14px;--fs-radius-lg:20px;--fs-radius-pill:999px;
+  --fs-space-1:6px;--fs-space-2:10px;--fs-space-3:16px;--fs-space-4:24px;--fs-space-5:36px;--fs-space-6:56px;
+  --fs-btn-h:40px;--fs-btn-h-lg:46px;--fs-icon:20px;--fs-icon-lg:24px;
+  --fs-title-lg:26px;--fs-title-md:20px;--fs-title-sm:16px;--fs-body:14px;--fs-meta:12.5px;
+}
+/* buttons: one height, one radius, one icon size */
+.fs-btn,.fs-menu-btn,.fs-challenge-share{min-height:var(--fs-btn-h);border-radius:var(--fs-radius-pill);display:inline-flex;align-items:center;justify-content:center;gap:var(--fs-space-1);}
+.fs-btn-primary{min-height:var(--fs-btn-h-lg);}
+.fs-btn .material-symbols-outlined,.fs-menu-btn .material-symbols-outlined{font-size:var(--fs-icon);}
+/* cards: one radius, one padding rhythm, equal rows */
+.fs-card,.fs-choice,.fs-ms-card,.fs-admin-panel{border-radius:var(--fs-radius-lg);padding:var(--fs-space-3);}
+.fs-card-head{gap:var(--fs-space-2);margin-bottom:var(--fs-space-2);}
+.fs-card-title{font-size:var(--fs-title-md);line-height:1.25;}
+.fs-card-sub{font-size:var(--fs-body);line-height:1.55;}
+.fs-card-icon{font-size:var(--fs-icon-lg);}
+.fs-ms-grid,.fs-choices{grid-auto-rows:1fr;align-items:stretch;}
+.fs-ms-card,.fs-choice{height:100%;}
+/* section rhythm, identical on every page */
+main > section, main > article, main > div > section, main > div > article{margin-bottom:var(--fs-space-4);}
+main > section:last-child, main > article:last-child{margin-bottom:0;}
+.fs-section-title{font-size:var(--fs-title-sm);margin:0 0 var(--fs-space-2);}
+/* one meta line size everywhere */
+.fs-sensor-state,.fs-ms-sub,.fs-auto-state,.fs-auto-log,.fs-note-langline-sub{font-size:var(--fs-meta);}
+/* nothing decorative that carries no meaning */
+.fs-hero::after,.fs-home-hero::after{content:none;}
