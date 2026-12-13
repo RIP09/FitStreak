@@ -136,7 +136,9 @@
   }
 
   function applyLanguage() {
-    document.documentElement.setAttribute('lang', lang);
+    if (!document.documentElement.hasAttribute('data-fixed-lang')) {
+      document.documentElement.setAttribute('lang', lang);
+    }
     document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
       btn.textContent = t('Language') + ': ' + langNative();
     });
@@ -271,6 +273,7 @@
   function endTour() {
     const el = document.getElementById('fs-tour');
     if (el) el.hidden = true;
+    setTimeout(showNotePopup, 300);
   }
 
   function renderTourStep() {
@@ -323,7 +326,7 @@
   function openWelcome() {
     wireSheet('fs-welcome', welcomeHTML(), {
       '[data-welcome-tour]': function () { write(K.welcomed, true); startTour(); },
-      '[data-welcome-skip]': function () { write(K.welcomed, true); hideSheet('fs-welcome'); }
+      '[data-welcome-skip]': function () { write(K.welcomed, true); hideSheet('fs-welcome'); setTimeout(showNotePopup, 200); }
     });
     showSheet('fs-welcome');
   }
@@ -538,6 +541,53 @@
     }, true);
   }
 
+  /* ---------------- esports note popup ---------------- */
+  const NOTE_SEEN = 'fs_note_popup_seen';
+
+  function notePopupHTML() {
+    return '<div class="fs-sheet fs-note-pop" lang="hi">'
+      + '<h2>ईस्पोर्ट्स भी खेल है — इसलिए यह ऐप इसे अलग लॉग में रखता है</h2>'
+      + '<p>भारत सरकार ने ई-स्पोर्ट्स को “बहु-खेल स्पर्धाओं के भाग के रूप में” मान्यता दी है, और 2023 के एशियाई खेलों में यह आधिकारिक पदक स्पर्धा था।</p>'
+      + '<ul>'
+      + '<li>ईस्पोर्ट्स के मिनट, सेशन और गेम पूरी तरह दर्ज होते हैं।</li>'
+      + '<li>वे शारीरिक लक्ष्य में नहीं गिने जाते, क्योंकि यह ऐप शारीरिक हलचल नापता है।</li>'
+      + '<li>अलग लॉग का मतलब कम नहीं — बस अलग, ताकि संतुलन साफ़ दिखे।</li>'
+      + '</ul>'
+      + '<div class="fs-note-pop-actions">'
+      + '<a class="fs-btn fs-btn-primary" href="' + rootPath('notes/EsportsNote.html') + '" data-note-open>पूरा नोट पढ़ें</a>'
+      + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('notes/FAQ.html') + '" data-note-open>सवाल-जवाब</a>'
+      + '<button type="button" class="fs-btn fs-btn-ghost" data-note-close>बंद करें</button>'
+      + '</div>'
+      + '<p style="font-size:12px">हर बार ऐप खोलने पर यह नोट दिखेगा। बंद करना काफी है — कुछ छिपता नहीं है।</p>'
+      + '</div>';
+  }
+
+  function markNoteSeen() {
+    try { sessionStorage.setItem(NOTE_SEEN, '1'); } catch (e) {}
+  }
+
+  function showNotePopup() {
+    try { if (sessionStorage.getItem(NOTE_SEEN) === '1') return; } catch (e) {}
+    if (!/FitStreakDashboard|FitStreakMobile|index\.html$|\/$/.test(location.pathname)) return;
+    if (document.getElementById('fs-note-pop')) return;
+    const sheet = buildSheet('fs-note-pop');
+    sheet.innerHTML = notePopupHTML();
+    sheet.querySelector('[data-note-close]').addEventListener('click', function () {
+      markNoteSeen();
+      hideSheet('fs-note-pop');
+    });
+    sheet.querySelectorAll('[data-note-open]').forEach(function (a) {
+      a.addEventListener('click', markNoteSeen);
+    });
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) { markNoteSeen(); hideSheet('fs-note-pop'); }
+    });
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { markNoteSeen(); hideSheet('fs-note-pop'); document.removeEventListener('keydown', esc); }
+    });
+    showSheet('fs-note-pop');
+  }
+
   function init() {
     applyEasy();
     applyLanguage();
@@ -558,6 +608,8 @@
     const appPage = /FitStreakDashboard|FitStreakMobile|index\.html$|\/$/.test(path);
     if (firstRun && appPage) {
       setTimeout(openWelcome, 600);
+    } else if (appPage) {
+      setTimeout(showNotePopup, 700);
     }
     /* Keep an eye on content the app re-renders after this runs. */
     const observer = new MutationObserver(function () { translateTree(document.body); });

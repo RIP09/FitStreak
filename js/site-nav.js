@@ -17,6 +17,7 @@
     { label: 'Esports log & titles', icon: 'sports_esports', href: href('esports-directory/EsportsDirectory.html') },
     { label: 'Global activities', icon: 'public', href: href('global-discovery/TraditionalGlobalDiscovery.html') },
     { label: 'Customize activities', icon: 'tune', href: href('sports-customization/SportsCustomizationDashboard.html') },
+    { label: 'Notes & FAQ', icon: 'sticky_note_2', href: href('notes/EsportsNote.html') },
     { label: 'Tutorials', icon: 'smart_display', href: href('tutorials/Tutorials.html') },
     { label: 'Guide & legal', icon: 'menu_book', href: href('onboarding-tutorial/OnboardingTutorial.html') }
   ];

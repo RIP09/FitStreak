@@ -56,6 +56,16 @@ try {
   await b.click('[data-tour-skip]');
   await sleep(200);
   check('tour can be skipped', (await q(`document.getElementById('fs-tour').hidden`)) === true);
+  await sleep(600);
+  check('the esports note opens on entry', (await q(`!!document.getElementById('fs-note-pop') && !document.getElementById('fs-note-pop').hidden`)) === true);
+  check('the note explains why esports is separate', (await q(`document.getElementById('fs-note-pop').textContent.includes('ईस्पोर्ट्स')`)) === true);
+  check('the note links to the full page', (await q(`!!document.querySelector('#fs-note-pop a[href*="EsportsNote"]')`)) === true);
+  await b.click('[data-note-close]');
+  await sleep(200);
+  check('the note is dismissible', (await q(`document.getElementById('fs-note-pop').hidden`)) === true);
+  await b.reload();
+  await sleep(1200);
+  check('the note does not nag twice in one session', (await q(`!document.getElementById('fs-note-pop') || document.getElementById('fs-note-pop').hidden`)) === true);
   check('welcome is marked as seen', (await q(`JSON.parse(localStorage.getItem('fitstreak_welcomed_v1'))`)) === true);
   check('storage consent bar appears on a first visit', (await q(`!!document.getElementById('fs-consent')`)) === true);
   check('consent bar says what is stored', (await q(`document.getElementById('fs-consent').textContent.includes('local storage')`)) === true);
@@ -211,7 +221,7 @@ try {
   check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
   await b.click('#fs-menu-btn');
   await sleep(150);
-  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 13, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 14, await count('#fs-menu-panel .fs-menu-item'));
   check('menu carries the tutorials', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Tutorials')`)) === true);
   check('menu has no admin entry', (await q(`document.getElementById('fs-menu-panel').textContent.toLowerCase().includes('admin')`)) === false);
   check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
@@ -413,11 +423,28 @@ try {
   check('admin can reload the demo week', (await q(`JSON.parse(localStorage.getItem('fitstreak_entries_v1')).length`)) === 6);
   check('admin console has no horizontal overflow', (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
 
+  // ---- the esports note and the FAQ
+  await b.goto(base + 'notes/EsportsNote.html');
+  await sleep(500);
+  check('esports note loads clean', b.errors.length === 0, JSON.stringify(b.errors));
+  b.errors.length = 0;
+  check('esports note is in Hindi', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
+  check('esports note has at least ten references', (await count('.fs-note-refs a')) >= 10, await count('.fs-note-refs a'));
+  check('every reference is an external http link', (await q(`Array.from(document.querySelectorAll('.fs-note-refs a')).every(function(a){return a.getAttribute('href').indexOf('https://') === 0;})`)) === true);
+  check('the note states the IOC status honestly', (await q(`document.body.textContent.includes('सहयोग समाप्त')`)) === true);
+  await b.goto(base + 'notes/FAQ.html');
+  await sleep(400);
+  check('FAQ loads clean', b.errors.length === 0, JSON.stringify(b.errors));
+  b.errors.length = 0;
+  check('FAQ answers at least ten questions', (await count('.fs-faq section')) >= 10, await count('.fs-faq section'));
+  check('FAQ explains why esports is not counted', (await q(`document.body.textContent.includes('शारीरिक लक्ष्य में क्यों नहीं गिने जाते')`)) === true);
+
   // ---- every remaining screen loads clean at both widths, with the shared menu
   for (const file of ['esports-directory/EsportsDirectory.html', 'global-discovery/TraditionalGlobalDiscovery.html',
     'sports-customization/SportsCustomizationDashboard.html', 'onboarding-tutorial/OnboardingTutorial.html',
     'legal-terms/TermsOfService.html', 'legal-privacy/PrivacyPolicy.html', 'legal-ip/IntellectualProperty.html',
-    'legal-disclaimers/Disclaimers.html', 'admin/AdminConsole.html', 'tutorials/Tutorials.html']) {
+    'legal-disclaimers/Disclaimers.html', 'admin/AdminConsole.html', 'tutorials/Tutorials.html',
+    'notes/EsportsNote.html', 'notes/FAQ.html']) {
     for (const w of [1440, 390]) {
       await b.setViewport(w, w < 600 ? 800 : 900);
       await b.goto(base + file);

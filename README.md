@@ -70,6 +70,21 @@ four of the last seven days (180 minutes), plus one Esports session (BGMI, 30 mi
 tracked but excluded. That is why the dashboard reads 180 / 300 min, 4 / 7 days, and both
 required alerts are on screen once the demo is loaded.
 
+## Why esports is in a fitness app (Hindi note and FAQ)
+
+`notes/EsportsNote.html` is a ruled-notebook page in Hindi that argues, with sources, why esports
+belongs in a fitness tracker: the Government of India gazette of 23 December 2022 that recognised
+e-Sports as part of multi-sports events, esports as an official medal event at the 2023 Asian Games
+(OCA), the IESF's member nations, and the national bodies in Korea, Japan and India, plus WHO
+physical-activity figures and a 2023 peer-reviewed study of esports players. Every claim carries a
+live link, and the page states the current Olympic position honestly: the IOC and the Saudi Olympic
+committee ended their Olympic Esports Games cooperation on 30 October 2025.
+
+`notes/FAQ.html` answers the common questions in Hindi, including why esports minutes are tracked
+but never counted towards the physical goal. Both pages are in the menu under **Notes & FAQ**, and a
+short pop-up summarising the argument opens when the app is entered (once per browser session, and
+dismissible with one button, so it informs without trapping anyone).
+
 ## Tutorials and storage notice
 
 `tutorials/Tutorials.html` is an in-app Tutorials section: six short walkthroughs with spoken
@@ -114,7 +129,7 @@ python3 tests/narrate.py          # narration, captions and the player manifest
 node tests/record-tutorials.mjs   # records each clip from the live DOM and muxes the narration
 ```
 
-225 checks: the six features on real and demo data, both exact alert strings, persistence, the
+254 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an
 alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
 that every screen loads clean at 1440 px and 390 px with no horizontal overflow, plus the
