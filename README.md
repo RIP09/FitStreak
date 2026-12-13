@@ -1,7 +1,10 @@
 # FitStreak — IAIB 2026 contest copy
 
-Browser-based activity tracker for students. No login, no account, no server: every entry stays
-in the browser.
+Browser-based activity tracker for students. No login and no account: activity entries are saved
+in the browser and stay there. The one exception is the optional daily reminder, off by default: if
+you turn it on, a small server function keeps only your browser's push subscription, the evening
+delivery window and a short-lived date marker that prevents a second send, never activity data.
+Turning the reminder off deletes that registration.
 
 This repository is the **contest copy** of the FitStreak prototype, submitted for the Ignite AI
 Buildathon (IAIB) 2026 screening round, Health and Fitness problem statement.
@@ -91,7 +94,8 @@ dismissible with one button, so it informs without trapping anyone).
 narration, on-screen captions (a WebVTT track per clip plus a timestamped transcript) and a
 playlist, all served from this repository. Every clip is recorded from this build. A storage notice
 appears once on every page, says exactly what is stored (entries in this browser's local storage,
-no cookies, no trackers, no server) and remembers the answer.
+no cookies, no trackers) and remembers the answer. The optional reminder is the one server-side
+piece in the app, and it is described in its own section below.
 
 ## Preloader and motion
 
@@ -158,9 +162,10 @@ live week (minutes, active days, streak, top activity, energy ratings, exam mode
 to the goal and produces a concrete plan: a main session, a short-on-time alternative and a
 streak-restart option, each with a one-tap *Log it*. A weekly report (Markdown, copyable and
 downloadable) is generated from the same data. There is no API key, no external model and no
-network request, because the build has no server and no login; that is also why it never invents a
-number it cannot compute. The automation panel lists what runs on every render: auto-save, smart
-alerts, goal tracking, demo guard, exam-week protection, plan refresh and the backup reminder.
+network request: the coach is a rule engine over the person's own numbers, which is also why it
+never invents a number it cannot compute. The automation panel lists what runs on every render:
+auto-save, smart alerts, goal tracking, demo guard, exam-week protection, plan refresh and the
+backup reminder.
 
 ## Admin console (separate tool, not part of the submitted entry)
 
@@ -215,7 +220,8 @@ Instinct and reviewed by the author. No language-model API, key or endpoint is u
 runtime.
 
 **Deliberately not used:** no analytics, no cookies, no trackers, no third-party scripts, no CDN
-requests, no server, no database, no accounts.
+requests. The one server-side piece is the optional daily reminder, described under
+[Scheduled reminders](#scheduled-reminders); nothing else in the app talks to a server.
 
 ## Licence and permitted use
 
