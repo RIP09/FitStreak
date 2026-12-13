@@ -558,7 +558,7 @@
       + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('notes/FAQ.html') + '" data-note-open>सवाल-जवाब</a>'
       + '<button type="button" class="fs-btn fs-btn-ghost" data-note-close>बंद करें</button>'
       + '</div>'
-      + '<p style="font-size:12px">हर बार ऐप खोलने पर यह नोट दिखेगा। बंद करना काफी है — कुछ छिपता नहीं है।</p>'
+      + '<p style="font-size:12px">हर विज़िट पर एक बार यह नोट दिखेगा। बंद करना काफी है — कुछ छिपता नहीं है।</p>'
       + '</div>';
   }
 
