@@ -47,13 +47,60 @@
     };
   }
 
+  /* Live permission state, read only: the Permissions API reports what the
+     browser already knows and never triggers a prompt. */
+  var permState = { geolocation: 'unknown', notifications: 'unknown' };
+  function readPermissions() {
+    if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve(permState);
+    var names = ['geolocation'];
+    return Promise.all(names.map(function (n) {
+      return navigator.permissions.query({ name: n }).then(function (st) {
+        permState[n] = st.state;
+        st.onchange = function () { permState[n] = st.state; paintRows(); };
+      }).catch(function () {});
+    })).then(function () {
+      if ('Notification' in window) permState.notifications = Notification.permission === 'granted' ? 'granted' : (Notification.permission === 'denied' ? 'denied' : 'prompt');
+      return permState;
+    });
+  }
+
+  function permWord(state) {
+    if (state === 'granted') return 'allowed';
+    if (state === 'denied') return 'blocked, see the note below';
+    if (state === 'prompt') return 'not asked yet, asks when you start';
+    return 'asks when you start';
+  }
+
+  function paintRows() {
+    var host = document.querySelector('#fs-sensors .fs-sensor-list');
+    if (!host) return;
+    host.innerHTML = rows(caps()).map(function (r) {
+      return '<li class="fs-sensor-row' + (r[1] ? ' is-on' : '') + '">'
+        + '<span class="material-symbols-outlined" aria-hidden="true">' + (r[1] ? 'check_circle' : 'remove_circle') + '</span>'
+        + '<span class="fs-sensor-name">' + label(r[0], r[0]) + '</span>'
+        + '<span class="fs-sensor-state">' + r[2] + '</span></li>';
+    }).join('');
+    var note = document.getElementById('fs-sensor-perm-note');
+    if (!note) return;
+    var blocked = [];
+    if (permState.geolocation === 'denied') blocked.push('location');
+    if (permState.notifications === 'denied') blocked.push('notifications');
+    if (blocked.length) {
+      note.hidden = false;
+      note.textContent = 'Blocked for this site: ' + blocked.join(' and ') + '. A page cannot ask again, so nothing will prompt you. To turn them back on, open this site\'s settings from the padlock next to the address and allow them, then reload. Logging a walk by hand works without either.';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+  }
+
   function rows(c) {
     var out = [
       ['Motion sensor', c.motion, c.motion ? (c.motionNeedsPermission ? 'needs a tap to allow' : 'ready') : 'not available here'],
-      ['Location (GPS)', c.geo, c.geo ? 'asks permission on start' : 'not available here'],
+      ['Location (GPS)', c.geo, c.geo ? permWord(permState.geolocation) : 'not available here'],
       ['Keep screen awake', c.wake, c.wake ? 'ready' : 'not available here'],
       ['Vibration', c.vibrate, c.vibrate ? 'ready' : 'not available here'],
-      ['Notifications', c.notify, c.notify ? (Notification.permission === 'granted' ? 'allowed, only while this page is open' : 'asks permission, only while this page is open') : 'not available here'],
+      ['Notifications', c.notify, c.notify ? (permState.notifications === 'granted' ? 'allowed, only while this page is open' : (permState.notifications === 'denied' ? 'blocked, see the note below' : 'asks when you turn it on')) : 'not available here'],
       ['Share sheet', c.share, c.share ? 'ready' : 'uses download instead'],
       ['Camera', false, 'not used: nothing in the app needs a photo']
     ];
@@ -228,6 +275,7 @@
       + '<button type="button" class="fs-btn fs-btn-ghost" data-walk-stop hidden>' + label('Stop and save', 'Stop and save') + '</button>'
       + '<label class="fs-sensor-check"><input type="checkbox" data-notify-toggle' + (read(NOTIFY, false) ? ' checked' : '') + '> ' + label('Notify on goal', 'Notify me when the weekly goal is reached') + '</label>'
       + '</div>'
+      + '<p class="fs-sensor-notice" id="fs-sensor-perm-note" hidden></p>'
       + '<p class="fs-sensor-note">' + label('Sensor note', 'Steps are estimated from the motion sensor, not read from a step counter. A notification can only appear while this page is open, because there is no server. On a laptop the motion and location rows will usually be unavailable, and the card says so.') + '</p>'
       + '</div>';
 
@@ -235,6 +283,7 @@
     var startBtn = el.querySelector('[data-walk-start]');
     var stopBtn = el.querySelector('[data-walk-stop]');
     var notifyToggle = el.querySelector('[data-notify-toggle]');
+    readPermissions().then(function () { paintRows(); });
 
     function paint(state) {
       var secs = Math.round((Date.now() - state.startedAt) / 1000);
@@ -262,6 +311,7 @@
         setTimeout(function () { window.location.reload(); }, 1400);
       }
     });
+    readPermissions().then(paintRows);
     notifyToggle.addEventListener('change', function () {
       var on = notifyToggle.checked;
       write(NOTIFY, on);
