@@ -13,7 +13,7 @@ window.FS_PAGE_I18N = {
     te: 'ఈ ఫిట్‌నెస్ యాప్ ఈస్పోర్ట్స్‌ను ఎందుకు చేర్చింది — తెలుగులో, నోట్‌బుక్ పేజీలా, ప్రతి వాదనకు కింద ఆధారం.'
   },
   'notes-body-lang': {
-    en: 'The sourced text below is in Hindi and English. Numbers, dates and links are the same in both.',
+    en: 'The sourced text below is in Hindi for now. The English rewrite is in progress; the numbers, dates and links are already the same in both.',
     hi: 'नीचे का सोर्स वाला पाठ हिंदी और अंग्रेज़ी में है। संख्याएँ, तारीखें और लिंक दोनों में एक जैसे हैं।',
     hinglish: 'Neeche ka source wala text Hindi aur English mein hai. Numbers, dates aur links dono mein same hain.',
     mr: 'खालील स्रोतांसह मजकूर हिंदी आणि इंग्रजीत आहे. आकडे, तारखा आणि दुवे दोन्हीत सारखे आहेत.',
@@ -31,7 +31,7 @@ window.FS_PAGE_I18N = {
     te: 'ఫిట్‌స్ట్రీక్ గురించి ఎక్కువగా అడిగే ప్రశ్నలు, హిందీలో, వాస్తవం ఉన్న చోట ఆధారంతో.'
   },
   'faq-body-lang': {
-    en: 'Answers are in Hindi; every source link is in English.',
+    en: 'Answers are in Hindi for now; the English rewrite is in progress. Every source link is in English.',
     hi: 'जवाब हिंदी में हैं; हर स्रोत लिंक अंग्रेज़ी में है।',
     hinglish: 'Jawaab Hindi mein hain; har source link English mein hai.',
     mr: 'उत्तरे हिंदीत आहेत; प्रत्येक स्रोत दुवा इंग्रजीत आहे.',
