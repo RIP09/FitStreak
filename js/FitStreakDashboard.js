@@ -220,6 +220,10 @@ function computeStats() {
         return { windowDates, activeDaysSet, weekEntries, totalMinutes, prevWeekMinutes, bestDayMinutes, bestDayDate, allTimeMinutes, activeDays, avgEnergy, avgEnergyNum, daysSinceLast, streak, byActivity, trackedWeekEntries, trackedMinutes, byTracked };
       }
 
+      function tr(text) {
+        return (window.FS_UX && window.FS_UX.t) ? window.FS_UX.t(text) : text;
+      }
+
       function renderSmartAlerts(stats) {
         const container = document.getElementById('smart-alerts-container');
         const alerts = [];
@@ -248,7 +252,7 @@ function computeStats() {
           <div role="alert" data-component-id="alert-${a.variant}" data-component-type="alert" data-component-variant="${a.variant}" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md ${a.variant === 'warning' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container/90 backdrop-blur-md text-light-on-secondary-container border border-light-outline-variant'}">
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">${a.icon}</span>
-              <span class="font-body text-body-md" data-design-text-token="body-md">${a.text}</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">${tr(a.text)}</span>
             </div>
             ${a.actionLabel ? `<button type="button" class="alert-log-trigger px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shrink-0 cursor-pointer"><span data-design-text-token="label-md">${a.actionLabel}</span></button>` : ''}
           </div>
@@ -694,6 +698,125 @@ function computeStats() {
         }
       }
 
+      /* ---- Coach plan: derived from the live week, logged only on a tap ---- */
+      function planIdeas(stats) {
+        const goal = getEffectiveGoal();
+        const remaining = Math.max(0, goal - stats.totalMinutes);
+        const top = Object.entries(stats.byActivity).sort((a, b) => b[1] - a[1])[0];
+        const ideas = [];
+        if (remaining === 0) {
+          ideas.push({
+            activity: 'Yoga', detail: 'Stretching & Mobility', minutes: 15,
+            headline: 'Goal already reached',
+            reason: 'Your week is complete. A 15-minute stretch keeps the habit without adding pressure.'
+          });
+        } else {
+          const main = Math.min(60, Math.max(20, Math.round(remaining / 2 / 5) * 5));
+          const varied = top && top[0] === 'Walking' ? 'Cycling' : 'Walking';
+          ideas.push({
+            activity: varied, detail: varied === 'Walking' ? 'Brisk Walk' : 'Road Cycling', minutes: main,
+            headline: 'Main session today',
+            reason: remaining + ' minutes stand between you and the ' + goal + '-minute goal. ' + main + ' minutes now, and a second short session later, closes it comfortably.'
+          });
+          ideas.push({
+            activity: 'Yoga', detail: 'Surya Namaskar', minutes: 20,
+            headline: 'If you are short on time',
+            reason: 'Indoor, no equipment, and it still counts: 20 minutes at home is a real session.'
+          });
+          if (stats.daysSinceLast !== null && stats.daysSinceLast >= 2) {
+            ideas.push({
+              activity: 'Walking', detail: 'Evening Walk', minutes: 20,
+              headline: 'Restart the streak',
+              reason: 'You have not logged anything for ' + stats.daysSinceLast + ' days. One 20-minute walk today restarts the streak counter.'
+            });
+          } else {
+            ideas.push({
+              activity: 'Fitness', detail: 'Bodyweight Workout', minutes: 25,
+              headline: 'Stronger option',
+              reason: 'Adds variety to a week that is mostly ' + (top ? top[0].toLowerCase() : 'walking') + ', which is how progress keeps coming.'
+            });
+          }
+        }
+        return ideas;
+      }
+
+      function renderCoachPlan(stats) {
+        const box = document.getElementById('coach-plan');
+        if (!box) return;
+        const ideas = planIdeas(stats);
+        box.innerHTML = ideas.map(function (idea, i) {
+          return '<div class="fs-admin-row">'
+            + '<span class="material-symbols-outlined" aria-hidden="true">' + (ACTIVITY_ICONS[idea.activity] || 'fitness_center') + '</span>'
+            + '<div class="fs-admin-row-main">'
+            + '<p class="fs-admin-row-title">' + tr(idea.headline) + ' &middot; ' + idea.activity + ' ' + idea.minutes + ' min</p>'
+            + '<p class="fs-admin-row-sub">' + tr(idea.reason) + '</p>'
+            + '</div>'
+            + '<button type="button" class="fs-btn fs-btn-primary" data-plan-log="' + i + '">Log it</button>'
+            + '</div>';
+        }).join('');
+        box.querySelectorAll('[data-plan-log]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idea = ideas[Number(btn.getAttribute('data-plan-log'))];
+            entries.unshift({
+              id: 'e_' + Date.now(),
+              date: todayISO,
+              activity: idea.activity,
+              detail: idea.detail,
+              minutes: idea.minutes,
+              energy: 4
+            });
+            safeWrite(STORAGE_ENTRIES_KEY, entries);
+            renderAll();
+          });
+        });
+      }
+
+      function weeklyReportText(stats) {
+        const goal = getEffectiveGoal();
+        const byActivity = Object.entries(stats.byActivity).sort(function (a, b) { return b[1] - a[1]; });
+        const esportsWeek = entries.filter(function (e) { return !isPhysical(e) && stats.windowDates.indexOf(e.date) !== -1; });
+        const esportsMinutes = esportsWeek.reduce(function (s, e) { return s + Number(e.minutes || 0); }, 0);
+        const lines = [
+          '# FitStreak weekly report',
+          '',
+          'Week covered: ' + stats.windowDates[0] + ' to ' + stats.windowDates[stats.windowDates.length - 1],
+          'Active minutes: ' + stats.totalMinutes + ' of ' + goal + ' (' + Math.min(100, Math.round((stats.totalMinutes / goal) * 100)) + '%)',
+          'Active days: ' + stats.activeDays + ' of 7',
+          'Streak: ' + stats.streak + ' day(s)',
+          'Best day: ' + stats.bestDayMinutes + ' min' + (stats.bestDayDate ? ' on ' + stats.bestDayDate : ''),
+          'Average energy after sessions: ' + stats.avgEnergy + ' / 5',
+          '',
+          'Physical activity breakdown:',
+          byActivity.length ? byActivity.map(function (a) { return '- ' + a[0] + ': ' + a[1] + ' min'; }).join('\n') : '- none yet',
+          '',
+          'Esports (tracked, never counted as physical activity): ' + esportsMinutes + ' min across ' + esportsWeek.length + ' session(s)',
+          '',
+          stats.totalMinutes >= goal ? 'Status: weekly goal reached.' : 'Status: ' + (goal - stats.totalMinutes) + ' minutes short of the weekly goal.'
+        ];
+        return lines.join('\n');
+      }
+
+      function renderAutomationPanel(stats) {
+        const box = document.getElementById('automation-list');
+        if (!box) return;
+        const goal = getEffectiveGoal();
+        const rows = [
+          { icon: 'save', title: 'Auto-save', state: 'On', detail: 'Every entry is written to this browser the moment you save it, and survives a reload.' },
+          { icon: 'notifications_active', title: 'Smart alerts', state: 'Live', detail: (stats.daysSinceLast === null || stats.daysSinceLast >= 3) ? 'The inactivity nudge is showing now.' : 'No inactivity nudge needed right now.' },
+          { icon: 'flag', title: 'Goal tracking', state: (stats.totalMinutes >= goal ? 'Reached' : (goal - stats.totalMinutes) + ' min left'), detail: 'The ring, the bar and the shortfall line all recompute from your entries.' },
+          { icon: 'science', title: 'Demo guard', state: demoMode ? 'Demo loaded' : 'Real data', detail: demoMode ? 'The sample week is flagged, so it is never mistaken for your own data.' : 'No sample data is loaded.' },
+          { icon: 'school', title: 'Exam-week protection', state: examMode ? 'On' : 'Off', detail: examMode ? 'The weekly target is halved while exam mode is on.' : 'Turn exam mode on when exams start and the target halves automatically.' },
+          { icon: 'route', title: 'Coach plan', state: 'Rebuilt on change', detail: 'The plan above is regenerated from your data every time this screen renders.' },
+          { icon: 'cloud_download', title: 'Backup reminder', state: entries.length >= 10 ? 'Due' : entries.length + ' / 10 entries', detail: entries.length >= 10 ? 'You have enough data to be worth exporting. Menu → Backup & export.' : 'A reminder appears once you pass ten saved sessions.' }
+        ];
+        box.innerHTML = rows.map(function (r) {
+          return '<div class="fs-admin-row">'
+            + '<span class="material-symbols-outlined" aria-hidden="true">' + r.icon + '</span>'
+            + '<div class="fs-admin-row-main"><p class="fs-admin-row-title">' + tr(r.title) + ' &middot; ' + tr(r.state) + '</p>'
+            + '<p class="fs-admin-row-sub">' + tr(r.detail) + '</p></div></div>';
+        }).join('');
+      }
+
       function renderAll() {
         const stats = computeStats();
         renderDemoBanner();
@@ -706,6 +829,9 @@ function computeStats() {
         renderEsportsPanel(stats);
         renderCategoryChips();
         renderHistory();
+        renderCoachPlan(stats);
+        renderAutomationPanel(stats);
+        if (window.FS_UX) window.FS_UX.apply();
       }
 
       // Glassmorphism Tabs Switching
@@ -1076,6 +1202,54 @@ function computeStats() {
           restoreStatus.hidden = false;
         }
       });
+
+      const reportBtn = document.getElementById('coach-report-btn');
+      if (reportBtn) reportBtn.addEventListener('click', () => {
+        const stats = computeStats();
+        const text = weeklyReportText(stats);
+        const box = document.getElementById('coach-report-box');
+        const area = document.getElementById('coach-report-text');
+        if (box) box.hidden = false;
+        if (area) area.value = text;
+        const status = document.getElementById('coach-report-status');
+        if (status) { status.hidden = false; status.textContent = 'Report built from ' + entries.length + ' saved records.'; }
+      });
+      const reportCopy = document.getElementById('coach-report-copy');
+      if (reportCopy) reportCopy.addEventListener('click', () => {
+        const area = document.getElementById('coach-report-text');
+        const status = document.getElementById('coach-report-status');
+        if (!area) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(area.value).then(() => {
+            if (status) { status.hidden = false; status.textContent = 'Report copied to the clipboard.'; }
+          }).catch(() => {
+            area.select();
+            if (status) { status.hidden = false; status.textContent = 'Select and copy the text above.'; }
+          });
+        } else {
+          area.select();
+          if (status) { status.hidden = false; status.textContent = 'Select and copy the text above.'; }
+        }
+      });
+      const reportDownload = document.getElementById('coach-report-download');
+      if (reportDownload) reportDownload.addEventListener('click', () => {
+        const area = document.getElementById('coach-report-text');
+        if (!area) return;
+        const blob = new Blob([area.value], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fitstreak-weekly-report-' + todayISO + '.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      });
+      const planRefresh = document.getElementById('coach-plan-refresh');
+      if (planRefresh) planRefresh.addEventListener('click', () => renderAll());
+
+      // Re-render when the language switch changes, so sentences with numbers translate too.
+      document.addEventListener('fs:language', () => renderAll());
 
       // Escape closes whichever dialog is open.
       document.addEventListener('keydown', e => {

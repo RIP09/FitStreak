@@ -70,6 +70,11 @@ four of the last seven days (180 minutes), plus one Esports session (BGMI, 30 mi
 tracked but excluded. That is why the dashboard reads 180 / 300 min, 4 / 7 days, and both
 required alerts are on screen once the demo is loaded.
 
+## Clean URLs
+
+`vercel.json` sets `cleanUrls`, so the live site is served without `.html`: `/fitstreak-desktop/FitStreakDashboard`,
+`/admin/AdminConsole`, and so on. Old `.html` links redirect.
+
 ## Run it
 
 Open `index.html`. Phones get the mobile layout, larger screens the dashboard; both share the
@@ -87,11 +92,44 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
-164 checks: the six features on real and demo data, both exact alert strings, persistence, the
+202 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an
 alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
-that every screen loads clean at 1440 px and 390 px with no horizontal overflow. Writes
-`tests/contest-report.md`.
+that every screen loads clean at 1440 px and 390 px with no horizontal overflow, plus the
+welcome sheet, guided tour, easy mode, language switch, coach plan, weekly report, automation
+panel and the admin console. Writes `tests/contest-report.md`.
+
+## Every generation, not just one
+
+- **Easy mode** (menu → Easy mode): larger type across the app, taller buttons, no reveal
+  animations, and a plain-language summary card at the top of the dashboard that says the week's
+  minutes, active days and what is left, with two buttons: *Add my activity* and *Show me how*.
+- **Language switch** (menu → Language): English or हिंदी for navigation, headings, alerts, form
+  labels and guidance. Activity names and the 100+ activity catalogue stay in English.
+- **First run**: a welcome sheet explains the app in three lines and offers the tour, with both
+  switches right there.
+- **Guided tour**: five steps on the dashboard and phone layout (goal ring, add button, history,
+  esports panel, menu) and two on the homepage, with Next / Back / Skip and a step counter.
+- **Help sheet** (menu → Help & how it works): the same guidance, replayable any time.
+
+## Coach, automations and what "AI" means here
+
+The coach is a **rule-based engine that runs in the browser**, not a language model. It reads the
+live week (minutes, active days, streak, top activity, energy ratings, exam mode), computes the gap
+to the goal and produces a concrete plan: a main session, a short-on-time alternative and a
+streak-restart option, each with a one-tap *Log it*. A weekly report (Markdown, copyable and
+downloadable) is generated from the same data. There is no API key, no external model and no
+network request, because the build has no server and no login; that is also why it never invents a
+number it cannot compute. The automation panel lists what runs on every render: auto-save, smart
+alerts, goal tracking, demo guard, exam-week protection, plan refresh and the backup reminder.
+
+## Admin console
+
+`admin/AdminConsole.html` administers the dataset in this browser: overview with dataset health
+checks and one-click repairs, a records table with search, filters, inline minute edits, delete,
+bulk delete and add, settings (weekly goal, exam-week mode, full reset), import and export
+(JSON/CSV download, validated import with a preview before anything is written), an audit log of
+admin actions, and a scope page stating what an admin can and cannot do without a backend.
 
 ## What is in this copy, and what is not
 

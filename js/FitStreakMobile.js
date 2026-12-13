@@ -224,10 +224,11 @@ function render() {
         const rem = effectiveGoal - totalMins;
         alerts.push({ v: 'info', icon: rem > 0 ? 'flag' : 'trophy', text: rem > 0 ? "You're " + rem + " minutes short of this week's" + (examMode ? ' exam' : '') + ' goal.' : 'Weekly goal reached!' });
 
+        const tr = (window.FS_UX && window.FS_UX.t) ? window.FS_UX.t : function (x) { return x; };
         document.getElementById('m-alerts-container').innerHTML = alerts.map(a => `
           <div role="alert" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md ${a.v === 'warning' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container/90 backdrop-blur-md text-light-on-secondary-container border border-light-outline-variant'}">
             <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${a.icon}</span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">${a.text}</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">${tr(a.text)}</span>
           </div>
         `).join('');
 
@@ -668,7 +669,44 @@ function render() {
         });
       }
 
+      function renderMobilePlan() {
+        const box = document.getElementById('m-plan');
+        if (!box) return;
+        const goal = getEffectiveGoal();
+        const windowSet = new Set();
+        for (let i = 0; i < 7; i++) windowSet.add(toISODate(addDays(today, -i)));
+        const weekMins = entries.filter(isPhysical).filter(e => windowSet.has(e.date))
+          .reduce((s, e) => s + Number(e.minutes || 0), 0);
+        const remaining = Math.max(0, goal - weekMins);
+        const ideas = remaining === 0
+          ? [{ activity: 'Yoga', detail: 'Stretching & Mobility', minutes: 15, label: 'Goal reached · 15 min stretch to keep the habit' }]
+          : [
+            { activity: 'Walking', detail: 'Brisk Walk', minutes: Math.min(45, Math.max(20, Math.round(remaining / 2 / 5) * 5)), label: 'Main session' },
+            { activity: 'Yoga', detail: 'Surya Namaskar', minutes: 20, label: 'Short on time' }
+          ];
+        box.innerHTML = ideas.map((idea, i) => '<div class="fs-admin-row">'
+          + '<span class="material-symbols-outlined" aria-hidden="true">' + (ICONS[idea.activity] || 'fitness_center') + '</span>'
+          + '<div class="fs-admin-row-main"><p class="fs-admin-row-title">' + idea.activity + ' ' + idea.minutes + ' min</p>'
+          + '<p class="fs-admin-row-sub">' + idea.label + (remaining ? ' · ' + remaining + ' min left this week' : '') + '</p></div>'
+          + '<button type="button" class="fs-btn fs-btn-primary" data-mplan="' + i + '">Log</button></div>').join('');
+        box.querySelectorAll('[data-mplan]').forEach(btn => btn.addEventListener('click', () => {
+          const idea = ideas[Number(btn.getAttribute('data-mplan'))];
+          entries.unshift({ id: 'e_' + Date.now(), date: todayISO, activity: idea.activity, detail: idea.detail, minutes: idea.minutes, energy: 4 });
+          safeWrite(STORAGE_ENTRIES_KEY, entries);
+          render();
+        }));
+      }
+
       document.getElementById('m-search-input').addEventListener('input', e => { searchQuery = e.target.value; render(); });
+
+      const mRenderOriginal = render;
+      render = function () {
+        mRenderOriginal();
+        renderMobilePlan();
+        if (window.FS_UX) window.FS_UX.apply();
+      };
+
+      document.addEventListener('fs:language', () => render());
 
       // Escape closes the log dialog.
       document.addEventListener('keydown', e => {

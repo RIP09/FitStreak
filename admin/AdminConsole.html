@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — Admin Console</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="fs-home">
+  <header class="fs-home-header">
+    <a class="fs-home-brand" href="../index.html" aria-label="FitStreak home">
+      <img src="../assets/logo.png" alt="FitStreak logo">
+      <span>
+        <h1>FitStreak Admin</h1>
+        <p>Local data console &middot; no server, no login</p>
+      </span>
+    </a>
+    <div class="fs-home-header-actions">
+      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+      </button>
+      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-ghost">Open dashboard</a>
+    </div>
+  </header>
+
+  <main class="fs-admin-main">
+    <section class="fs-card" aria-label="What this console is">
+      <div class="fs-card-head">
+        <div class="fs-card-head-main">
+          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">admin_panel_settings</span>
+          <div>
+            <h2 class="fs-card-title">Admin console</h2>
+            <p class="fs-card-sub">This console administers the activity dataset stored in <strong>this browser</strong>. The contest build has no server and no accounts, so there is nothing to sign in to and no student data leaves the device. Use it to inspect and repair the dataset, load or clear the demo week, and move data between devices with export and import.</p>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary">Dashboard</a>
+          <a href="../index.html" class="fs-btn fs-btn-ghost">Homepage</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="fs-admin-tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="fs-admin-tab is-active" data-admin-tab="overview" role="tab" aria-selected="true">Overview</button>
+      <button type="button" class="fs-admin-tab" data-admin-tab="records" role="tab" aria-selected="false">Records</button>
+      <button type="button" class="fs-admin-tab" data-admin-tab="settings" role="tab" aria-selected="false">Settings</button>
+      <button type="button" class="fs-admin-tab" data-admin-tab="data" role="tab" aria-selected="false">Import &amp; export</button>
+      <button type="button" class="fs-admin-tab" data-admin-tab="audit" role="tab" aria-selected="false">Audit log</button>
+      <button type="button" class="fs-admin-tab" data-admin-tab="scope" role="tab" aria-selected="false">Scope</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section id="admin-panel-overview" class="fs-admin-panel" role="tabpanel">
+      <div id="admin-stats" class="fs-stats"></div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">health_and_safety</span>
+            <div>
+              <h2 class="fs-card-title">Dataset health</h2>
+              <p class="fs-card-sub">Checks run against every saved record. Anything that fails is listed with a one-click repair.</p>
+            </div>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="admin-rerun-checks" class="fs-btn fs-btn-ghost">Run checks again</button>
+          </div>
+        </div>
+        <div id="admin-health" class="fs-admin-list"></div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">bolt</span>
+            <div>
+              <h2 class="fs-card-title">Quick actions</h2>
+              <p class="fs-card-sub">The same actions the student has, plus the repair tools above.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-load-demo" class="fs-btn fs-btn-primary">Load demo week</button>
+          <button type="button" id="admin-clear-demo" class="fs-btn fs-btn-ghost">Clear demo week</button>
+          <button type="button" id="admin-export-json" class="fs-btn fs-btn-ghost">Download JSON</button>
+          <button type="button" id="admin-export-csv" class="fs-btn fs-btn-ghost">Download CSV</button>
+        </div>
+        <p id="admin-action-status" class="fs-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- RECORDS -->
+    <section id="admin-panel-records" class="fs-admin-panel" role="tabpanel" hidden>
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">table_rows</span>
+            <div>
+              <h2 class="fs-card-title">Records</h2>
+              <p class="fs-card-sub">Every saved session, newest first. Edit minutes in place, delete a row, or act on everything the filters match.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fs-admin-filters">
+          <input id="admin-search" type="search" placeholder="Search activity or detail..." aria-label="Search records">
+          <select id="admin-counted-filter" aria-label="Filter by counting">
+            <option value="all">All records</option>
+            <option value="physical">Counted as physical</option>
+            <option value="esports">Esports only</option>
+          </select>
+          <select id="admin-sort" aria-label="Sort records">
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="minutes-desc">Most minutes</option>
+          </select>
+        </div>
+        <p id="admin-records-summary" class="fs-note"></p>
+        <div id="admin-records" class="fs-admin-table-wrap"></div>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-bulk-delete" class="fs-btn fs-btn-ghost fs-btn-danger">Delete every filtered record</button>
+          <button type="button" id="admin-delete-esports" class="fs-btn fs-btn-ghost fs-btn-danger">Delete all esports records</button>
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">add_circle</span>
+            <div>
+              <h2 class="fs-card-title">Add a record</h2>
+              <p class="fs-card-sub">For a record the student forgot to log. It goes through the same validation as the app.</p>
+            </div>
+          </div>
+        </div>
+        <form id="admin-add-form" class="fs-admin-form">
+          <label>Date <input id="admin-add-date" type="date" required></label>
+          <label>Category
+            <select id="admin-add-category">
+              <option value="Walking">Walking</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Sports">Sports</option>
+              <option value="Esports">Esports</option>
+              <option value="Running">Running</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Fitness">Fitness</option>
+              <option value="Dance">Dance</option>
+            </select>
+          </label>
+          <label>Detail <input id="admin-add-detail" type="text" placeholder="e.g. Cricket"></label>
+          <label>Minutes <input id="admin-add-minutes" type="number" min="1" max="600" required></label>
+          <label>Energy <input id="admin-add-energy" type="number" min="1" max="5" value="4"></label>
+          <button type="submit" class="fs-btn fs-btn-primary">Add record</button>
+        </form>
+        <p id="admin-add-status" class="fs-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="admin-panel-settings" class="fs-admin-panel" role="tabpanel" hidden>
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">tune</span>
+            <div>
+              <h2 class="fs-card-title">Goal and mode</h2>
+              <p class="fs-card-sub">These are the student's own settings, exposed here so an organiser can reset them before a demo.</p>
+            </div>
+          </div>
+        </div>
+        <form id="admin-goal-form" class="fs-admin-form">
+          <label>Weekly goal (minutes) <input id="admin-goal-input" type="number" min="10" max="3000" required></label>
+          <button type="submit" class="fs-btn fs-btn-primary">Save goal</button>
+        </form>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-exam-toggle" class="fs-btn fs-btn-ghost">Exam-week mode: off</button>
+        </div>
+        <p id="admin-settings-status" class="fs-note" hidden></p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">delete_forever</span>
+            <div>
+              <h2 class="fs-card-title">Reset</h2>
+              <p class="fs-card-sub">Clears records, goal, exam mode, challenges, hydration and the demo flag in this browser. The audit log is kept unless you clear it.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-reset-all" class="fs-btn fs-btn-ghost fs-btn-danger">Reset all app data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORT / EXPORT -->
+    <section id="admin-panel-data" class="fs-admin-panel" role="tabpanel" hidden>
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">swap_vert</span>
+            <div>
+              <h2 class="fs-card-title">Move data in and out</h2>
+              <p class="fs-card-sub">This is how a dataset travels between devices, because nothing is stored on a server. Export gives you a file; import validates it and shows a preview before anything is written.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-data-export-json" class="fs-btn fs-btn-primary">Download JSON</button>
+          <button type="button" id="admin-data-export-csv" class="fs-btn fs-btn-ghost">Download CSV</button>
+          <button type="button" id="admin-data-copy" class="fs-btn fs-btn-ghost">Copy JSON</button>
+        </div>
+        <p id="admin-data-status" class="fs-note" hidden></p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">upload_file</span>
+            <div>
+              <h2 class="fs-card-title">Import a JSON backup</h2>
+              <p class="fs-card-sub">Paste a backup or choose the file. Nothing is written until you press Apply, and the preview tells you exactly what will land.</p>
+            </div>
+          </div>
+        </div>
+        <input id="admin-import-file" type="file" accept="application/json,.json" aria-label="Choose a JSON backup">
+        <textarea id="admin-import-text" rows="6" placeholder='[{"date":"2026-12-10","activity":"Walking","detail":"Evening Walk","minutes":30,"energy":4}]' aria-label="Backup JSON"></textarea>
+        <div class="fs-card-actions">
+          <button type="button" id="admin-import-preview" class="fs-btn fs-btn-primary">Preview import</button>
+          <button type="button" id="admin-import-apply" class="fs-btn fs-btn-ghost" disabled>Apply import</button>
+        </div>
+        <div id="admin-import-preview-box" class="fs-admin-list" hidden></div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="admin-panel-audit" class="fs-admin-panel" role="tabpanel" hidden>
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">history</span>
+            <div>
+              <h2 class="fs-card-title">Audit log</h2>
+              <p class="fs-card-sub">Every admin action taken in this browser, newest first, kept in local storage so a judging session can be reconstructed.</p>
+            </div>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="admin-audit-clear" class="fs-btn fs-btn-ghost fs-btn-danger">Clear log</button>
+          </div>
+        </div>
+        <div id="admin-audit-list" class="fs-admin-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- SCOPE -->
+    <section id="admin-panel-scope" class="fs-admin-panel" role="tabpanel" hidden>
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">info</span>
+            <div>
+              <h2 class="fs-card-title">What this admin console can and cannot do</h2>
+              <p class="fs-card-sub">Written down so nobody has to guess what "admin" means in a browser-only build.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="fs-admin-scope">
+          <li><strong>Can:</strong> read, add, edit and delete the activity records in this browser; run health checks and repair what they find; change the weekly goal and exam-week mode; load or clear the demo week; export and import the dataset as JSON or CSV; keep an audit log of these actions.</li>
+          <li><strong>Cannot:</strong> create accounts, sign anyone in, or reach another device's data. There is no server, so there is no cross-device view and no remote reset. Moving data between devices is export then import.</li>
+          <li><strong>Why:</strong> the IAIB brief describes a browser-only tracker, and the app's own privacy page promises that entries never leave the device. Adding a real admin backend would break both claims, so this console stays local on purpose.</li>
+          <li><strong>For judges:</strong> load the demo week here, then open the dashboard. Clear it here before entering your own week.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/site-nav.js" defer></script>
+  <script src="../js/ux.js" defer></script>
+  <script src="../js/AdminConsolePage.js"></script>
+</body></html>

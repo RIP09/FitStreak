@@ -39,8 +39,23 @@ try {
   await b.reload();
   await sleep(600);
 
+  await sleep(500);
   check('loads with no console errors', b.errors.length === 0, JSON.stringify(b.errors));
   b.errors.length = 0;
+
+  // ---- first run: welcome sheet, guided tour
+  check('first run shows the welcome sheet', (await q(`!!document.getElementById('fs-welcome') && !document.getElementById('fs-welcome').hidden`)) === true);
+  await b.click('[data-welcome-tour]');
+  await sleep(800);
+  check('welcome starts the guided tour', (await q(`!document.getElementById('fs-tour').hidden`)) === true);
+  check('tour has a step counter', (await q(`document.getElementById('fs-tour-card').textContent.includes('1 / ')`)) === true);
+  await b.click('[data-tour-next]');
+  await sleep(600);
+  check('tour advances', (await q(`document.getElementById('fs-tour-card').textContent.includes('2 / ')`)) === true);
+  await b.click('[data-tour-skip]');
+  await sleep(200);
+  check('tour can be skipped', (await q(`document.getElementById('fs-tour').hidden`)) === true);
+  check('welcome is marked as seen', (await q(`JSON.parse(localStorage.getItem('fitstreak_welcomed_v1'))`)) === true);
 
   // ---- A first-time browser starts empty: nothing is pre-filled
   const empty = await metrics();
@@ -187,7 +202,8 @@ try {
   check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
   await b.click('#fs-menu-btn');
   await sleep(150);
-  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 9, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 13, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu carries the admin console', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Admin console')`)) === true);
   check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
   check('menu carries the data actions', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Load demo data') && document.getElementById('fs-menu-panel').textContent.includes('Clear all my data')`)) === true);
   await b.click('#fs-menu-btn');
@@ -299,11 +315,80 @@ try {
   check('fresh phone: goal is 0 / 300 min', (await b.text('#m-goal-fraction')) === '0 / 300 min', await b.text('#m-goal-fraction'));
   check('fresh phone: demo banner hidden', (await q(`document.getElementById('m-demo-banner').hidden`)) === true);
 
+  // ---- easy mode and the language switch
+  await b.setViewport(1440, 900);
+  await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html?demo=1');
+  await sleep(600);
+  await b.click('#fs-menu-btn');
+  await sleep(150);
+  await b.click('[data-easy-toggle]');
+  await sleep(300);
+  check('easy mode switches on', (await q(`document.documentElement.classList.contains('fs-easy')`)) === true);
+  check('easy mode shows a plain summary', (await q(`!!document.getElementById('fs-easy-summary') && !document.getElementById('fs-easy-summary').hidden`)) === true);
+  check('easy summary states the real numbers', (await q(`document.getElementById('fs-easy-summary').textContent.includes('180')`)) === true);
+  await b.click('[data-lang-toggle]');
+  await sleep(400);
+  check('language switch marks the page Hindi', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
+  check('language switch translates the alert', (await q(`document.getElementById('smart-alerts-container').textContent.includes('इस हफ़्ते का लक्ष्य')`)) === true, await q(`document.getElementById('smart-alerts-container').textContent.slice(0,120)`));
+  check('language switch translates the menu', (await q(`document.getElementById('fs-menu-panel').textContent.includes('एडमिन कंसोल')`)) === true);
+  await b.click('[data-lang-toggle]');
+  await sleep(300);
+  await b.click('[data-easy-toggle]');
+  await sleep(300);
+  check('easy mode switches off again', (await q(`document.documentElement.classList.contains('fs-easy')`)) === false);
+
+  // ---- the coach plan and the automations actually do something
+  check('coach plan offers sessions', (await count('#coach-plan [data-plan-log]')) >= 2, await count('#coach-plan [data-plan-log]'));
+  const beforePlan = await b.text('#kpi-total-minutes');
+  await b.click('#coach-plan [data-plan-log]');
+  await sleep(300);
+  const afterPlan = await b.text('#kpi-total-minutes');
+  check('logging a planned session changes the total', afterPlan !== beforePlan, beforePlan + ' -> ' + afterPlan);
+  check('automation panel lists live states', (await q(`document.getElementById('automation-list').textContent.includes('Auto-save') && document.getElementById('automation-list').textContent.includes('Demo guard')`)) === true);
+  await b.click('#coach-report-btn');
+  await sleep(300);
+  const reportText = await q(`document.getElementById('coach-report-text').value`);
+  check('weekly report is generated', String(reportText).includes('# FitStreak weekly report') && String(reportText).includes('Active days'), String(reportText).slice(0, 80));
+  check('weekly report keeps esports separate', String(reportText).includes('Esports (tracked, never counted'), String(reportText).slice(0, 200));
+
+  // ---- the admin console
+  await b.goto(base + 'admin/AdminConsole.html');
+  await sleep(600);
+  check('admin console loads clean', b.errors.length === 0, JSON.stringify(b.errors));
+  b.errors.length = 0;
+  check('admin console shows dataset stats', (await q(`document.getElementById('admin-stats').textContent.includes('Records')`)) === true);
+  check('admin console has every workflow tab', (await count('.fs-admin-tab')) === 6, await count('.fs-admin-tab'));
+  check('admin health checks ran', (await q(`document.getElementById('admin-health').textContent.includes('Records with')`)) === true);
+  await b.click('[data-admin-tab="records"]');
+  await sleep(250);
+  check('admin records tab lists the dataset', (await count('#admin-records tbody tr')) >= 6, await count('#admin-records tbody tr'));
+  await b.click('[data-admin-tab="settings"]');
+  await sleep(250);
+  await b.setValue('#admin-goal-input', '420');
+  await b.click('#admin-goal-form button[type="submit"]');
+  await sleep(300);
+  check('admin can change the weekly goal', (await q(`JSON.parse(localStorage.getItem('fitstreak_goal_v1'))`)) === 420, await q(`localStorage.getItem('fitstreak_goal_v1')`));
+  await b.click('[data-admin-tab="data"]');
+  await sleep(250);
+  await b.setValue('#admin-import-text', '[{"date":"2026-12-11","activity":"Walking","detail":"Test import","minutes":25,"energy":3}]');
+  await b.click('#admin-import-preview');
+  await sleep(300);
+  check('admin import previews before writing', (await q(`document.getElementById('admin-import-preview-box').textContent.includes('1 valid record')`)) === true);
+  await b.click('[data-admin-tab="audit"]');
+  await sleep(250);
+  check('admin audit log records the goal change', (await q(`document.getElementById('admin-audit-list').textContent.includes('set-goal')`)) === true);
+  await b.click('[data-admin-tab="overview"]');
+  await sleep(250);
+  await b.click('#admin-load-demo');
+  await sleep(300);
+  check('admin can reload the demo week', (await q(`JSON.parse(localStorage.getItem('fitstreak_entries_v1')).length`)) === 6);
+  check('admin console has no horizontal overflow', (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
+
   // ---- every remaining screen loads clean at both widths, with the shared menu
   for (const file of ['esports-directory/EsportsDirectory.html', 'global-discovery/TraditionalGlobalDiscovery.html',
     'sports-customization/SportsCustomizationDashboard.html', 'onboarding-tutorial/OnboardingTutorial.html',
     'legal-terms/TermsOfService.html', 'legal-privacy/PrivacyPolicy.html', 'legal-ip/IntellectualProperty.html',
-    'legal-disclaimers/Disclaimers.html']) {
+    'legal-disclaimers/Disclaimers.html', 'admin/AdminConsole.html']) {
     for (const w of [1440, 390]) {
       await b.setViewport(w, w < 600 ? 800 : 900);
       await b.goto(base + file);
@@ -315,7 +400,8 @@ try {
       check(`${file} at ${w}px logo links home`, (await q(`(document.querySelector('img[alt*="logo" i]').closest('a')||{href:''}).href`)).endsWith('index.html'));
     }
   }
-  check('no dead links to removed admin or pricing screens', (await q(`Array.from(document.querySelectorAll('a[href]')).filter(a => /admin|pricing/i.test(a.getAttribute('href'))).length`)) === 0);
+  check('no dead links to removed pricing screens', (await q(`Array.from(document.querySelectorAll('a[href]')).filter(a => /pricing/i.test(a.getAttribute('href'))).length`)) === 0);
+  check('admin links point at the real console page', (await q(`Array.from(document.querySelectorAll('a[href*="admin" i]')).filter(a => !/AdminConsole\.html/.test(a.getAttribute('href'))).length`)) === 0);
 } finally {
   await b.close();
   server.close();

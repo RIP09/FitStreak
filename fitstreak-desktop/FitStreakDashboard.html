@@ -353,6 +353,20 @@
             <div id="history-list" class="flex flex-col gap-gutter-sm"></div>
           </article>
         </section>
+        <!-- Automations: what runs without being asked, with live state -->
+        <section id="automation-panel" class="reveal-section fs-card" aria-label="Automations">
+          <div class="fs-card-head">
+            <div class="fs-card-head-main">
+              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">smart_toy</span>
+              <div>
+                <h2 class="fs-card-title">Automations running now</h2>
+                <p class="fs-card-sub">These are not placeholders: each one is computed from your saved data every time the dashboard renders.</p>
+              </div>
+            </div>
+          </div>
+          <div id="automation-list" class="fs-admin-list"></div>
+        </section>
+
       </div>
 
       <!-- TAB 2: ACTIVITY LOG (Focused View) -->
@@ -373,7 +387,33 @@
       </div>
 
       <!-- TAB 3: COACH & MILESTONES -->
-      <div id="tab-panel-coach" hidden class="tab-panel flex flex-col gap-gutter-lg">
+            <!-- Coach plan: generated from the live data, one tap to log -->
+      <section id="coach-plan-card" class="reveal-section fs-card" aria-label="This week's plan">
+        <div class="fs-card-head">
+          <div class="fs-card-head-main">
+            <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">route</span>
+            <div>
+              <h2 class="fs-card-title">Today's plan, built from your data</h2>
+              <p class="fs-card-sub">The coach reads your week, works out the gap to your goal and offers sessions you can log in one tap. Nothing is pre-filled and nothing is logged until you press the button.</p>
+            </div>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="coach-plan-refresh" class="fs-btn fs-btn-ghost">Rebuild plan</button>
+            <button type="button" id="coach-report-btn" class="fs-btn fs-btn-primary">Weekly report</button>
+          </div>
+        </div>
+        <div id="coach-plan" class="fs-admin-list"></div>
+        <p id="coach-report-status" class="fs-note" hidden></p>
+        <div id="coach-report-box" hidden>
+          <textarea id="coach-report-text" rows="10" class="fs-admin-import" aria-label="Weekly report text" readonly></textarea>
+          <div class="fs-card-actions">
+            <button type="button" id="coach-report-copy" class="fs-btn fs-btn-ghost">Copy report</button>
+            <button type="button" id="coach-report-download" class="fs-btn fs-btn-ghost">Download .md</button>
+          </div>
+        </div>
+      </section>
+
+<div id="tab-panel-coach" hidden class="tab-panel flex flex-col gap-gutter-lg">
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
           <article class="bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <header class="flex items-center justify-between">
@@ -524,6 +564,7 @@
   </div>
 
   <script src="../js/site-nav.js" defer></script>
+  <script src="../js/ux.js" defer></script>
   <script src="../js/FitStreakDashboard.js"></script>
 
   <!-- Floating Bottom Glassmorphism Hydration Dock -->
