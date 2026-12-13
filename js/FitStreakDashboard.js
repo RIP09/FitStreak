@@ -1210,28 +1210,16 @@ function computeStats() {
         copyText(json, 'JSON');
       });
       document.getElementById('restore-json-btn').addEventListener('click', () => {
-        try {
-          const parsed = JSON.parse(restoreInput.value.trim());
-          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Empty');
-          const cleaned = parsed.filter(x => x && x.date && x.activity && Number(x.minutes) > 0).map((x, idx) => ({
-            id: x.id || 'restored_' + Date.now() + '_' + idx,
-            date: String(x.date),
-            activity: String(x.activity),
-            detail: x.detail ? String(x.detail) : '',
-            minutes: Math.round(Number(x.minutes)),
-            energy: Number(x.energy) || 4
-          }));
-          if (cleaned.length === 0) throw new Error('No valid entries');
-          entries = cleaned;
+        window.FS_RESTORE.open(restoreInput.value, entries, (mode, next) => {
+          entries = next;
           safeWrite(STORAGE_ENTRIES_KEY, entries);
-          restoreStatus.textContent = 'Restored ' + cleaned.length + ' activities!';
+          restoreStatus.textContent = mode === 'merge'
+            ? 'Merged. Your log now has ' + entries.length + ' sessions.'
+            : 'Replaced. Your log now has ' + entries.length + ' sessions.';
           restoreStatus.hidden = false;
           backupPreviewBox.value = JSON.stringify(entries, null, 2);
           renderAll();
-        } catch (err) {
-          restoreStatus.textContent = 'Invalid JSON array. Please check format and try again.';
-          restoreStatus.hidden = false;
-        }
+        });
       });
 
       const reportBtn = document.getElementById('coach-report-btn');

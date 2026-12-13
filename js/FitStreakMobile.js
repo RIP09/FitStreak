@@ -626,28 +626,16 @@ function render() {
         copyMobileText(json, 'JSON');
       });
       document.getElementById('m-restore-btn').addEventListener('click', () => {
-        try {
-          const parsed = JSON.parse(mRestoreInput.value.trim());
-          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Empty');
-          const cleaned = parsed.filter(x => x && x.date && x.activity && Number(x.minutes) > 0).map((x, idx) => ({
-            id: x.id || 'restored_' + Date.now() + '_' + idx,
-            date: String(x.date),
-            activity: String(x.activity),
-            detail: x.detail ? String(x.detail) : '',
-            minutes: Math.round(Number(x.minutes)),
-            energy: Number(x.energy) || 4
-          }));
-          if (cleaned.length === 0) throw new Error('No valid entries');
-          entries = cleaned;
+        window.FS_RESTORE.open(mRestoreInput.value, entries, (mode, next) => {
+          entries = next;
           safeWrite(STORAGE_ENTRIES_KEY, entries);
-          mRestoreStatus.textContent = 'Restored ' + cleaned.length + ' activities!';
+          mRestoreStatus.textContent = mode === 'merge'
+            ? 'Merged. Your log now has ' + entries.length + ' sessions.'
+            : 'Replaced. Your log now has ' + entries.length + ' sessions.';
           mRestoreStatus.hidden = false;
           mBackupPreview.value = JSON.stringify(entries, null, 2);
           render();
-        } catch (err) {
-          mRestoreStatus.textContent = 'Invalid JSON array.';
-          mRestoreStatus.hidden = false;
-        }
+        });
       });
 
       const mExamBtnEl = document.getElementById('m-exam-mode-btn');

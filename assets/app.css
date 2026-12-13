@@ -449,3 +449,6 @@ main > section:last-child, main > article:last-child{margin-bottom:0;}
    card, so there it joins the page flow instead of floating over the text. */
 body:has(.fs-note-main) .fs-a11y-btn{position:static;margin:18px auto 28px;display:flex;width:max-content;}
 body:has(.fs-note-main) .fs-a11y-panel{position:static;margin:0 auto 24px;left:auto;bottom:auto;}
+
+.fs-restore-summary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:var(--fs-on-surface-variant);}
+.fs-restore-summary strong{color:var(--fs-on-surface);}
