@@ -194,6 +194,7 @@
           bar.id = 'fs-topbar-fixed';
           bar.className = 'fs-topbar-fixed';
           document.body.appendChild(bar);
+          document.body.classList.add('fs-has-topbar');
         }
         controls.forEach(function (el) {
           if (!el.__fsHome) el.__fsHome = el.parentNode;
@@ -204,6 +205,7 @@
            would leave the document with it. */
             controls.forEach(function (el) { if (el.__fsHome) el.__fsHome.appendChild(el); });
         bar.remove();
+        document.body.classList.remove('fs-has-topbar');
       }
     };
     check();

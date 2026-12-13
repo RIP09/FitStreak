@@ -364,3 +364,18 @@ header.fs-home-header{position:sticky;top:0;z-index:60;backdrop-filter:blur(8px)
 }
 
 .fs-topbar-fixed{position:fixed;top:8px;right:8px;z-index:80;display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:999px;background:var(--fs-surface,#fff);border:1px solid var(--fs-outline-variant,#d8e2dc);box-shadow:0 6px 18px rgba(6,30,20,.16);}
+
+/* ---------------- overlap and width fixes ---------------- */
+html,body{overflow-x:hidden;}
+@media (max-width: 1100px){
+  header{flex-wrap:wrap;row-gap:8px;}
+  .fs-sports-btn-label{display:none;}
+  header .fs-home-header-actions,header > div:last-child{flex-wrap:wrap;justify-content:flex-end;min-width:0;}
+}
+/* when the fixed fallback bar is on screen, keep page content clear of it */
+body.fs-has-topbar main{padding-top:56px !important;}
+/* the fixed fallback controls sit over the header's right edge, so the brand
+   keeps clear of them instead of running underneath */
+body.fs-has-topbar header{padding-right:104px !important;}
+/* the consent bar must not sit on top of the phone layout's bottom dock */
+body.fs-has-dock .fs-consent{bottom:88px;}

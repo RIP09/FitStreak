@@ -494,6 +494,10 @@
     if (document.getElementById('fs-consent')) return;
     const bar = document.createElement('div');
     bar.id = 'fs-consent';
+    /* The phone layout has a fixed bottom dock; the consent bar sits above it. */
+    if (document.querySelector('.fixed.bottom-3, [class*="bottom-3"][class*="inset-x-3"]')) {
+      document.body.classList.add('fs-has-dock');
+    }
     bar.className = 'fs-consent';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Storage notice');
