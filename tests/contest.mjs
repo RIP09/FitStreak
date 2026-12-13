@@ -424,29 +424,53 @@ try {
   check('admin console has no horizontal overflow', (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
 
   // ---- the esports note and the FAQ
-  await b.goto(base + 'notes/EsportsNote.html');
-  await sleep(500);
-  check('esports note loads clean', b.errors.length === 0, JSON.stringify(b.errors));
-  b.errors.length = 0;
-  await b.evaluate(`localStorage.removeItem('fitstreak_lang_v1')`);
-  await b.reload(); await sleep(500);
-  check('esports note opens in Hindi when no language has been chosen', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
-  await b.evaluate(`localStorage.setItem('fitstreak_lang_v1','"ta"')`);
-  await b.reload(); await sleep(1100);
-  check('the note follows a chosen language', (await q(`document.documentElement.getAttribute('lang')`)) === 'ta' && (await q(`(document.querySelector('[data-page-i18n="notes-intro"]')||{}).textContent.includes('ஈஸ்போர்ட்ஸ்')`)) === true);
-  check('the note says which language its sourced text is in', (await q(`(document.querySelector('[data-page-i18n="notes-body-lang"]')||{}).textContent.length > 10`)) === true);
-  await b.evaluate(`localStorage.setItem('fitstreak_lang_v1','"hi"')`);
-  await b.reload(); await sleep(500);
-  check('the note is back in Hindi when Hindi is chosen', (await q(`document.documentElement.getAttribute('lang')`)) === 'hi');
-  check('esports note has at least ten references', (await count('.fs-note-refs a')) >= 10, await count('.fs-note-refs a'));
-  check('every reference is an external http link', (await q(`Array.from(document.querySelectorAll('.fs-note-refs a')).every(function(a){return a.getAttribute('href').indexOf('https://') === 0;})`)) === true);
-  check('the note states the IOC status honestly', (await q(`document.body.textContent.includes('सहयोग समाप्त')`)) === true);
-  await b.goto(base + 'notes/FAQ.html');
-  await sleep(400);
-  check('FAQ loads clean', b.errors.length === 0, JSON.stringify(b.errors));
-  b.errors.length = 0;
-  check('FAQ answers at least ten questions', (await count('.fs-faq section')) >= 10, await count('.fs-faq section'));
-  check('FAQ explains why esports is not counted', (await q(`document.body.textContent.includes('शारीरिक लक्ष्य में क्यों नहीं गिने जाते')`)) === true);
+  const locales = ['hi', 'hinglish', 'mr', 'bn', 'ta', 'te', 'en'];
+  const localizedCopy = (selector) => q(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), el => el.textContent.trim())`);
+  const language = () => q('document.documentElement.lang');
+  const switchLanguage = async (code) => {
+    await b.click('#fs-lang-btn');
+    await b.click(`#fs-lang [data-lang="${code}"]`);
+    await b.waitFor(`document.documentElement.lang === ${JSON.stringify(code)}`);
+  };
+  let sourceUrls;
+  for (const [name, file, expectedSections] of [
+    ['Esports note', 'EsportsNote.html', 10], ['FAQ', 'FAQ.html', 13],
+  ]) {
+    await b.goto(base + 'notes/' + file);
+    await b.waitFor('window.FS_UX && !document.getElementById("fs-preloader")');
+    check(name + ' loads clean', b.errors.length === 0, JSON.stringify(b.errors));
+    b.errors.length = 0;
+    check(name + ' has all sections', (await count('.fs-note-paper section')) === expectedSections);
+    const selector = '.fs-note-paper [data-note-copy]:not([data-note-copy="source"])';
+    const english = await localizedCopy(selector);
+    check(name + ' opens with a complete English body', (await language()) === 'en'
+      && english.length > 20 && english.every(text => /^[0-9A-Za-z]/.test(text)));
+    const urls = await q(`Array.from(document.querySelectorAll('.fs-note-paper a[href^="https:"]'), a => a.href)`);
+    if (name === 'Esports note') {
+      sourceUrls = await q(`Array.from(document.querySelectorAll('.fs-note-refs a'), a => a.href)`);
+      check('esports note has 11 unique references', new Set(sourceUrls).size === 11 && sourceUrls.length === 11);
+      check('every reference is linked near its claim', sourceUrls.every(url => urls.filter(href => href === url).length >= 2));
+      check('esports note states the IOC status honestly', (await b.text('[data-note-copy="p9"]')).includes('mutually agreed to end their cooperation'));
+    } else {
+      check('FAQ explains why esports is not counted', (await b.text('[data-note-copy="p2"]')).includes('never add to your physical minutes'));
+      check('FAQ does not promise closed-app push', (await b.text('[data-note-copy="p13"]')).includes('never arrive as push alerts'));
+    }
+    for (const code of locales) {
+      await switchLanguage(code);
+      const body = await localizedCopy(selector);
+      const stableLinks = JSON.stringify(await q(`Array.from(document.querySelectorAll('.fs-note-paper a[href^="https:"]'), a => a.href)`)) === JSON.stringify(urls);
+      check(name + ' renders the full ' + code + ' body and preserves sources', (await language()) === code
+        && body.length === english.length && stableLinks
+        && (code === 'en' ? JSON.stringify(body) === JSON.stringify(english)
+          : body.every((text, i) => text && text !== english[i])));
+      if (code === 'ta') {
+        await b.reload();
+        await b.waitFor('document.documentElement.lang === "ta" && !document.getElementById("fs-preloader")');
+        check(name + ' persists the selected language and translated text on reload',
+          JSON.stringify(await localizedCopy(selector)) === JSON.stringify(body));
+      }
+    }
+  }
 
   // ---- every remaining screen loads clean at both widths, with the shared menu
   for (const file of ['esports-directory/EsportsDirectory.html', 'global-discovery/TraditionalGlobalDiscovery.html',

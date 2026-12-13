@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en" data-default-lang="en" class="scroll-smooth"><head>
+<!DOCTYPE html><html lang="en" data-default-lang="en" data-note-page="faq" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitStreak — सवाल और जवाब (FAQ)</title>
+  <title data-note-copy="title">FitStreak FAQ</title>
   <link rel="stylesheet" href="../assets/app.css">
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
@@ -9,6 +9,11 @@
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .fs-note-brand-title { font-family: var(--fs-headline); font-size: 22px; font-weight: 700; line-height: 1.1; }
+    @media (max-width: 600px) {
+      body.fs-has-consent:has(#fs-consent) .fs-a11y-btn { bottom: var(--fs-note-consent-clearance, 96px); }
+      body.fs-has-consent:not(:has(#fs-consent)) .fs-a11y-btn { bottom: 12px; }
     }
     [hidden] { display: none !important; }
   </style>
@@ -18,105 +23,103 @@
     <a class="fs-home-brand" href="../index.html" aria-label="FitStreak home">
       <img src="../assets/logo.png" alt="FitStreak logo">
       <span>
-        <h1>सवाल और जवाब</h1>
-        <p>ऐप के बारे में आम सवाल</p>
+        <span class="fs-note-brand-title" data-note-copy="nav">FAQ</span>
       </span>
     </a>
     <div class="fs-home-header-actions">
-      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="दिन/रात मोड बदलें">
+      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle light or dark mode" data-note-label="theme">
         <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
       </button>
-      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary">ऐप खोलें</a>
+      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary" data-note-copy="open">Open the app</a>
     </div>
   </header>
 
   <main class="fs-note-main">
     <div class="fs-note-intro">
-      <span class="fs-eyebrow">FAQ · हिंदी</span>
-      <h1>जो सबसे ज़्यादा पूछा जाता है</h1>
-      <p>हर जवाब छोटा रखा गया है। जहाँ कोई बाहरी तथ्य है, उसका स्रोत साथ में है। पूरा नोट <a href="EsportsNote.html">इस पन्ने</a> पर है।</p>
+      <span data-note-copy="kicker" class="fs-eyebrow">Help &amp; answers</span>
+      <h1 data-note-copy="title">FitStreak FAQ</h1>
+      <p data-note-copy="lead">How FitStreak tracks esports, keeps your activity data on your device and handles permissions.</p>
+      <div class="fs-note-actions"><a data-note-copy="cross" class="fs-btn fs-btn-ghost" href="EsportsNote.html">Read the esports note</a></div>
     </div>
-      <p class="fs-note-langline" data-page-i18n="faq-intro"></p>
-      <p class="fs-note-langline fs-note-langline-sub" data-page-i18n="faq-body-lang"></p>
-
     <article class="fs-note-paper fs-faq">
       <section>
-        <h2>ईस्पोर्ट्स एक फिटनेस ऐप में क्यों है?</h2>
-        <p>क्योंकि ईस्पोर्ट्स खेल है और मल्टी-स्पोर्ट का हिस्सा है। भारत सरकार ने 23 दिसंबर 2022 की अधिसूचना में ई-स्पोर्ट्स को “बहु-खेल स्पर्धाओं के भाग के रूप में” मान्यता दी, और 2023 के एशियाई खेलों में यह आधिकारिक पदक स्पर्धा था। जो खेल हैं, उनके खिलाड़ियों की सेहत भी गिनी जानी चाहिए। <span class="fs-note-src">स्रोत: <a href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event" target="_blank" rel="noopener">Olympics.com</a>, <a href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html" target="_blank" rel="noopener">OCA</a></span></p>
+        <h2 data-note-copy="h1">Why is esports in a fitness app?</h2>
+        <p data-note-copy="p1">Esports players have routines worth tracking. India recognises esports as part of multi-sports events, and esports debuted as a medal event at the 2023 Asian Games. FitStreak gives players a dedicated log without treating gaming as exercise.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf">Government of India Gazette (PDF)</a>, <a lang="en" href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event">Olympics.com: India</a>, <a lang="en" href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html">Olympic Council of Asia: Hangzhou</a></p>
       </section>
 
       <section>
-        <h2>तो ईस्पोर्ट्स के मिनट शारीरिक लक्ष्य में क्यों नहीं गिने जाते?</h2>
-        <p>क्योंकि यह ऐप शारीरिक गतिविधि के मिनट नापता है। अगर गेमिंग के मिनट भी उसी लक्ष्य में जुड़ें, तो “इस हफ़्ते 180 मिनट हलचल” का मतलब ही नहीं बचेगा। इसलिए ईस्पोर्ट्स पूरी तरह दर्ज होता है, लेकिन अलग खाते में: अपना पैनल, अपने सेशन, अपने मिनट। कम नहीं — बस अलग।</p>
+        <h2 data-note-copy="h2">Why don’t esports minutes count toward my physical goal?</h2>
+        <p data-note-copy="p2">The goal measures time spent moving. Gaming minutes go to the esports panel and history. They never add to your physical minutes or move the goal ring.</p>
       </section>
 
       <section>
-        <h2>ईस्पोर्ट्स दर्ज करने का फायदा क्या है अगर वह गिना नहीं जाता?</h2>
-        <p>तीन फायदे हैं: आपको दिखता है कि हफ़्ते में कितना समय गेमिंग में गया; आप उसके साथ अपनी शारीरिक गतिविधि की तुलना कर सकते हैं; और इतिहास में हर सेशन का रिकॉर्ड रहता है, ताकि आप खुद देख सकें कि संतुलन कहाँ बिगड़ रहा है।</p>
+        <h2 data-note-copy="h3">What can I learn from logging esports?</h2>
+        <p data-note-copy="p3">You can see your gaming time for the week, compare it with time spent moving and look back at individual sessions.</p>
       </section>
 
       <section>
-        <h2>क्या गेमिंग को खेल माना जाता है?</h2>
-        <p>भारत में हाँ — सरकार ने इसे बहु-खेल स्पर्धाओं के भाग के रूप में अधिसूचित किया, और खेल विभाग को नोडल एजेंसी बनाया। अंतरराष्ट्रीय स्तर पर एशियाई खेलों 2023 में यह पदक स्पर्धा था। ओलंपिक ईस्पोर्ट्स गेम्स पर स्थिति बदली है: 30 अक्टूबर 2025 के IOC बयान के अनुसार IOC और सऊदी ओलंपिक समिति ने उस पर अपना सहयोग समाप्त किया, और IOC नया रास्ता बना रहा है। <span class="fs-note-src">स्रोत: <a href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games" target="_blank" rel="noopener">IOC बयान</a></span></p>
+        <h2 data-note-copy="h4">Does recognition of esports make all gaming a sport?</h2>
+        <p data-note-copy="p4">No. India’s recognition is for esports as part of multi-sports events. The Asian Games medal events are separate from the Olympic Esports Games. On 30 October 2025, the IOC said it and the Saudi Olympic and Paralympic Committee had mutually agreed to end their partnership on the Olympic Esports Games and that it was developing a new partnership model.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf">Government of India Gazette (PDF)</a>, <a lang="en" href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html">Olympic Council of Asia: Hangzhou</a>, <a lang="en" href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games">IOC statement</a></p>
       </section>
 
       <section>
-        <h2>स्क्रीन टाइम और सेहत का क्या?</h2>
-        <p>WHO के अनुसार दुनिया के 31% वयस्क और 86% किशोर पर्याप्त शारीरिक गतिविधि नहीं करते। यानी ज़रूरत सबको है। ऐप का काम यह नहीं कि किसी को शर्मिंदा करे, बल्कि यह कि हर किसी को अपनी हलचल दर्ज करने की आसान जगह मिले। <span class="fs-note-src">स्रोत: <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO</a></span></p>
+        <h2 data-note-copy="h5">What about screen time and health?</h2>
+        <p data-note-copy="p5">WHO reports that 31% of adults and 86% of adolescents worldwide do not meet physical activity recommendations. FitStreak helps you keep track of your movement and gaming time separately, without judging either.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">WHO: Physical activity</a></p>
       </section>
 
       <section>
-        <h2>डेमो डेटा कैसे डालूँ या हटाऊँ?</h2>
-        <p>ऐप खाली शुरू होता है। डैशबोर्ड पर “डेमो डेटा डालें” दबाएँ, या मेन्यू → “डेमो डेटा डालें”. हटाने के लिए डेमो बैनर पर “डेमो डेटा हटाएँ” दबाएँ, या मेन्यू → “मेरा सारा डेटा हटाएँ”.</p>
+        <h2 data-note-copy="h6">How do I try or remove the demo data?</h2>
+        <p data-note-copy="p6">FitStreak starts empty. Choose “Load demo data” on the dashboard or in the menu to try a sample week. Choose “Clear demo data” on the demo banner before entering your own sessions. “Clear all my data” also removes your own entries, so back them up first if you need them.</p>
       </section>
 
       <section>
-        <h2>मेरा डेटा कहाँ रहता है? क्या किसी सर्वर पर जाता है?</h2>
-        <p>नहीं। सारा डेटा इसी ब्राउज़र के local storage में रहता है। कोई लॉगिन नहीं, कोई सर्वर नहीं, कोई कुकी या ट्रैकर नहीं। ब्राउज़र का डेटा साफ़ करने पर आपका डेटा भी चला जाता है, इसलिए समय-समय पर बैकअप लेते रहें।</p>
+        <h2 data-note-copy="h7">Where does my data go?</h2>
+        <p data-note-copy="p7">Your entries stay in this browser’s local storage. FitStreak has no account, app server, cookies, trackers or cloud sync. Clearing browser storage removes your data; keep a backup if you want to save it.</p>
       </section>
 
       <section>
-        <h2>डेटा दूसरे फ़ोन या लैपटॉप पर कैसे ले जाऊँ?</h2>
-        <p>मेन्यू → “बैकअप और एक्सपोर्ट” से JSON या CSV डाउनलोड करें, और दूसरे डिवाइस पर उसी डायलॉग में import करें। इम्पोर्ट से पहले ऐप दिखाता है कि क्या-क्या जुड़ेगा।</p>
+        <h2 data-note-copy="h8">How do I move my entries to another device?</h2>
+        <p data-note-copy="p8">Open “Backup &amp; export” from the menu, copy the JSON and save it somewhere you can access on the other device. Open the same dialog on that device and paste the JSON into Restore. Restoring replaces the current log, so back it up first. CSV is for spreadsheets, not restoring in the app.</p>
       </section>
 
       <section>
-        <h2>भाषा और आसान मोड कहाँ बदलूँ?</h2>
-        <p>मेन्यू → “भाषा” (English, हिंदी, Hinglish, मराठी, বাংলা, தமிழ், తెలుగు) और मेन्यू → “आसान मोड” (बड़ा टेक्स्ट, बड़े बटन, सरल सारांश)। कानूनी और प्राइवेसी पेज जानबूझकर अंग्रेज़ी में हैं, और उस बात का नोट आपकी भाषा में दिखता है।</p>
+        <h2 data-note-copy="h9">Where do I change the language or turn on Easy mode?</h2>
+        <p data-note-copy="p9">Use the language button at the top to pick English, Hindi, Hinglish, Marathi, Bengali, Tamil or Telugu. Easy mode is in the menu. The accessibility button at the bottom left has more options, including larger text and high contrast. Legal and privacy pages stay in English.</p>
       </section>
 
       <section>
-        <h2>क्या यह ऐप मेडिकल सलाह देता है?</h2>
-        <p>नहीं। यह एक ट्रैकर है, डॉक्टर या फिज़ियोथेरेपिस्ट नहीं। कोच की सलाह आपके दर्ज किए आँकड़ों से बनती है, चिकित्सकीय निदान नहीं। तबीयत ठीक न लगे तो डॉक्टर से मिलें।</p>
+        <h2 data-note-copy="h10">Does FitStreak give medical advice?</h2>
+        <p data-note-copy="p10">No. It tracks activity, and the coach offers suggestions from what you log. It cannot diagnose a health problem. If you are unwell or concerned, speak to a healthcare professional.</p>
       </section>
 
       <section>
-        <h2>एडमिन कंसोल कहाँ है?</h2>
-        <p>यह ऐप का हिस्सा नहीं है और ऐप से कहीं जुड़ा नहीं है। इसे जानबूझकर अलग रखा गया है ताकि सबमिशन में सिर्फ़ वही हो जो योजना में है।</p>
-      </section>
-    
-      <section>
-        <h2>ऐप फ़ोन के सेंसर इस्तेमाल करता है या नहीं?</h2>
-        <p>करता है, पर सिर्फ़ तब जब आप खुद शुरू करें। वॉक शुरू करने पर ब्राउज़र से लोकेशन मिलती है जिससे दूरी जुड़ती है, और मोशन सेंसर से कदमों का अंदाज़ा बनता है। वॉक के दौरान स्क्रीन जागती रहती है, और सेशन सेव होने पर हल्का कंपन होता है। निर्देशांक कहीं सेव नहीं होते और कहीं भेजे नहीं जाते — दूरी और कदम बस आपके सेशन में लिखे जाते हैं।</p>
+        <h2 data-note-copy="h11">Where is the admin console?</h2>
+        <p data-note-copy="p11">It is separate from FitStreak’s public app and is not linked from the app. You do not need it to use FitStreak.</p>
       </section>
 
       <section>
-        <h2>अगर मैं लोकेशन या सेंसर की अनुमति न दूँ तो क्या होगा?</h2>
-        <p>कुछ नहीं बिगड़ता। ऐप वैसे ही चलता रहेगा, और सेंसर कार्ड साफ़ बता देगा कि कौन सी चीज़ उपलब्ध नहीं है। लैपटॉप पर मोशन और लोकेशन आम तौर पर नहीं मिलते, और कार्ड वहीं लिख देता है। नोटिफ़िकेशन भी आपकी मर्ज़ी से चालू होते हैं, और वे सिर्फ़ तब दिख सकते हैं जब पेज खुला हो, क्योंकि ऐप का कोई सर्वर नहीं है।</p>
+        <h2 data-note-copy="h12">Does FitStreak use my phone’s sensors?</h2>
+        <p data-note-copy="p12">Only when you start a walk and grant access. Location helps estimate distance and motion helps estimate steps on supported devices. The app can keep the screen awake while you walk and vibrate after saving. It saves the estimated distance and steps in the session, not your coordinates, and does not send them anywhere.</p>
       </section>
-</article>
 
+      <section>
+        <h2 data-note-copy="h13">What if I don’t grant sensor or notification permission?</h2>
+        <p data-note-copy="p13">You can still log activities by hand. The walk card shows which sensors it cannot use. Notifications are optional, work only while the page is open and the browser can run it, and never arrive as push alerts after you close the app.</p>
+      </section>
+    </article>
     <div class="fs-note-foot">
-      <p>पूरा नोट, स्रोतों के साथ</p>
-      <a class="fs-btn fs-btn-primary" href="EsportsNote.html">नोट पढ़ें</a>
+      <a data-note-copy="cross" class="fs-btn fs-btn-primary" href="EsportsNote.html">Read the esports note</a>
     </div>
   </main>
 
   <script src="../js/site-nav.js" defer></script>
   <script src="../js/i18n-data.js" defer></script>
   <script src="../js/a11y.js" defer></script>
-  <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
+  <script src="NotesContent.js" defer></script>
   <script>
     (function () {
       var K = 'fitstreak_theme_v1';

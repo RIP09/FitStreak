@@ -444,3 +444,8 @@ main > section:last-child, main > article:last-child{margin-bottom:0;}
 .fs-sensor-state,.fs-ms-sub,.fs-auto-state,.fs-auto-log,.fs-note-langline-sub{font-size:var(--fs-meta);}
 /* nothing decorative that carries no meaning */
 .fs-hero::after,.fs-home-hero::after{content:none;}
+
+/* On the note and FAQ pages the fixed accessibility button sat on the notebook
+   card, so there it joins the page flow instead of floating over the text. */
+body:has(.fs-note-main) .fs-a11y-btn{position:static;margin:18px auto 28px;display:flex;width:max-content;}
+body:has(.fs-note-main) .fs-a11y-panel{position:static;margin:0 auto 24px;left:auto;bottom:auto;}

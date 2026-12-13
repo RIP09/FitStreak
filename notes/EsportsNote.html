@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en" data-default-lang="en" class="scroll-smooth"><head>
+<!DOCTYPE html><html lang="en" data-default-lang="en" data-note-page="note" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitStreak — ईस्पोर्ट्स क्यों जोड़ा गया (नोट)</title>
+  <title data-note-copy="title">Why FitStreak tracks esports</title>
   <link rel="stylesheet" href="../assets/app.css">
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
@@ -9,6 +9,11 @@
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .fs-note-brand-title { font-family: var(--fs-headline); font-size: 22px; font-weight: 700; line-height: 1.1; }
+    @media (max-width: 600px) {
+      body.fs-has-consent:has(#fs-consent) .fs-a11y-btn { bottom: var(--fs-note-consent-clearance, 96px); }
+      body.fs-has-consent:not(:has(#fs-consent)) .fs-a11y-btn { bottom: 12px; }
     }
     [hidden] { display: none !important; }
   </style>
@@ -18,113 +23,109 @@
     <a class="fs-home-brand" href="../index.html" aria-label="FitStreak home">
       <img src="../assets/logo.png" alt="FitStreak logo">
       <span>
-        <h1>नोट्स</h1>
-        <p>ईस्पोर्ट्स क्यों जोड़ा गया</p>
+        <span class="fs-note-brand-title" data-note-copy="nav">Notes</span>
       </span>
     </a>
     <div class="fs-home-header-actions">
-      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="दिन/रात मोड बदलें">
+      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle light or dark mode" data-note-label="theme">
         <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
       </button>
-      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary">ऐप खोलें</a>
+      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary" data-note-copy="open">Open the app</a>
     </div>
   </header>
 
   <main class="fs-note-main">
     <div class="fs-note-intro">
-      <span class="fs-eyebrow">नोटबुक पन्ना · हिंदी</span>
-      <h1>ईस्पोर्ट्स भी खेल है — इसलिए यह फिटनेस ऐप इसे छोड़ता नहीं</h1>
-      <p>यह पन्ना उसी सवाल का जवाब है जो हर कोई पूछता है: फिटनेस ऐप में ईस्पोर्ट्स क्यों? नीचे हर बात के साथ उसका स्रोत दिया गया है। जहाँ कोई आँकड़ा या संस्था पक्का नहीं था, वह लिखा ही नहीं गया।</p>
-      <div class="fs-note-actions">
-        <a class="fs-btn fs-btn-ghost" href="FAQ.html">सवाल-जवाब (FAQ)</a>
-        <a class="fs-btn fs-btn-ghost" href="../esports-directory/EsportsDirectory.html">ईस्पोर्ट्स गेम्स देखें</a>
-      </div>
-      <p class="fs-note-langline" data-page-i18n="notes-intro"></p>
-      <p class="fs-note-langline fs-note-langline-sub" data-page-i18n="notes-body-lang"></p>
+      <span data-note-copy="kicker" class="fs-eyebrow">Research note</span>
+      <h1 data-note-copy="title">Why FitStreak tracks esports</h1>
+      <p data-note-copy="lead">Why a movement tracker makes room for competitive gaming without counting it as physical activity.</p>
+      <div class="fs-note-actions"><a data-note-copy="cross" class="fs-btn fs-btn-ghost" href="FAQ.html">Read the FAQ</a><a data-note-copy="games" class="fs-btn fs-btn-ghost" href="../esports-directory/EsportsDirectory.html">Browse esports games</a></div>
     </div>
-
     <article class="fs-note-paper">
       <section>
-        <h2>1. बात क्या है</h2>
-        <p>ईस्पोर्ट्स प्रतिस्पर्धी खेल है। इसमें टीम, अभ्यास, रणनीति और टूर्नामेंट होते हैं, ठीक वैसे ही जैसे किसी और खेल में। जब कोई फिटनेस ऐप ईस्पोर्ट्स खिलाड़ियों को गिनता ही नहीं, तो वे अपनी सेहत का हिसाब रखने से बाहर रह जाते हैं। यह ऐप उन्हें बाहर नहीं रखता: ईस्पोर्ट्स यहाँ एक पूरी श्रेणी है, अपने लॉग और अपने आँकड़ों के साथ।</p>
+        <h2 data-note-copy="h1">1. Why the log includes esports</h2>
+        <p data-note-copy="p1">Competitive gaming takes practice, strategy and teamwork. A fitness app can help players understand their routines without treating time at a screen as exercise. That is why FitStreak gives esports its own log and stats.</p>
       </section>
 
       <section>
-        <h2>2. भारत सरकार ने क्या किया</h2>
-        <p>23 दिसंबर 2022 की राजपत्र अधिसूचना से भारत सरकार ने <strong>ई-स्पोर्ट्स को “बहु-खेल स्पर्धाओं के भाग के रूप में”</strong> मान्यता दी, और इसे खेल विभाग (युवा कार्य एवं खेल मंत्रालय) के दायरे में रखा। ऑनलाइन गेमिंग (फैंटेसी, रम्मी जैसी दाँव वाली चीज़ें) अलग रहीं — यानी ई-स्पोर्ट्स को खेल माना गया, दाँव वाले गेम से अलग रखा गया।</p>
-        <p class="fs-note-src">स्रोत: भारत सरकार की राजपत्र अधिसूचना, 23 दिसंबर 2022 (PDF) — <a href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf" target="_blank" rel="noopener">meity.gov.in</a>; और इसकी रिपोर्टिंग — <a href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event" target="_blank" rel="noopener">Olympics.com</a> (दिसंबर 2022)</p>
+        <h2 data-note-copy="h2">2. What India recognised</h2>
+        <p data-note-copy="p2">On 23 December 2022, India assigned “e-Sports as part of multi-sports events” to the Department of Sports. The same Gazette notification listed online gaming separately under the Ministry of Electronics and Information Technology. This is a specific recognition of esports in multi-sports events, not a ruling that all gaming is sport.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf">Government of India Gazette (PDF)</a>, <a lang="en" href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event">Olympics.com: India</a></p>
       </section>
 
       <section>
-        <h2>3. एशियाई खेलों में ईस्पोर्ट्स</h2>
-        <p>19वें एशियाई खेल (हांगझोउ, चीन, 2023) में ईस्पोर्ट्स पहली बार <strong>आधिकारिक पदक स्पर्धा</strong> बना। सात गेम खिताबों में सात स्वर्ण पदक दिए गए, और 30 राष्ट्रीय ओलंपिक समितियों के 476 खिलाड़ियों ने हिस्सा लिया। यह ओलंपिक परिषद एशिया (OCA) के अपने प्रकाशन से है।</p>
-        <p class="fs-note-src">स्रोत: OCA — <a href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html" target="_blank" rel="noopener">“Esports attracts 476 athletes for Hangzhou debut”</a> (24 सितंबर 2023)</p>
+        <h2 data-note-copy="h3">3. Esports at the Asian Games</h2>
+        <p data-note-copy="p3">Esports made its official medal debut at the 19th Asian Games in Hangzhou, China, in 2023. The Olympic Council of Asia reported 476 athletes from 30 National Olympic Committees and seven medal events.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html">Olympic Council of Asia: Hangzhou</a></p>
       </section>
 
       <section>
-        <h2>4. दुनिया में कौन काम कर रहा है</h2>
+        <h2 data-note-copy="h4">4. Who organises esports?</h2>
         <ul>
-          <li><strong>अंतरराष्ट्रीय स्तर:</strong> इंटरनेशनल ईस्पोर्ट्स फेडरेशन (IESF) अपने पन्ने पर <strong>155 सदस्य देश</strong> और पाँच महाद्वीप बताता है। <span class="fs-note-src">— <a href="https://iesf.org/members" target="_blank" rel="noopener">iesf.org/members</a></span></li>
-          <li><strong>दक्षिण कोरिया:</strong> कोरिया ई-स्पोर्ट्स एसोसिएशन (KeSPA) का आधिकारिक संगठन। <span class="fs-note-src">— <a href="https://www.e-sports.or.kr/en/" target="_blank" rel="noopener">e-sports.or.kr</a></span></li>
-          <li><strong>जापान:</strong> जापान ईस्पोर्ट्स यूनियन (JeSU) का आधिकारिक संगठन। <span class="fs-note-src">— <a href="https://jesu.or.jp/" target="_blank" rel="noopener">jesu.or.jp</a></span></li>
-          <li><strong>भारत:</strong> इलेक्ट्रॉनिक स्पोर्ट्स फेडरेशन ऑफ इंडिया (ESFI), जो IESF में भारत का सदस्य निकाय है। <span class="fs-note-src">— <a href="https://esportsfederation.in/" target="_blank" rel="noopener">esportsfederation.in</a> · <a href="https://iesf.org/members/IND" target="_blank" rel="noopener">IESF: India</a></span></li>
-          <li><strong>चीन:</strong> 2023 के एशियाई खेलों की मेज़बानी चीन ने की, जहाँ ईस्पोर्ट्स पहली बार पदक स्पर्धा था (ऊपर OCA स्रोत)। चीन के किसी संगठन के बारे में अलग दावा यहाँ नहीं किया गया, क्योंकि उसका पक्का स्रोत नहीं मिला।</li>
+          <li><span data-note-copy="p4">International: The International Esports Federation (IESF) lists 155 member nations across five continents.</span> <a lang="en" href="https://iesf.org/members">IESF member directory</a></li>
+          <li><span data-note-copy="p5">South Korea: Korea e-Sports Association (KeSPA).</span> <a lang="en" href="https://www.e-sports.or.kr/en/">KeSPA</a></li>
+          <li><span data-note-copy="p6">Japan: Japan esports Union (JeSU).</span> <a lang="en" href="https://jesu.or.jp/">JeSU</a></li>
+          <li><span data-note-copy="p7">India: The Electronic Sports Federation of India (ESFI) is listed as India’s member body in the IESF directory.</span> <a lang="en" href="https://esportsfederation.in/">ESFI</a>, <a lang="en" href="https://iesf.org/members/IND">IESF: India</a></li>
+          <li><span data-note-copy="p8">China: Hangzhou hosted the Asian Games medal debut. The event source does not establish the status of any Chinese esports body.</span> <a lang="en" href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html">Olympic Council of Asia: Hangzhou</a></li>
         </ul>
       </section>
 
       <section>
-        <h2>5. ओलंपिक की साफ़ स्थिति</h2>
-        <p>ओलंपिक ईस्पोर्ट्स गेम्स को लेकर स्थिति बदल चुकी है: 30 अक्टूबर 2025 के अपने बयान में अंतरराष्ट्रीय ओलंपिक समिति (IOC) ने कहा कि IOC और सऊदी ओलंपिक एवं पैरालंपिक समिति ने <strong>ओलंपिक ईस्पोर्ट्स गेम्स पर अपना सहयोग समाप्त करने</strong> का आपसी फैसला किया है, और IOC नया साझेदारी मॉडल बना रहा है। इसलिए यहाँ यह दावा नहीं किया गया कि कोई ओलंपिक ईस्पोर्ट्स पदक स्पर्धा हो चुकी है।</p>
-        <p class="fs-note-src">स्रोत: IOC — <a href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games" target="_blank" rel="noopener">“IOC statement on the Olympic Esports Games”</a> (30 अक्टूबर 2025)</p>
+        <h2 data-note-copy="h5">5. What the IOC actually said</h2>
+        <p data-note-copy="p9">In its statement of 30 October 2025, the International Olympic Committee (IOC) said it and the Saudi Olympic and Paralympic Committee had mutually agreed to end their cooperation on the Olympic Esports Games. The IOC said it was developing a new partnership model. The announcement does not establish that an Olympic esports medal event took place.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games">IOC statement</a></p>
       </section>
 
       <section>
-        <h2>6. सेहत का सवाल</h2>
-        <p>विश्व स्वास्थ्य संगठन (WHO) के अनुसार दुनिया के <strong>31% वयस्क और 86% किशोर</strong> सिफ़ारिश के हिसाब से पर्याप्त शारीरिक गतिविधि नहीं करते, और 2030 तक इसमें 15% सुधार का लक्ष्य रखा गया है। यानी ज़रूरत सबको है, ईस्पोर्ट्स खिलाड़ियों को भी।</p>
-        <p class="fs-note-src">स्रोत: WHO — <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">Physical activity fact sheet</a></p>
-        <p>और ईस्पोर्ट्स खिलाड़ियों के बारे में एक ज़रूरी बात: 2023 के एक प्रयोगशाला अध्ययन में ईस्पोर्ट्स खिलाड़ी अपने साथियों से कम फिट नहीं पाए गए, लेकिन वे एक जैसे भी नहीं थे — कुछ बहुत फिट, कुछ बहुत कम। इसका मतलब यह है कि ईस्पोर्ट्स कोई एक ढाँचा नहीं है, इसलिए हर खिलाड़ी को अपनी गतिविधि खुद दर्ज करने की जगह चाहिए।</p>
-        <p class="fs-note-src">स्रोत: Journal of Medical Internet Research, 2023 — <a href="https://www.jmir.org/2023/1/e45063/" target="_blank" rel="noopener">“Challenging the Portrait of the Unhealthy Gamer”</a></p>
+        <h2 data-note-copy="h6">6. Why physical activity still matters</h2>
+        <p data-note-copy="p10">The World Health Organization reports that 31% of adults and 86% of adolescents worldwide do not meet recommended levels of physical activity. The global target is a 15% relative reduction in physical inactivity by 2030, compared with 2010. That is a good reason to make movement easier to track, whether you game or not.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">WHO: Physical activity</a></p>
       </section>
 
       <section>
-        <h2>7. FitStreak में ईस्पोर्ट्स कैसे बैठता है</h2>
-        <p>ईस्पोर्ट्स यहाँ पूरी तरह दर्ज होता है: गेम, मिनट, ऊर्जा। डैशबोर्ड पर उसका अपना पैनल है — इस हफ़्ते के ईस्पोर्ट्स मिनट, सेशन, सबसे ज़्यादा खेला गया गेम और पिछला सेशन। इतिहास में हर ईस्पोर्ट्स प्रविष्टि “दर्ज होता है, गिना नहीं जाता” के निशान के साथ दिखती है।</p>
-        <p><strong>लेकिन यह शारीरिक लक्ष्य में नहीं जुड़ता।</strong> कारण साफ़ है: यह ऐप शारीरिक गतिविधि के मिनट नापता है। अगर गेमिंग के मिनट भी उसी लक्ष्य में जुड़ जाएँ, तो “इस हफ़्ते 180 मिनट हलचल” का मतलब खत्म हो जाएगा। इसलिए ईस्पोर्ट्स के आँकड़े अलग रहते हैं — कम नहीं, बस अलग।</p>
+        <h2 data-note-copy="h7">7. What one study found about players</h2>
+        <p data-note-copy="p11">A 2023 laboratory study found no significant differences in the measured fitness and health indicators between competitive esports players and its comparison group. Fitness varied widely among the players. The study does not tell us how fit every player is, or whether gaming changes fitness.</p>
+        <p class="fs-note-src"><span data-note-copy="source">Sources:</span> <a lang="en" href="https://www.jmir.org/2023/1/e45063/">JMIR: Challenging the Portrait of the Unhealthy Gamer</a></p>
       </section>
 
       <section>
-        <h2>8. आगे का रास्ता (अभी ऐप में नहीं)</h2>
-        <p>लक्ष्य यही है कि ईस्पोर्ट्स मल्टी-फिटनेस ऐप की पहली श्रेणी बने, न कि बाद में जोड़ी गई चीज़। अगले कदम — ईस्पोर्ट्स टीम/क्लब प्रोफ़ाइल, स्क्रीन-ब्रेक और पोस्चर रिमाइंडर का ईस्पोर्ट्स लॉग से जुड़ना, और कोच की सलाह में ईस्पोर्ट्स सेशन के बाद की रिकवरी। ये अभी सड़क का नक्शा हैं, ऐप में मौजूद नहीं — इसलिए इन्हें यहाँ साफ़ “आगे” लिखा गया है।</p>
+        <h2 data-note-copy="h8">8. How FitStreak keeps the totals separate</h2>
+        <p data-note-copy="p12">Log the game, session length and energy. The esports panel shows your minutes and sessions this week, your top title and your last session. History labels esports entries “Tracked, not counted”.</p>
+        <p data-note-copy="p13">Esports sessions never add to your physical activity goal. If your dashboard shows 180 minutes of movement this week, 180 minutes means movement, not time spent gaming.</p>
       </section>
 
       <section>
-        <h2>9. संदर्भ (सब असली, जाँचने योग्य)</h2>
+        <h2 data-note-copy="h9">9. What is live and what could come next</h2>
+        <p data-note-copy="p14">The gaming timer already offers stretch-break reminders while the page is active. It measures elapsed time, not posture. A reminder never logs physical activity. Club profiles, posture coaching and post-session recovery guidance are ideas for later, not features in the app today.</p>
+      </section>
+
+      <section>
+        <h2 data-note-copy="h10">10. References</h2>
         <ol class="fs-note-refs">
-          <li>भारत सरकार, राजपत्र अधिसूचना, 23 दिसंबर 2022 — <a href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf" target="_blank" rel="noopener">meity.gov.in (PDF)</a></li>
-          <li>Olympics.com, “Esports recognised as multi-sports event by Indian government” — <a href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event" target="_blank" rel="noopener">olympics.com</a></li>
-          <li>Olympic Council of Asia, “Esports attracts 476 athletes for Hangzhou debut”, 24 सितंबर 2023 — <a href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html" target="_blank" rel="noopener">oca.asia</a></li>
-          <li>IOC, “IOC statement on the Olympic Esports Games”, 30 अक्टूबर 2025 — <a href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games" target="_blank" rel="noopener">olympics.com</a></li>
-          <li>International Esports Federation, सदस्य देश — <a href="https://iesf.org/members" target="_blank" rel="noopener">iesf.org/members</a></li>
-          <li>KeSPA (कोरिया) — <a href="https://www.e-sports.or.kr/en/" target="_blank" rel="noopener">e-sports.or.kr</a></li>
-          <li>JeSU (जापान) — <a href="https://jesu.or.jp/" target="_blank" rel="noopener">jesu.or.jp</a></li>
-          <li>ESFI (भारत) — <a href="https://esportsfederation.in/" target="_blank" rel="noopener">esportsfederation.in</a> · IESF सदस्य पन्ना — <a href="https://iesf.org/members/IND" target="_blank" rel="noopener">iesf.org/members/IND</a></li>
-          <li>WHO, Physical activity fact sheet — <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">who.int</a></li>
-          <li>Ketelhut et al., “Challenging the Portrait of the Unhealthy Gamer”, JMIR 2023 — <a href="https://www.jmir.org/2023/1/e45063/" target="_blank" rel="noopener">jmir.org</a></li>
+          <li><a lang="en" href="https://www.meity.gov.in/static/uploads/2024/02/241420-Gazette-Notification-dtd.-23.12.2022-Amendment-in-AoBR-Allocation-of-Online-Gaming-to-MeitY-and-e-Sports-to-Dept.-of-Sports.pdf">Government of India Gazette (PDF)</a></li>
+          <li><a lang="en" href="https://www.olympics.com/en/news/esports-india-recognition-multi-sports-event">Olympics.com: India</a></li>
+          <li><a lang="en" href="https://oca.asia/news/4309-esports-attracts-476-athletes-for-hangzhou-debut.html">Olympic Council of Asia: Hangzhou</a></li>
+          <li><a lang="en" href="https://iesf.org/members">IESF member directory</a></li>
+          <li><a lang="en" href="https://www.e-sports.or.kr/en/">KeSPA</a></li>
+          <li><a lang="en" href="https://jesu.or.jp/">JeSU</a></li>
+          <li><a lang="en" href="https://esportsfederation.in/">ESFI</a></li>
+          <li><a lang="en" href="https://iesf.org/members/IND">IESF: India</a></li>
+          <li><a lang="en" href="https://www.olympics.com/ioc/news/ioc-statement-on-the-olympic-esports-games">IOC statement</a></li>
+          <li><a lang="en" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">WHO: Physical activity</a></li>
+          <li><a lang="en" href="https://www.jmir.org/2023/1/e45063/">JMIR: Challenging the Portrait of the Unhealthy Gamer</a></li>
         </ol>
       </section>
     </article>
-
     <div class="fs-note-foot">
-      <p>यह नोट ऐप के भीतर भी हमेशा उपलब्ध है: मेन्यू → नोट्स और FAQ.</p>
-      <a class="fs-btn fs-btn-primary" href="FAQ.html">सवाल-जवाब पढ़ें</a>
+      <a data-note-copy="cross" class="fs-btn fs-btn-primary" href="FAQ.html">Read the FAQ</a>
     </div>
   </main>
 
   <script src="../js/site-nav.js" defer></script>
   <script src="../js/i18n-data.js" defer></script>
   <script src="../js/a11y.js" defer></script>
-  <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
+  <script src="NotesContent.js" defer></script>
   <script>
     (function () {
       var K = 'fitstreak_theme_v1';
