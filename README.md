@@ -78,6 +78,13 @@ playlist, all served from this repository. Every clip is recorded from this buil
 appears once on every page, says exactly what is stored (entries in this browser's local storage,
 no cookies, no trackers, no server) and remembers the answer.
 
+## Preloader and motion
+
+Every page opens with a short branded preloader (dark stage, centred logo, thin progress line) that
+clears itself in about half a second, and internal navigation shows the same stage so page changes
+feel deliberate. Reduced-motion devices get a brief static version instead of the animation. It is
+timed so it never becomes a delay, and it does not touch the scroll reveal or the tutorial player.
+
 ## Clean URLs
 
 `vercel.json` sets `cleanUrls`, so the live site is served without `.html`: `/fitstreak-desktop/FitStreakDashboard`,
@@ -100,7 +107,7 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
-215 checks: the six features on real and demo data, both exact alert strings, persistence, the
+225 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an
 alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
 that every screen loads clean at 1440 px and 390 px with no horizontal overflow, plus the

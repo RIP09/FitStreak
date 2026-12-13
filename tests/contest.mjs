@@ -36,10 +36,11 @@ try {
   await b.setViewport(1440, 900);
   await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html');
   await q('localStorage.clear()');
-  await b.reload();
-  await sleep(600);
-
-  await sleep(500);
+  await b.send('Page.navigate', { url: base + 'fitstreak-desktop/FitStreakDashboard.html' });
+  await sleep(260);
+  check('preloader covers the first load', (await q(`!!document.getElementById('fs-preloader')`)) === true);
+  await sleep(1500);
+  check('preloader clears itself', (await q(`!!document.getElementById('fs-preloader')`)) === false);
   check('loads with no console errors', b.errors.length === 0, JSON.stringify(b.errors));
   b.errors.length = 0;
 
@@ -228,6 +229,10 @@ try {
   check('homepage offers demo and fresh starts', (await q(`!!document.getElementById('home-demo-btn') && !!document.getElementById('home-fresh-btn')`)) === true);
   await b.click('#home-demo-btn');
   await sleep(600);
+  await q(`document.querySelector('a[href*="fitstreak-desktop"]').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))`);
+  await sleep(80);
+  check('an internal link shows the preloader before navigating', (await q(`!!document.getElementById('fs-preloader')`)) === true);
+  await sleep(900);
   check('homepage demo button opens the dashboard with the sample week', (await q(`location.pathname.endsWith('/fitstreak-desktop/FitStreakDashboard.html')`)) === true && (await b.text('#kpi-total-minutes')) === '180 min', await b.text('#kpi-total-minutes'));
 
   await b.goto(base + 'index.html');

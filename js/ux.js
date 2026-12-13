@@ -494,12 +494,58 @@
     });
   }
 
+  /* ---------------- preloader ---------------- */
+  function reduceMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function showPreloader() {
+    if (document.getElementById('fs-preloader')) return;
+    const calm = reduceMotion();
+    const el = document.createElement('div');
+    el.id = 'fs-preloader';
+    el.className = 'fs-preloader' + (calm ? ' fs-preloader--static' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="fs-preloader-inner">'
+      + '<img class="fs-preloader-logo" src="' + rootPath('assets/logo.png') + '" alt="">'
+      + '<div class="fs-preloader-word">FitStreak</div>'
+      + '<div class="fs-preloader-bar"><span></span></div>'
+      + '</div>';
+    document.body.appendChild(el);
+    const hide = function () {
+      if (!el.parentNode) return;
+      el.classList.add('is-done');
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 420);
+    };
+    setTimeout(hide, calm ? 220 : 520);
+    window.addEventListener('load', function () { setTimeout(hide, 120); }, { once: true });
+  }
+
+  function interceptNavigation() {
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+      let url;
+      try { url = new URL(href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      showPreloader();
+    }, true);
+  }
+
   function init() {
     applyEasy();
     applyLanguage();
     addMenuExtras();
     bindToggleButtons();
     consentBar();
+    showPreloader();
+    interceptNavigation();
     setupReveal();
     let revealTimer = null;
     const rescan = new MutationObserver(function () {

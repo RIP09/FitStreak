@@ -246,3 +246,19 @@ html.dark .fs-tut-num{color:#06251c;}
 .fs-lang-option:hover{background:var(--fs-surface-high);}
 .fs-lang-option.is-active{border-color:var(--fs-primary);background:var(--fs-primary-soft);}
 .fs-legal-note{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--fs-outline);background:var(--fs-surface-low);font-family:var(--fs-body);font-size:13px;line-height:1.5;color:var(--fs-on-surface-variant);}
+
+/* ---- preloader: dark stage, centred logo, thin progress line ---- */
+.fs-preloader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#0d2a22 0%,#07130f 55%,#04100c 100%);transition:opacity 400ms cubic-bezier(.2,0,0,1),visibility 400ms;opacity:1;}
+.fs-preloader.is-done{opacity:0;visibility:hidden;}
+.fs-preloader-inner{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.fs-preloader-logo{width:72px;height:72px;border-radius:16px;object-fit:cover;box-shadow:0 0 0 1px rgba(198,235,218,.18),0 18px 60px rgba(111,215,180,.35);animation:fs-pre-pop 620ms cubic-bezier(.2,0,0,1) both;}
+.fs-preloader-word{font-family:var(--fs-headline);font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#e8f6ef;opacity:0;animation:fs-pre-fade 620ms 120ms cubic-bezier(.2,0,0,1) both;}
+.fs-preloader-bar{width:180px;height:3px;border-radius:9999px;background:rgba(198,235,218,.18);overflow:hidden;}
+.fs-preloader-bar span{display:block;height:100%;width:0;border-radius:9999px;background:linear-gradient(90deg,#6fd7b4,#c6ebda);animation:fs-pre-fill 520ms cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes fs-pre-fill{to{width:100%;}}
+@keyframes fs-pre-fade{to{opacity:1;}}
+@keyframes fs-pre-pop{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+@media (prefers-reduced-motion: reduce){.fs-preloader{display:none !important;}}
+
+.fs-preloader--static .fs-preloader-logo,.fs-preloader--static .fs-preloader-word{animation:none !important;opacity:1 !important;transform:none !important;}
+.fs-preloader--static .fs-preloader-bar span{animation:none !important;width:100% !important;}
