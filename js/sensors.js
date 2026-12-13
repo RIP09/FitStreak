@@ -53,7 +53,7 @@
       ['Location (GPS)', c.geo, c.geo ? 'asks permission on start' : 'not available here'],
       ['Keep screen awake', c.wake, c.wake ? 'ready' : 'not available here'],
       ['Vibration', c.vibrate, c.vibrate ? 'ready' : 'not available here'],
-      ['Notifications', c.notify, c.notify ? (Notification.permission === 'granted' ? 'allowed' : 'asks permission') : 'not available here'],
+      ['Notifications', c.notify, c.notify ? (Notification.permission === 'granted' ? 'allowed, only while this page is open' : 'asks permission, only while this page is open') : 'not available here'],
       ['Share sheet', c.share, c.share ? 'ready' : 'uses download instead'],
       ['Camera', false, 'not used: nothing in the app needs a photo']
     ];

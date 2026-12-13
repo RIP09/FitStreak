@@ -392,3 +392,27 @@ body.fs-has-dock .fs-consent{bottom:88px;}
 .fs-auto-state{margin-left:auto;font-size:12px;}
 .fs-auto-sub{margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--fs-on-surface-variant);}
 .fs-auto-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--fs-on-surface-variant);}
+
+/* ---------------- accessibility controls ---------------- */
+.fs-a11y-btn{position:fixed;left:12px;bottom:12px;z-index:115;display:inline-flex;align-items:center;gap:4px;padding:8px 10px;border-radius:999px;border:1px solid var(--fs-outline-variant,#d8e2dc);background:var(--fs-surface,#fff);box-shadow:0 8px 20px rgba(6,30,20,.16);cursor:pointer;color:var(--fs-on-surface);}
+.fs-a11y-btn.is-on{border-color:var(--fs-primary,#1c7a5a);color:var(--fs-primary,#1c7a5a);}
+.fs-a11y-count{font-size:11px;font-weight:700;}
+body.fs-has-consent .fs-a11y-btn{bottom:96px;}
+body.fs-has-dock .fs-a11y-btn{bottom:84px;}
+.fs-a11y-panel{position:fixed;left:12px;bottom:64px;z-index:125;width:min(420px,calc(100vw - 24px));max-height:min(76vh,620px);overflow:auto;padding:18px;border-radius:18px;background:var(--fs-surface,#fff);border:1px solid var(--fs-outline-variant,#d8e2dc);box-shadow:0 18px 40px rgba(6,30,20,.24);}
+.fs-a11y-panel h2{margin:0 0 4px;font-family:var(--fs-headline);font-size:18px;}
+.fs-a11y-intro{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--fs-on-surface-variant);}
+.fs-a11y-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.fs-a11y-row label{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fs-on-surface);cursor:pointer;}
+.fs-a11y-row em{display:block;font-style:normal;font-size:11.5px;line-height:1.4;color:var(--fs-on-surface-variant);margin-top:2px;}
+/* the switches themselves */
+html.fs-a11y-text1{font-size:17px;}
+html.fs-a11y-text2{font-size:19px;}
+html.fs-a11y-contrast{--fs-on-surface:#0a0a0a;--fs-on-surface-variant:#1f1f1f;--fs-outline-variant:#4a4a4a;}
+html.fs-a11y-contrast body{background:#fff;color:#0a0a0a;}
+html.fs-a11y-contrast h1,html.fs-a11y-contrast h2,html.fs-a11y-contrast h3{font-weight:800;}
+html.fs-a11y-motion *,html.fs-a11y-motion *::before,html.fs-a11y-motion *::after{animation:none!important;transition:none!important;}
+html.fs-a11y-dyslexia body{font-family:Verdana,"Trebuchet MS",system-ui,sans-serif;letter-spacing:.035em;word-spacing:.14em;line-height:1.8;}
+html.fs-a11y-cb{--fs-primary:#1565c0;--fs-secondary:#e8710a;--fs-error:#e8710a;--fs-success:#1565c0;}
+html.fs-a11y-tap button,html.fs-a11y-tap a,html.fs-a11y-tap input[type="checkbox"]{min-height:44px;min-width:44px;}
+html.fs-a11y-focus :focus-visible{outline:3px solid #1565c0!important;outline-offset:2px!important;}

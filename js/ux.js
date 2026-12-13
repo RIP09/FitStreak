@@ -498,6 +498,7 @@
     if (document.querySelector('.fixed.bottom-3, [class*="bottom-3"][class*="inset-x-3"]')) {
       document.body.classList.add('fs-has-dock');
     }
+    document.body.classList.add('fs-has-consent');
     bar.className = 'fs-consent';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Storage notice');
