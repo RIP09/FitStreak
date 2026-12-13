@@ -26,15 +26,22 @@
   }
   var messages = {
     unsupported: 'This browser cannot receive scheduled reminders. Manual logging and in-page alerts still work.',
+    unsupportedIos: 'On iPhone and iPad, reminders need FitStreak added to your Home Screen first. Until then, manual logging and in-page alerts still work.',
     denied: 'Notifications are blocked. Use your browser site settings to allow them, then reload. Manual logging and in-page alerts still work.',
     paused: 'This browser is registered, but notifications are unavailable or blocked here. You can turn off scheduled reminders to remove the registration.',
     on: 'On. The daily notification is scheduled between 8 and 9 PM India time. Your browser or device may still delay or block it.',
     off: 'Off. If you turn it on, FitStreak will schedule one reminder a day between 8 and 9 PM India time, even when this page is closed.'
   };
+  function isIos() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
   function paint() {
     var s = state();
+    var text = s === 'unsupported' && isIos() ? messages.unsupportedIos : messages[s];
     var host = document.getElementById('fs-push-state');
-    if (host) { host.textContent = notice || messages[s]; host.setAttribute('data-state', s); }
+    if (host) { host.textContent = notice || text; host.setAttribute('data-state', s); }
     var btn = document.getElementById('fs-push-btn');
     var off = document.getElementById('fs-push-off');
     if (btn) {

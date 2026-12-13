@@ -113,7 +113,10 @@
     document.body.appendChild(btn);
   }
 
-  function init() { apply(); buildButton(); apply(); }
+  function markNotePage() {
+    try { if (document.querySelector('.fs-note-main')) document.body.classList.add('fs-note-page'); } catch (e) {}
+  }
+  function init() { markNotePage(); apply(); buildButton(); apply(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

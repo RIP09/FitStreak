@@ -1,5 +1,16 @@
 /* Heroicons v2.1.5 (MIT, (c) Tailwind Labs), 24px outline, embedded inline so
    nothing is fetched at runtime. Path data is unmodified. */
+/* On a first visit with no stored choice, follow the operating system's light
+   or dark setting. This runs before any page script reads the stored value. */
+(function () {
+  try {
+    if (localStorage.getItem('fitstreak_theme_v1') === null && window.matchMedia
+        && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      localStorage.setItem('fitstreak_theme_v1', '"dark"');
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
 window.FS_ICONS = {
   'bars-3': "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5\"/>",
   'home': "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25\"/>",

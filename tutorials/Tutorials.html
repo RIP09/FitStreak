@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FitStreak — Tutorials</title>
   <link rel="stylesheet" href="../assets/app.css">
   <link rel="stylesheet" href="../assets/fonts.css">
@@ -48,13 +48,13 @@
       </div>
 
       <div class="fs-tut-stage">
-        <video id="tut-video" controls playsinline preload="metadata" poster="../assets/logo.png" aria-label="Tutorial video">
+        <video id="tut-video" controls playsinline preload="none" poster="../assets/logo.png" aria-label="Tutorial video">
           <track id="tut-track" kind="captions" srclang="en" label="English captions" default>
         </video>
         <div id="tut-audio-fallback" class="fs-tut-audio" hidden>
           <span  aria-hidden="true" data-fs-icon="speaker-wave"></span>
           <p>Audio walkthrough with captions. The screen recording for this clip is still being rendered; the narration and captions below are final.</p>
-          <audio id="tut-audio" controls preload="metadata"></audio>
+          <audio id="tut-audio" controls preload="none"></audio>
         </div>
       </div>
 

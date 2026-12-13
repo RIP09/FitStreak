@@ -473,3 +473,24 @@ body:has(.fs-note-main) .fs-a11y-panel{position:static;margin:0 auto 24px;left:a
 .fs-icon{width:20px;height:20px;display:inline-block;flex:0 0 auto;vertical-align:-4px;}
 .fs-icon.text-title-lg,.fs-icon.text-title-md,.fs-icon.text-headline-md,.fs-icon.text-body-lg,.fs-icon.text-body-md,.fs-icon.text-body-sm{width:1em;height:1em;}
 .fs-menu-btn .fs-icon,.fs-sports-btn .fs-icon{width:18px;height:18px;}
+
+/* ---------------- platform compatibility ---------------- */
+/* iOS Safari keeps a browser bar over the page, so a full-height layout uses
+   dvh where it is available and the older vh where it is not. */
+.fs-home{min-height:100vh;min-height:100dvh;}
+/* Keep the fixed controls clear of the home indicator and the notch. */
+.fs-dock{padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px));}
+.fs-topbar-fixed{top:calc(8px + env(safe-area-inset-top, 0px));}
+/* The note pages pin the accessibility button in the flow instead of over the
+   text. A class does this as well as :has(), for browsers without :has(). */
+body.fs-note-page .fs-a11y-btn{position:static;margin:18px auto 28px;display:flex;width:max-content;}
+body.fs-note-page .fs-a11y-panel{position:static;margin:0 auto 24px;left:auto;bottom:auto;}
+/* iOS zooms the page when a field is focused at under 16px. */
+@media (max-width: 767px){
+  input,select,textarea{font-size:16px;}
+}
+/* Someone who asks for less motion gets no transitions and no preloader. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  #fs-preloader{display:none!important;}
+}
