@@ -246,3 +246,7 @@ sender, which exists so a reminder can arrive when the app is closed.
   alerts, local notifications and vibration keep working exactly as before.
 
 Activity data, entries, goals and history never leave the browser.
+
+## Icons
+
+Heroicons 2.1.5 (MIT, Tailwind Labs), 24px outline, embedded inline in `js/icons.js` so nothing is fetched at runtime. The shared header and menu use Heroicons now; the remaining pages are being converted one at a time.

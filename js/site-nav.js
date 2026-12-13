@@ -13,19 +13,19 @@
 
   var sections = [
     { label: 'Home', icon: 'home', href: href('index.html') },
-    { label: 'Dashboard', icon: 'dashboard', href: href(DASH) },
+    { label: 'Dashboard', icon: 'squares-2x2', href: href(DASH) },
     { label: 'Multi-sports', icon: 'sports_soccer', href: href('multi-sports/MultiSports.html') },
-    { label: 'Esports log & titles', icon: 'sports_esports', href: href('esports-directory/EsportsDirectory.html') },
-    { label: 'Global activities', icon: 'public', href: href('global-discovery/TraditionalGlobalDiscovery.html') },
-    { label: 'Customize activities', icon: 'tune', href: href('sports-customization/SportsCustomizationDashboard.html') },
-    { label: 'Notes & FAQ', icon: 'sticky_note_2', href: href('notes/EsportsNote.html') },
-    { label: 'Tutorials', icon: 'smart_display', href: href('tutorials/Tutorials.html') },
-    { label: 'Guide & legal', icon: 'menu_book', href: href('onboarding-tutorial/OnboardingTutorial.html') }
+    { label: 'Esports log & titles', icon: 'puzzle-piece', href: href('esports-directory/EsportsDirectory.html') },
+    { label: 'Global activities', icon: 'globe-alt', href: href('global-discovery/TraditionalGlobalDiscovery.html') },
+    { label: 'Customize activities', icon: 'adjustments-horizontal', href: href('sports-customization/SportsCustomizationDashboard.html') },
+    { label: 'Notes & FAQ', icon: 'document-text', href: href('notes/EsportsNote.html') },
+    { label: 'Tutorials', icon: 'play-circle', href: href('tutorials/Tutorials.html') },
+    { label: 'Guide & legal', icon: 'book-open', href: href('onboarding-tutorial/OnboardingTutorial.html') }
   ];
   var dataActions = [
-    { label: 'Load demo data', icon: 'science', href: href(DASH) + '?demo=1', action: true },
-    { label: 'Backup & export', icon: 'cloud_download', href: href(DASH) + '?backup=1', action: true },
-    { label: 'Clear all my data', icon: 'delete_forever', href: href(DASH) + '?reset=1', danger: true, action: true }
+    { label: 'Load demo data', icon: 'beaker', href: href(DASH) + '?demo=1', action: true },
+    { label: 'Backup & export', icon: 'arrow-down-tray', href: href(DASH) + '?backup=1', action: true },
+    { label: 'Clear all my data', icon: 'trash', href: href(DASH) + '?reset=1', danger: true, action: true }
   ];
 
   function isCurrent(target) {
@@ -38,7 +38,7 @@
     var cls = 'fs-menu-item' + (item.danger ? ' fs-menu-item--danger' : '') + (current ? ' is-current' : '');
     return '<a class="' + cls + '" role="menuitem" href="' + item.href + '"' +
       (current ? ' aria-current="page"' : '') + '>' +
-      '<span class="material-symbols-outlined" aria-hidden="true">' + item.icon + '</span>' +
+      window.FS_ICON(item.icon) +
       '<span>' + item.label + '</span></a>';
   }
 
@@ -47,7 +47,7 @@
     wrap.className = 'fs-menu-wrap';
     wrap.innerHTML =
       '<button type="button" id="fs-menu-btn" class="fs-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="fs-menu-panel" aria-label="Open section menu">' +
-        '<span class="material-symbols-outlined" aria-hidden="true">menu</span>' +
+        window.FS_ICON('bars-3') +
         '<span class="fs-menu-btn-label">Menu</span>' +
       '</button>' +
       '<div class="fs-menu-panel" id="fs-menu-panel" role="menu" aria-label="FitStreak sections" hidden>' +
@@ -103,7 +103,7 @@
     btn.className = 'fs-menu-btn fs-lang-btn';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-label', 'Change language');
-    btn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">translate</span>'
+    btn.innerHTML = window.FS_ICON('language')
       + '<span class="fs-lang-btn-code">' + currentLangCode().toUpperCase() + '</span>';
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -123,7 +123,7 @@
     a.id = 'fs-sports-btn';
     a.className = 'fs-menu-btn fs-sports-btn';
     a.href = href('multi-sports/MultiSports.html');
-    a.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">sports_soccer</span>'
+    a.innerHTML = window.FS_ICON('trophy')
       + '<span class="fs-sports-btn-label">Multi-sports</span>';
     if (isCurrent(a.href)) a.setAttribute('aria-current', 'page');
     return a;

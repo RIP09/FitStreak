@@ -69,3 +69,16 @@ an activity entry, and nothing here suggests any affiliation with or endorsement
   binary or library is shipped in this repository.
 - **Node.js** and **Python 3** run the tests and build scripts. Neither is shipped.
 - **Google Chrome** is used headless by the test suite and the recorder. It is not shipped.
+
+## Heroicons 2.1.5
+
+The header, section menu and (from this build onward) the rest of the interface use
+Heroicons, MIT licensed, copyright (c) Tailwind Labs, Inc.
+
+  https://github.com/tailwindlabs/heroicons
+
+The 24px outline SVGs are embedded inline in `js/icons.js` and in the pages, so no icon
+font and no network request is needed at runtime. Path data is unmodified.
+
+Material Symbols is still used by the pages that have not been converted yet; it is
+attributed below and will be removed from this file once the last page is converted.
