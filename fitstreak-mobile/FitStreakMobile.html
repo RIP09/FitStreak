@@ -65,6 +65,10 @@
       </nav>
     </header>
 
+    <!-- Demo-data banner: only visible while the sample week is loaded -->
+    <div id="m-demo-banner" class="fs-demo-banner" role="status" aria-live="polite" hidden></div>
+
+
     <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
       <!-- TAB 1: OVERVIEW -->
       <div id="m-panel-overview" class="flex flex-col gap-gutter-md">
@@ -155,6 +159,27 @@
           </header>
           <div id="m-chart" class="flex flex-col gap-gutter-sm"></div>
         </article>
+
+        <!-- Esports: tracked, never counted as physical activity -->
+        <article id="m-esports-card" class="reveal-section fs-card">
+          <div class="fs-card-head">
+            <div class="fs-card-head-main">
+              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+              <div>
+                <h2 class="fs-card-title">Esports &mdash; tracked, not counted</h2>
+                <p class="fs-card-sub">Gaming sessions are saved in your history with their own numbers. They never add to active minutes, active days, the goal, the streak or the alerts.</p>
+              </div>
+            </div>
+          </div>
+          <div id="m-esports-stats" class="fs-stats"></div>
+          <p id="m-esports-balance" class="fs-note"></p>
+          <div class="fs-card-actions">
+            <button type="button" id="m-log-esports-btn" class="fs-btn fs-btn-primary">Log an esports session</button>
+            <a href="../esports-directory/EsportsDirectory.html" class="fs-btn fs-btn-ghost">Esports titles</a>
+          </div>
+        </article>
+
+
       </div>
 
       <!-- TAB 2: HISTORY & FILTERS -->
@@ -247,6 +272,7 @@
       </header>
 
       <form id="m-form" novalidate class="flex flex-col gap-gutter-sm">
+        <input type="hidden" id="m-entry-id">
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface">Date</span>
           <input id="m-date-input" type="date" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
@@ -262,8 +288,11 @@
             <option value="Yoga">Yoga &amp; Pranayama</option>
             <option value="Fitness">Fitness &amp; Gym</option>
             <option value="Dance">Dance &amp; Martial Arts</option>
+            <option value="Custom">Other (custom)</option>
           </select>
+          <input id="m-custom-input" type="text" hidden placeholder="e.g. Rock Climbing, Rowing" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
         </label>
+        <p id="m-esports-note" class="fs-note fs-note--warn" hidden>Esports is tracked, not counted: this session is saved in your history and in the esports card, but it will not change active minutes, active days, your goal, your streak or either alert.</p>
         <div id="m-subactivity-wrap" class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between gap-gutter-sm">
             <label for="m-subactivity-search" class="font-label text-label-md text-light-on-surface">Choose activity (tap one)</label>
@@ -317,6 +346,7 @@
     </div>
   </div>
 
+  <script src="../js/site-nav.js" defer></script>
   <script src="../js/FitStreakMobile.js"></script>
   <script src="../js/FitStreakMobile-2.js"></script>
 

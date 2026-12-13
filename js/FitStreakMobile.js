@@ -83,21 +83,53 @@
         try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
-      let entries = safeRead(STORAGE_ENTRIES_KEY, null);
-      if (!Array.isArray(entries) || entries.length === 0) {
-        entries = DEFAULT_ENTRIES.slice();
-        safeWrite(STORAGE_ENTRIES_KEY, entries);
-      }
+      /* Empty by default: the sample week is opt-in, so the numbers on screen are
+         always the student's own. The demo flag keeps demo and real data apart. */
+      const DEMO_FLAG_KEY = 'fitstreak_demo_v1';
+      let entries = safeRead(STORAGE_ENTRIES_KEY, []);
+      if (!Array.isArray(entries)) entries = [];
+      let demoMode = Boolean(safeRead(DEMO_FLAG_KEY, false));
+      if (demoMode && entries.length === 0) { demoMode = false; safeWrite(DEMO_FLAG_KEY, false); }
       let weeklyGoal = Number(safeRead(STORAGE_GOAL_KEY, 300)) || 300;
       let examMode = Boolean(safeRead('fitstreak_exam_mode_v1', false));
-      let joinedChallenges = safeRead('fitstreak_challenges_v1', ['c_hostel_streak']);
-      if (!Array.isArray(joinedChallenges)) joinedChallenges = ['c_hostel_streak'];
+      let joinedChallenges = safeRead('fitstreak_challenges_v1', []);
+      if (!Array.isArray(joinedChallenges)) joinedChallenges = [];
       function getEffectiveGoal() {
         return examMode ? Math.max(60, Math.round(weeklyGoal * 0.5)) : weeklyGoal;
       }
       let activeCategory = 'All';
       let searchQuery = '';
       let selectedEnergy = 4;
+      let pendingBackupOpen = false;
+
+      function loadDemoData() {
+        entries = DEFAULT_ENTRIES.map(function (e) { return Object.assign({}, e); });
+        demoMode = true;
+        safeWrite(STORAGE_ENTRIES_KEY, entries);
+        safeWrite(DEMO_FLAG_KEY, true);
+      }
+      function clearAllData() {
+        entries = [];
+        demoMode = false;
+        safeWrite(STORAGE_ENTRIES_KEY, entries);
+        safeWrite(DEMO_FLAG_KEY, false);
+      }
+      window.FitStreak = {
+        loadDemoData: function () { loadDemoData(); render(); },
+        clearAllData: function () { clearAllData(); render(); },
+        isDemo: function () { return demoMode; }
+      };
+      (function applyUrlAction() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('demo') === '1') loadDemoData();
+          else if (params.get('reset') === '1') clearAllData();
+          if (params.get('backup') === '1') pendingBackupOpen = true;
+          if (params.has('demo') || params.has('reset') || params.has('backup')) {
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } catch (e) {}
+      })();
 
       const ICONS = {
         Walking: 'directions_walk', Cycling: 'directions_bike', Sports: 'sports_basketball', Esports: 'sports_esports',
@@ -109,6 +141,40 @@
       // so they never count towards active minutes, active days, the goal or the alerts.
       const NON_PHYSICAL_CATEGORIES = ['Esports'];
       function isPhysical(entry) { return NON_PHYSICAL_CATEGORIES.indexOf(entry.activity) === -1; }
+
+      function renderMobileDemoBanner() {
+        const banner = document.getElementById('m-demo-banner');
+        if (!banner) return;
+        if (!demoMode) { banner.hidden = true; banner.innerHTML = ''; return; }
+        banner.hidden = false;
+        banner.innerHTML = '<span class="fs-demo-banner-text"><span class="material-symbols-outlined" aria-hidden="true">science</span><span><strong>Demo data is loaded.</strong> ' + entries.length + ' sample sessions. Clear it before you log your own week.</span></span>'
+          + '<button type="button" id="m-demo-clear" class="fs-demo-banner-btn">Clear</button>';
+        const btn = banner.querySelector('#m-demo-clear');
+        if (btn) btn.addEventListener('click', () => { clearAllData(); render(); });
+      }
+
+      function renderMobileEsportsCard() {
+        const el = document.getElementById('m-esports-stats');
+        if (!el) return;
+        const windowSet = new Set();
+        for (let i = 0; i < 7; i++) windowSet.add(toISODate(addDays(today, -i)));
+        const all = entries.filter(e => !isPhysical(e));
+        const week = all.filter(e => windowSet.has(e.date));
+        const physWeek = entries.filter(isPhysical).filter(e => windowSet.has(e.date));
+        const weekMins = week.reduce((s, e) => s + Number(e.minutes || 0), 0);
+        const allMins = all.reduce((s, e) => s + Number(e.minutes || 0), 0);
+        const physMins = physWeek.reduce((s, e) => s + Number(e.minutes || 0), 0);
+        const byTitle = {};
+        all.forEach(e => { const t = e.detail || e.activity; byTitle[t] = (byTitle[t] || 0) + Number(e.minutes || 0); });
+        const top = Object.entries(byTitle).sort((a, b) => b[1] - a[1])[0];
+        el.innerHTML = [
+          { l: 'This week', v: weekMins + ' min', n: week.length + (week.length === 1 ? ' session' : ' sessions') },
+          { l: 'All time', v: allMins + ' min', n: all.length + ' saved' },
+          { l: 'Top title', v: top ? top[0] : '\u2014', n: top ? top[1] + ' min' : 'None yet' }
+        ].map(t => '<div class="fs-stat"><span class="fs-stat-label">' + t.l + '</span><span class="fs-stat-value">' + t.v + '</span><span class="fs-stat-note">' + t.n + '</span></div>').join('');
+        const note = document.getElementById('m-esports-balance');
+        if (note) note.textContent = 'Physical this week: ' + physMins + ' min counted towards the goal, ' + weekMins + ' esports minutes tracked beside it.';
+      }
 
 function render() {
         const physEntries = entries.filter(isPhysical);
@@ -255,6 +321,9 @@ function render() {
           }));
         }
 
+        renderMobileDemoBanner();
+        renderMobileEsportsCard();
+
         // Chips & History
         const chipsEl = document.getElementById('m-chips');
         chipsEl.innerHTML = CATS.map(c => {
@@ -264,14 +333,35 @@ function render() {
         chipsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeCategory = b.getAttribute('data-cat'); render(); }));
 
         const q = searchQuery.toLowerCase();
-        const filtered = physEntries.filter(e => {
+        const filtered = entries.filter(e => {
           if (activeCategory !== 'All' && e.activity !== activeCategory) return false;
           if (q && !e.activity.toLowerCase().includes(q) && !(e.detail && e.detail.toLowerCase().includes(q))) return false;
           return true;
         }).sort((a, b) => b.date.localeCompare(a.date));
 
-        document.getElementById('m-history-count').textContent = filtered.length + ' records';
-        document.getElementById('m-history-list').innerHTML = filtered.map(item => {
+        document.getElementById('m-history-count').textContent = entries.length === 0 ? 'no records yet' : filtered.length + ' records';
+
+        const mHistoryList = document.getElementById('m-history-list');
+        if (entries.length === 0) {
+          mHistoryList.innerHTML = `
+            <div class="fs-empty" id="m-empty-state">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">exercise</span>
+              <h3>No sessions saved yet</h3>
+              <p>Your log is empty, so the ring, active days and alerts stay at zero until you add something. Nothing is pre-filled: the numbers are always your own.</p>
+              <div class="fs-empty-actions">
+                <button type="button" class="fs-btn fs-btn-primary m-empty-log-btn">Log my first activity</button>
+                <button type="button" class="fs-btn fs-btn-ghost m-empty-demo-btn">Load demo data</button>
+              </div>
+              <p class="fs-empty-note">Demo data is a sample week of 180 of 300 minutes.</p>
+            </div>`;
+          const mEmptyLog = mHistoryList.querySelector('.m-empty-log-btn');
+          if (mEmptyLog) mEmptyLog.addEventListener('click', () => openLogModal(null));
+          const mEmptyDemo = mHistoryList.querySelector('.m-empty-demo-btn');
+          if (mEmptyDemo) mEmptyDemo.addEventListener('click', () => { loadDemoData(); render(); });
+          return;
+        }
+
+        mHistoryList.innerHTML = filtered.map(item => {
           const titleText = item.detail ? item.activity + ' · ' + item.detail : item.activity;
           return `
           <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-lowest/85 border border-light-outline-variant">
@@ -286,6 +376,9 @@ function render() {
             </div>
             <div class="flex items-center gap-gutter-xs shrink-0">
               <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">${item.minutes}m</span>
+              <button type="button" data-edit="${item.id}" aria-label="Edit ${titleText}" class="m-edit-btn w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+              </button>
               <button type="button" data-del="${item.id}" aria-label="Delete ${titleText}" class="m-del-btn w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center cursor-pointer">
                 <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
               </button>
@@ -294,10 +387,14 @@ function render() {
         `;
         }).join('');
 
-        document.querySelectorAll('.m-del-btn').forEach(b => b.addEventListener('click', () => {
-          physEntries = physEntries.filter(e => e.id !== b.getAttribute('data-del'));
-          safeWrite(STORAGE_ENTRIES_KEY, physEntries);
+        mHistoryList.querySelectorAll('.m-del-btn').forEach(b => b.addEventListener('click', () => {
+          entries = entries.filter(e => e.id !== b.getAttribute('data-del'));
+          safeWrite(STORAGE_ENTRIES_KEY, entries);
           render();
+        }));
+        mHistoryList.querySelectorAll('.m-edit-btn').forEach(b => b.addEventListener('click', () => {
+          const found = entries.find(e => e.id === b.getAttribute('data-edit'));
+          if (found) openLogModal(found);
         }));
       }
 
@@ -380,31 +477,76 @@ function render() {
           });
         });
       }
-      mCatSelect.addEventListener('change', () => { mSubSearch.value = ''; renderMobileMcq(mCatSelect.value, '', null); });
+      mCatSelect.addEventListener('change', () => {
+        const isCustom = mCatSelect.value === 'Custom';
+        mCustomInput.hidden = !isCustom;
+        document.getElementById('m-subactivity-wrap').hidden = isCustom;
+        mSubSearch.value = '';
+        if (!isCustom) renderMobileMcq(mCatSelect.value, '', null);
+        updateMobileEsportsNote();
+      });
       mSubSearch.addEventListener('input', () => renderMobileMcq(mCatSelect.value, mSubSearch.value, null));
 
       document.querySelectorAll('.m-energy-btn').forEach(b => b.addEventListener('click', () => setEnergy(Number(b.getAttribute('data-energy')))));
-      document.getElementById('m-open-log-btn').addEventListener('click', () => {
-        document.getElementById('m-date-input').value = todayISO;
-        document.getElementById('m-minutes-input').value = '';
+      const mEntryIdInput = document.getElementById('m-entry-id');
+      const mCustomInput = document.getElementById('m-custom-input');
+      function updateMobileEsportsNote() {
+        const note = document.getElementById('m-esports-note');
+        if (note) note.hidden = mCatSelect.value !== 'Esports';
+      }
+      function openLogModal(entry, presetCategory) {
         document.getElementById('m-form-error').hidden = true;
-        mCatSelect.value = 'Sports';
         mSubSearch.value = '';
-        renderMobileMcq('Sports', '', 'Cricket');
-        setEnergy(4);
+        if (entry) {
+          document.getElementById('m-modal-title').textContent = 'Edit session';
+          mEntryIdInput.value = entry.id;
+          document.getElementById('m-date-input').value = entry.date;
+          const known = !!ACTIVITY_CATALOG[entry.activity];
+          mCatSelect.value = known ? entry.activity : 'Custom';
+          mCustomInput.hidden = known;
+          mCustomInput.value = known ? '' : entry.activity;
+          document.getElementById('m-subactivity-wrap').hidden = !known;
+          mSelectedDetail = known ? (entry.detail || '') : '';
+          if (known) renderMobileMcq(entry.activity, '', entry.detail || '');
+          document.getElementById('m-minutes-input').value = String(entry.minutes);
+          setEnergy(entry.energy || 4);
+        } else {
+          const cat = presetCategory || 'Sports';
+          document.getElementById('m-modal-title').textContent = cat === 'Esports' ? 'Log an esports session' : 'Log a session';
+          mEntryIdInput.value = '';
+          document.getElementById('m-date-input').value = todayISO;
+          document.getElementById('m-minutes-input').value = '';
+          mCatSelect.value = cat;
+          mCustomInput.hidden = true;
+          mCustomInput.value = '';
+          document.getElementById('m-subactivity-wrap').hidden = false;
+          renderMobileMcq(cat, '', cat === 'Esports' ? 'BGMI (Battlegrounds Mobile India)' : 'Cricket');
+          setEnergy(4);
+        }
+        updateMobileEsportsNote();
         modal.hidden = false;
-      });
+      }
+      document.getElementById('m-open-log-btn').addEventListener('click', () => openLogModal(null));
+      const mLogEsportsBtn = document.getElementById('m-log-esports-btn');
+      if (mLogEsportsBtn) mLogEsportsBtn.addEventListener('click', () => openLogModal(null, 'Esports'));
       document.getElementById('m-close-modal-btn').addEventListener('click', () => { modal.hidden = true; });
       document.getElementById('m-form').addEventListener('submit', e => {
         e.preventDefault();
         const dv = document.getElementById('m-date-input').value;
-        const av = mCatSelect.value;
-        const detailVal = mSelectedDetail;
+        const isCustom = mCatSelect.value === 'Custom';
+        const av = isCustom ? mCustomInput.value.trim() : mCatSelect.value;
+        const detailVal = isCustom ? '' : mSelectedDetail;
         const mv = Number(document.getElementById('m-minutes-input').value);
         const err = document.getElementById('m-form-error');
         if (!dv || dv > todayISO) { err.textContent = 'Select today or an earlier date.'; err.hidden = false; return; }
+        if (!av) { err.textContent = 'Enter an activity name.'; err.hidden = false; return; }
         if (!Number.isInteger(mv) || mv <= 0) { err.textContent = 'Enter a positive whole number of minutes.'; err.hidden = false; return; }
-        entries.unshift({ id: 'e_' + Date.now(), date: dv, activity: av, detail: detailVal, minutes: mv, energy: selectedEnergy });
+        const editingId = mEntryIdInput.value;
+        if (editingId) {
+          entries = entries.map(item => item.id === editingId ? { id: editingId, date: dv, activity: av, detail: detailVal, minutes: mv, energy: selectedEnergy } : item);
+        } else {
+          entries.unshift({ id: 'e_' + Date.now(), date: dv, activity: av, detail: detailVal, minutes: mv, energy: selectedEnergy });
+        }
         safeWrite(STORAGE_ENTRIES_KEY, entries);
         modal.hidden = true;
         render();
@@ -470,6 +612,7 @@ function render() {
           mBackupModal.hidden = false;
         });
       }
+      if (pendingBackupOpen && mBackupBtn) { pendingBackupOpen = false; mBackupBtn.click(); }
       document.getElementById('m-close-backup-btn').addEventListener('click', () => { mBackupModal.hidden = true; });
       document.getElementById('m-copy-csv-btn').addEventListener('click', () => {
         const csv = toCSV(entries);
@@ -526,5 +669,11 @@ function render() {
       }
 
       document.getElementById('m-search-input').addEventListener('input', e => { searchQuery = e.target.value; render(); });
+
+      // Escape closes the log dialog.
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
+      });
+
       render();
     })();

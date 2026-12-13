@@ -1,6 +1,7 @@
 /**
- * Contest-copy checks: F1-F6 on the physical-activity dashboard, plus the rule
- * that an esports entry never moves a physical metric or an alert.
+ * Contest-copy checks: F1-F6 on the physical-activity dashboard, the empty-first
+ * log with opt-in demo data, the esports rule (tracked, never counted), the
+ * shared section menu and logo link, and the phone layout's edit/delete parity.
  */
 import { launch } from './cdp.mjs';
 import { startServer } from './server.mjs';
@@ -28,33 +29,86 @@ const metrics = async () => ({
   goal: await b.text('#goal-fraction-text'),
   pct: await b.text('#goal-percent-text'),
   alerts: await alertsText(),
-  rows: await count('#history-list > div'),
+  rows: await count('#history-list .delete-entry-btn'),
 });
 
 try {
   await b.setViewport(1440, 900);
   await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html');
+  await q('localStorage.clear()');
+  await b.reload();
   await sleep(600);
 
   check('loads with no console errors', b.errors.length === 0, JSON.stringify(b.errors));
   b.errors.length = 0;
 
+  // ---- A first-time browser starts empty: nothing is pre-filled
+  const empty = await metrics();
+  check('fresh log: total is 0 min', empty.total === '0 min', empty.total);
+  check('fresh log: 0 / 7 active days', empty.days === '0 / 7', empty.days);
+  check('fresh log: goal reads 0 / 300 min', empty.goal === '0 / 300 min', empty.goal);
+  check('fresh log: no saved rows', empty.rows === 0, empty.rows);
+  check('fresh log: empty state explains itself', (await q(`document.getElementById('fs-empty-state').textContent.includes('No sessions saved yet')`)) === true);
+  check('fresh log: empty state offers the demo button', (await q(`!!document.querySelector('.empty-demo-btn')`)) === true);
+  check('fresh log: demo banner is hidden', (await q(`document.getElementById('demo-banner').hidden`)) === true);
+  check('fresh log: asks for a first session', empty.alerts.includes('No activity logged yet'), empty.alerts);
+
+  // ---- F1/F5 on real data: the numbers build up from zero
+  await b.click('#open-log-modal-btn');
+  await b.setValue('#entry-activity-select', 'Walking');
+  await b.setValue('#entry-minutes-input', '30');
+  await b.click('[data-energy="4"]');
+  await b.click('#save-entry-btn');
+  await sleep(200);
+  const real = await metrics();
+  check('real entry: total is 30 min', real.total === '30 min', real.total);
+  check('real entry: 1 / 7 active days', real.days === '1 / 7', real.days);
+  check('real entry: goal reads 30 / 300 min', real.goal === '30 / 300 min', real.goal);
+  check('real entry: ring at 10%', real.pct === '10%', real.pct);
+  check('real entry: one saved row', real.rows === 1, real.rows);
+  check('real entry: shortfall alert recomputed', real.alerts.includes("You're 270 minutes short of this week's goal."), real.alerts);
+  check('real entry: inactivity alert cleared', !real.alerts.includes('No activity logged'), real.alerts);
+  check('real entry: still no demo banner', (await q(`document.getElementById('demo-banner').hidden`)) === true);
+
+  await b.reload();
+  await sleep(400);
+  check('real entry survives a reload', (await b.text('#kpi-total-minutes')) === '30 min', await b.text('#kpi-total-minutes'));
+
+  // ---- deleting the only entry returns to the empty state instead of re-seeding
+  await b.click('#history-list .delete-entry-btn');
+  await sleep(200);
+  check('deleting the last entry restores the empty state', (await q(`!!document.getElementById('fs-empty-state')`)) === true);
+  check('deleting the last entry zeroes the total', (await b.text('#kpi-total-minutes')) === '0 min', await b.text('#kpi-total-minutes'));
+
+  // ---- demo data is opt-in, one click, and labelled
+  await b.click('.empty-demo-btn');
+  await sleep(250);
   const m0 = await metrics();
-  check('physical total is 180 min', m0.total === '180 min', m0.total);
-  check('physical active days is 4 / 7', m0.days === '4 / 7', m0.days);
-  check('goal reads 180 / 300 min', m0.goal === '180 / 300 min', m0.goal);
-  check('goal ring at 60%', m0.pct === '60%', m0.pct);
-  check('inactivity alert exact', m0.alerts.includes('No activity logged for 3 days. Time to move!'), m0.alerts);
-  check('shortfall alert exact', m0.alerts.includes("You're 120 minutes short of this week's goal."), m0.alerts);
-  check('history shows all 6 records including esports', m0.rows === 6, m0.rows);
+  check('demo load: physical total is 180 min', m0.total === '180 min', m0.total);
+  check('demo load: physical active days is 4 / 7', m0.days === '4 / 7', m0.days);
+  check('demo load: goal reads 180 / 300 min', m0.goal === '180 / 300 min', m0.goal);
+  check('demo load: goal ring at 60%', m0.pct === '60%', m0.pct);
+  check('demo load: inactivity alert exact', m0.alerts.includes('No activity logged for 3 days. Time to move!'), m0.alerts);
+  check('demo load: shortfall alert exact', m0.alerts.includes("You're 120 minutes short of this week's goal."), m0.alerts);
+  check('demo load: history shows all 6 records including esports', m0.rows === 6, m0.rows);
+  check('demo load: banner names the demo and offers a clear', (await q(`!document.getElementById('demo-banner').hidden && !!document.getElementById('demo-banner-clear')`)) === true);
   check('esports row is labelled tracked', (await q(`document.getElementById('history-list').textContent.includes('Tracked · not counted')`)) === true);
   check('chart lists 5 physical activities', (await count('#activity-chart > div')) === 7, await count('#activity-chart > div'));
   check('chart has a tracked-not-counted section', (await q(`document.getElementById('activity-chart').textContent.includes('Tracked, not counted as physical activity')`)) === true);
   check('chart shows esports 30 min outside the total', (await q(`document.getElementById('activity-chart').textContent.includes('Esports')`)) === true);
 
+  // ---- the esports panel explains the rule and counts esports on its own
+  const esportsPanel = await q(`document.getElementById('esports-panel').textContent.replace(/\\s+/g,' ')`);
+  check('esports panel says tracked, not counted', esportsPanel.includes('tracked, not counted'), esportsPanel.slice(0, 120));
+  check('esports panel shows the week total', esportsPanel.includes('30 min'), esportsPanel.slice(0, 200));
+  check('esports panel names the top title', esportsPanel.includes('BGMI'), esportsPanel.slice(0, 240));
+  check('esports panel states the physical/esports split', esportsPanel.includes('180 physical minutes') && esportsPanel.includes('30 esports minutes'), esportsPanel.slice(0, 320));
+
   // ---- the regression that matters: an esports entry changes nothing physical
-  await b.click('#open-log-modal-btn');
-  await b.setValue('#entry-activity-select', 'Esports');
+  await b.click('#log-esports-btn');
+  await sleep(150);
+  check('esports button opens the log preset to Esports', (await q(`document.getElementById('entry-activity-select').value`)) === 'Esports');
+  check('esports note appears in the dialog', (await q(`document.getElementById('esports-note').hidden`)) === false);
   await b.setValue('#entry-minutes-input', '90');
   await b.click('[data-energy="5"]');
   await b.click('#save-entry-btn');
@@ -66,6 +120,7 @@ try {
   check('esports entry does not change either alert', m1.alerts === m0.alerts, m1.alerts);
   check('esports entry is still recorded in history', m1.rows === m0.rows + 1, m1.rows);
   check('tracked total now includes 90 more minutes', (await q(`document.getElementById('activity-chart').textContent.includes('120 min')`)) === true);
+  check('esports panel picks up the new session', (await q(`document.getElementById('esports-stats').textContent.includes('120 min')`)) === true);
   check('trend and best day unchanged by esports', (await b.text('#trend-best-day')) === '65 min', await b.text('#trend-best-day'));
 
   // ---- a physical entry does move the metrics
@@ -94,19 +149,102 @@ try {
   const m4 = await metrics();
   check('deleting both restores 180 min', m4.total === '180 min', m4.total);
 
+  // ---- F3 on the demo week: edit recalculates every metric
+  await b.click('#history-list .edit-entry-btn');
+  await sleep(150);
+  await b.setValue('#entry-minutes-input', '60');
+  await b.click('#save-entry-btn');
+  await sleep(200);
+  const edited = await metrics();
+  check('edit recalculates the total', edited.total !== '180 min', edited.total);
+  check('edit keeps the record count', edited.rows === 6, edited.rows);
+  await b.click('#history-list .edit-entry-btn');
+  await sleep(150);
+  await b.setValue('#entry-minutes-input', '45');
+  await b.click('#save-entry-btn');
+  await sleep(200);
+
+  // ---- F4 filters still work on the demo week
+  await b.setValue('#search-input', 'cricket');
+  await sleep(120);
+  check('search narrows the history', (await count('#history-list .delete-entry-btn')) === 1, await count('#history-list .delete-entry-btn'));
+  await b.click('#clear-filters-btn');
+  await sleep(120);
+  check('clear filters restores all rows', (await count('#history-list .delete-entry-btn')) === 6, await count('#history-list .delete-entry-btn'));
+
+  // ---- the demo banner can clear the sample week
+  await b.click('#demo-banner-clear');
+  await sleep(200);
+  check('demo banner clears the sample week', (await b.text('#kpi-total-minutes')) === '0 min', await b.text('#kpi-total-minutes'));
+  check('cleared log is empty again', (await q(`!!document.getElementById('fs-empty-state')`)) === true);
+
+  // ---- the shared menu and the logo
+  await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html?demo=1');
+  await sleep(500);
+  check('?demo=1 loads the sample week from a link', (await b.text('#kpi-total-minutes')) === '180 min', await b.text('#kpi-total-minutes'));
+  check('?demo=1 cleans the URL', (await q(`window.location.search`)) === '', await q(`window.location.search`));
+  check('logo links to the homepage', (await q(`(function(){var i=document.querySelector('img[alt*="logo" i]'); if(!i) return 'no-logo'; var a=i.closest('a'); return a?a.getAttribute('href'):'no-link';})()`)).endsWith('index.html'));
+  check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
+  await b.click('#fs-menu-btn');
+  await sleep(150);
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 9, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
+  check('menu carries the data actions', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Load demo data') && document.getElementById('fs-menu-panel').textContent.includes('Clear all my data')`)) === true);
+  await b.click('#fs-menu-btn');
+  await sleep(100);
+  check('menu closes on a second click', (await q(`document.getElementById('fs-menu-panel').hidden`)) === true);
+
+  // ---- the homepage
+  await b.goto(base + 'index.html');
+  await sleep(400);
+  check('homepage loads clean', b.errors.length === 0, JSON.stringify(b.errors));
+  b.errors.length = 0;
+  check('homepage explains how esports works', (await q(`document.body.textContent.includes('How esports works')`)) === true);
+  check('homepage offers demo and fresh starts', (await q(`!!document.getElementById('home-demo-btn') && !!document.getElementById('home-fresh-btn')`)) === true);
+  await b.click('#home-demo-btn');
+  await sleep(600);
+  check('homepage demo button opens the dashboard with the sample week', (await q(`location.pathname.endsWith('/fitstreak-desktop/FitStreakDashboard.html')`)) === true && (await b.text('#kpi-total-minutes')) === '180 min', await b.text('#kpi-total-minutes'));
+
+  await b.goto(base + 'index.html');
+  await sleep(300);
+  await b.click('#home-fresh-btn');
+  await sleep(600);
+  check('homepage fresh button opens an empty log', (await b.text('#kpi-total-minutes')) === '0 min', await b.text('#kpi-total-minutes'));
+
+  // ---- ?reset=1 from the menu empties the log
+  await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html?demo=1');
+  await sleep(400);
+  await b.goto(base + 'fitstreak-desktop/FitStreakDashboard.html?reset=1');
+  await sleep(400);
+  check('?reset=1 empties the log', (await b.text('#kpi-total-minutes')) === '0 min', await b.text('#kpi-total-minutes'));
+
   // ---- mobile layout
   await b.setViewport(390, 844);
   await b.goto(base + 'fitstreak-mobile/FitStreakMobile.html');
   await sleep(500);
   check('mobile loads with no console errors', b.errors.length === 0, JSON.stringify(b.errors));
   b.errors.length = 0;
+  check('mobile starts empty too', (await b.text('#m-kpi-mins')) === '0 min', await b.text('#m-kpi-mins'));
+  check('mobile empty state offers the demo', (await q(`!!document.querySelector('.m-empty-demo-btn')`)) === true);
+  await b.click('.m-empty-demo-btn');
+  await sleep(250);
+  check('mobile demo load: 180 min', (await b.text('#m-kpi-mins')) === '180 min', await b.text('#m-kpi-mins'));
+  check('mobile demo load: 4 / 7 days', (await b.text('#m-kpi-days')) === '4 / 7', await b.text('#m-kpi-days'));
+  check('mobile demo load: 180 / 300 min', (await b.text('#m-goal-fraction')) === '180 / 300 min', await b.text('#m-goal-fraction'));
+  const mobileAlerts = await q(`document.getElementById('m-alerts-container').textContent.replace(/\\s+/g,' ')`);
+  check('mobile: exact inactivity alert', mobileAlerts.includes('No activity logged for 3 days. Time to move!'), mobileAlerts);
+  check('mobile: exact 120-minute shortfall alert', mobileAlerts.includes("You're 120 minutes short of this week's goal."), mobileAlerts);
+  check('mobile: esports card explains the rule', (await q(`document.getElementById('m-esports-card').textContent.includes('tracked, not counted')`)) === true);
+  check('mobile: esports card counts the session', (await q(`document.getElementById('m-esports-stats').textContent.includes('30 min')`)) === true);
+
   const before = {
     mins: await b.text('#m-kpi-mins'),
     days: await b.text('#m-kpi-days'),
     alerts: await q(`document.getElementById('m-alerts-container').textContent`),
   };
-  await b.click('#m-open-log-btn');
-  await b.setValue('#m-activity-select', 'Esports');
+  await b.click('#m-log-esports-btn');
+  await sleep(150);
+  check('mobile esports button presets the category', (await q(`document.getElementById('m-activity-select').value`)) === 'Esports');
   await b.setValue('#m-minutes-input', '45');
   await b.click('#m-modal .m-energy-btn[data-energy="4"]');
   await b.click('#m-form button[type="submit"]');
@@ -114,20 +252,54 @@ try {
   check('mobile: esports entry leaves total unchanged', (await b.text('#m-kpi-mins')) === before.mins, await b.text('#m-kpi-mins'));
   check('mobile: esports entry leaves active days unchanged', (await b.text('#m-kpi-days')) === before.days, await b.text('#m-kpi-days'));
   check('mobile: esports entry leaves alerts unchanged', (await q(`document.getElementById('m-alerts-container').textContent`)) === before.alerts);
-  // ---- fresh phone: the mobile layout's own default week must match the laptop's
-  await q('localStorage.clear()');
-  await b.reload();
-  await sleep(500);
-  check('fresh phone: total is 180 min', (await b.text('#m-kpi-mins')) === '180 min', await b.text('#m-kpi-mins'));
-  check('fresh phone: active days is 4 / 7', (await b.text('#m-kpi-days')) === '4 / 7', await b.text('#m-kpi-days'));
-  check('fresh phone: goal is 180 / 300 min', (await b.text('#m-goal-fraction')) === '180 / 300 min', await b.text('#m-goal-fraction'));
-  const freshAlerts = await q(`document.getElementById('m-alerts-container').textContent.replace(/\\s+/g,' ')`);
-  check('fresh phone: exact inactivity alert', freshAlerts.includes('No activity logged for 3 days. Time to move!'), freshAlerts);
-  check('fresh phone: exact 120-minute shortfall alert', freshAlerts.includes("You're 120 minutes short of this week's goal."), freshAlerts);
+  check('mobile: esports entry is visible in history', (await q(`document.getElementById('m-history-list').textContent.includes('tracked, not counted')`)) === true);
+
+  // ---- F3 on the phone: edit recalculates, delete removes
+  await b.click('#m-panel-history .m-edit-btn');
+  await sleep(150);
+  check('mobile edit opens with the record loaded', (await q(`document.getElementById('m-minutes-input').value`)) !== '', await q(`document.getElementById('m-minutes-input').value`));
+  await b.setValue('#m-minutes-input', '50');
+  await b.click('#m-form button[type="submit"]');
+  await sleep(200);
+  check('mobile: editing the esports row leaves the physical total at 180', (await b.text('#m-kpi-mins')) === '180 min', await b.text('#m-kpi-mins'));
+
+  await q(`document.querySelectorAll('#m-panel-history .m-edit-btn')[1].click()`);
+  await sleep(150);
+  await b.setValue('#m-minutes-input', '60');
+  await b.click('#m-form button[type="submit"]');
+  await sleep(200);
+  check('mobile: editing a physical row recalculates the total', (await b.text('#m-kpi-mins')) === '195 min', await b.text('#m-kpi-mins'));
+
+  const rowsBefore = await count('#m-history-list > div');
+  await q(`document.querySelectorAll('#m-panel-history .m-del-btn')[1].click()`);
+  await sleep(200);
+  check('mobile delete removes the row without an error', (await count('#m-history-list > div')) === rowsBefore - 1, `${rowsBefore} -> ${await count('#m-history-list > div')}`);
+  check('mobile delete raised no console error', b.errors.length === 0, JSON.stringify(b.errors));
+  b.errors.length = 0;
+
+  // ---- F1 on the phone with a custom activity title
+  await b.click('#m-open-log-btn');
+  await b.setValue('#m-activity-select', 'Custom');
+  await sleep(100);
+  check('mobile custom category reveals a title field', (await q(`document.getElementById('m-custom-input').hidden`)) === false);
+  await b.setValue('#m-custom-input', 'Stair Sprints');
+  await b.setValue('#m-minutes-input', '15');
+  await b.click('#m-form button[type="submit"]');
+  await sleep(200);
+  check('mobile custom entry is saved', (await q(`document.getElementById('m-history-list').textContent.includes('Stair Sprints')`)) === true);
 
   check('mobile: no horizontal overflow', (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
 
-  // ---- every remaining screen loads clean at both widths
+  // ---- fresh phone: the empty log and its demo button
+  await q('localStorage.clear()');
+  await b.reload();
+  await sleep(500);
+  check('fresh phone: total is 0 min', (await b.text('#m-kpi-mins')) === '0 min', await b.text('#m-kpi-mins'));
+  check('fresh phone: 0 / 7 active days', (await b.text('#m-kpi-days')) === '0 / 7', await b.text('#m-kpi-days'));
+  check('fresh phone: goal is 0 / 300 min', (await b.text('#m-goal-fraction')) === '0 / 300 min', await b.text('#m-goal-fraction'));
+  check('fresh phone: demo banner hidden', (await q(`document.getElementById('m-demo-banner').hidden`)) === true);
+
+  // ---- every remaining screen loads clean at both widths, with the shared menu
   for (const file of ['esports-directory/EsportsDirectory.html', 'global-discovery/TraditionalGlobalDiscovery.html',
     'sports-customization/SportsCustomizationDashboard.html', 'onboarding-tutorial/OnboardingTutorial.html',
     'legal-terms/TermsOfService.html', 'legal-privacy/PrivacyPolicy.html', 'legal-ip/IntellectualProperty.html',
@@ -135,10 +307,12 @@ try {
     for (const w of [1440, 390]) {
       await b.setViewport(w, w < 600 ? 800 : 900);
       await b.goto(base + file);
-      await sleep(220);
+      await sleep(260);
       check(`${file} at ${w}px loads clean`, b.errors.length === 0, JSON.stringify(b.errors));
       b.errors.length = 0;
       check(`${file} at ${w}px has no overflow`, (await q('document.documentElement.scrollWidth - window.innerWidth')) <= 1, await q('document.documentElement.scrollWidth - window.innerWidth'));
+      check(`${file} at ${w}px has the section menu`, (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
+      check(`${file} at ${w}px logo links home`, (await q(`(document.querySelector('img[alt*="logo" i]').closest('a')||{href:''}).href`)).endsWith('index.html'));
     }
   }
   check('no dead links to removed admin or pricing screens', (await q(`Array.from(document.querySelectorAll('a[href]')).filter(a => /admin|pricing/i.test(a.getAttribute('href'))).length`)) === 0);

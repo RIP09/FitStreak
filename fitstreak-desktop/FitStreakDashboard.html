@@ -85,6 +85,10 @@
       </div>
     </header>
 
+    <!-- Demo-data banner: only visible while the sample week is loaded -->
+    <div id="demo-banner" class="fs-demo-banner" role="status" aria-live="polite" hidden></div>
+
+
     <!-- Main Workspace -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
       <!-- Glassmorphism Section Tabs -->
@@ -284,6 +288,25 @@
           <div id="campus-challenges-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
         </section>
 
+        <!-- Esports: tracked, never counted as physical activity -->
+        <section id="esports-panel" aria-label="Esports tracking" class="reveal-section fs-card">
+          <div class="fs-card-head">
+            <div class="fs-card-head-main">
+              <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+              <div>
+                <h2 class="fs-card-title">Esports log &mdash; tracked, not counted</h2>
+                <p class="fs-card-sub">Gaming sessions are saved with your history and measured here on their own. They never add to active minutes, active days, your weekly goal, streaks or either alert, because this build scores physical activity. Log one and watch the physical numbers stay exactly where they are.</p>
+              </div>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="log-esports-btn" class="fs-btn fs-btn-primary">Log an esports session</button>
+              <a href="../esports-directory/EsportsDirectory.html" class="fs-btn fs-btn-ghost">Browse esports titles</a>
+            </div>
+          </div>
+          <div id="esports-stats" class="fs-stats"></div>
+          <p id="esports-balance-note" class="fs-note"></p>
+        </section>
+
         <!-- Split Workspace: Chart + Recent History -->
         <section class="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           <!-- F5: Minutes by Activity Type Chart -->
@@ -424,6 +447,7 @@
           <input id="entry-custom-activity-input" type="text" hidden placeholder="e.g. Rock Climbing, Rowing" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
         </div>
 
+          <p id="esports-note" class="fs-note fs-note--warn" hidden>Esports is tracked, not counted: this session is saved in your history and in the esports panel, but it will not change active minutes, active days, your goal, your streak or either alert.</p>
         <div id="subactivity-wrap" class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between gap-gutter-sm">
             <label for="subactivity-search-input" class="font-label text-label-md text-light-on-surface">Choose activity (tap one)</label>
@@ -499,6 +523,7 @@
     </div>
   </div>
 
+  <script src="../js/site-nav.js" defer></script>
   <script src="../js/FitStreakDashboard.js"></script>
 
   <!-- Floating Bottom Glassmorphism Hydration Dock -->

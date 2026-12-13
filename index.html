@@ -1,33 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FitStreak — Student Fitness &amp; Activity Tracker</title>
+  <meta name="description" content="FitStreak logs your physical activity minutes against a weekly goal. Esports sessions are tracked in their own log and never counted as physical activity. No login, no server.">
   <link rel="stylesheet" href="assets/app.css">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="fs-home">
+  <header class="fs-home-header">
+    <a class="fs-home-brand" href="index.html" aria-label="FitStreak home">
+      <img src="assets/logo.png" alt="FitStreak logo">
+      <span>
+        <h1>FitStreak</h1>
+        <p>Smart movement tracker for students</p>
+      </span>
+    </a>
+    <div class="fs-home-header-actions">
+      <button id="home-theme-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
+        <span id="home-theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+      </button>
+      <a href="fitstreak-desktop/FitStreakDashboard.html" id="home-open-app" class="fs-btn fs-btn-primary">Open the app</a>
+    </div>
+  </header>
+
+  <main class="fs-home-main">
+    <section class="fs-hero" aria-label="What FitStreak does">
+      <span class="fs-eyebrow"><span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">bolt</span>IAIB 2026 · Health &amp; Fitness</span>
+      <h2>Track the movement that counts. Gaming has its own log.</h2>
+      <p>FitStreak scores your walking, cycling, sports, running, yoga, gym and dance minutes against a weekly goal, with a 7-day ring, active days, streaks and two smart alerts. Esports sessions are saved in a separate esports log with their own numbers: they never add to your physical minutes, days, goal, streak or alerts, so the fitness score stays honest.</p>
+      <p>No login, no account, no server. Everything you enter stays in this browser, and you can export or restore it as CSV or JSON at any time.</p>
+    </section>
+
+    <section aria-label="Choose how to start">
+      <h3 class="fs-section-title">Choose how to start</h3>
+      <div class="fs-choices">
+        <article class="fs-choice fs-choice--primary">
+          <h3>Try it with demo data</h3>
+          <p>Loads a ready-made sample week: 180 of 300 minutes, 4 of 7 active days, one esports session marked <strong>tracked, not counted</strong>, and both smart alerts on screen. Nothing is typed, so you can see every screen working in seconds.</p>
+          <button type="button" id="home-demo-btn" class="fs-btn fs-btn-primary">Load demo data &amp; open</button>
+          <p style="font-size:12px">You can clear the sample week any time from the menu.</p>
+        </article>
+        <article class="fs-choice">
+          <h3>Start with your own data</h3>
+          <p>Opens with an empty log, exactly what a first-time student sees. Add a session and the ring, active days, chart, streak and alerts build up from zero with your own numbers.</p>
+          <button type="button" id="home-fresh-btn" class="fs-btn fs-btn-ghost">Start fresh</button>
+          <p style="font-size:12px">Nothing is pre-filled, so the dashboard proves itself on real entries.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="What you can do">
+      <h3 class="fs-section-title">What is inside</h3>
+      <div class="fs-features">
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span><div><h4>Log an entry</h4><p>Date, category, activity, minutes and energy. Blank fields, zero minutes and future dates are refused with a reason.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">history</span><div><h4>Saved history</h4><p>Every session is kept in this browser, newest first, and survives a refresh or a restart.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">edit</span><div><h4>Edit and delete</h4><p>Fix a wrong number and the totals, ring, chart, streak and alerts all recalculate.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">filter_alt</span><div><h4>Filter and search</h4><p>Free text, category chips and a date range, with a clear-filters button and an empty state.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">flag</span><div><h4>Goal and dashboard</h4><p>Editable weekly goal, minutes by activity, progress ring, active days and a best-day trend.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span><div><h4>Smart alerts</h4><p>An inactivity nudge and a weekly shortfall line, both computed live from your entries.</p></div></div>
+      </div>
+    </section>
+
+    <section class="fs-card" aria-label="How esports works">
+      <div class="fs-card-head">
+        <div class="fs-card-head-main">
+          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+          <div>
+            <h2 class="fs-card-title">How esports works</h2>
+            <p class="fs-card-sub">Gaming is tracked, never counted. Pick a title such as BGMI, Valorant or Free Fire, log the minutes and energy, and the session is saved in your history with a <strong>Tracked · not counted</strong> chip and measured in the esports panel on the dashboard: this week's esports minutes, sessions, top title and your last session. Physical totals, active days, goal progress, streaks and both alerts stay untouched, because the contest scores physical activity.</p>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <a class="fs-btn fs-btn-ghost" href="esports-directory/EsportsDirectory.html">Open the esports directory</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Other screens">
+      <h3 class="fs-section-title">Other screens</h3>
+      <div class="fs-features">
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">public</span><div><h4>Global activities</h4><p>Traditional and worldwide activity discovery, so nobody runs out of ideas.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">tune</span><div><h4>Customize</h4><p>Choose which activity categories and titles your log offers.</p></div></div>
+        <div class="fs-feature"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><div><h4>Guide &amp; legal</h4><p>A first-time tutorial plus the terms, privacy, IP and disclaimer pages.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fs-home-footer">
+    <span>FitStreak · IAIB 2026 contest build. No login, no server: every entry stays in this browser.</span>
+    <span class="fs-home-footer-links">
+      <a href="fitstreak-desktop/FitStreakDashboard.html">Laptop dashboard</a>
+      <a href="fitstreak-mobile/FitStreakMobile.html">Phone layout</a>
+      <a href="onboarding-tutorial/OnboardingTutorial.html">Guide &amp; legal</a>
+    </span>
+  </footer>
+
+  <script src="js/site-nav.js" defer></script>
   <script>
-    /* Phones get the dedicated mobile layout, larger screens get the dashboard.
-       Both screens share the same browser storage, so data carries across. */
     (function () {
-      var phone = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
+      var PHONE = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
         || window.matchMedia('(max-width: 767px)').matches;
-      var target = phone ? 'fitstreak-mobile/FitStreakMobile.html' : 'fitstreak-desktop/FitStreakDashboard.html';
-      document.documentElement.setAttribute('data-entry', target);
-      window.location.replace(target);
+      var DASH = PHONE ? 'fitstreak-mobile/FitStreakMobile.html' : 'fitstreak-desktop/FitStreakDashboard.html';
+
+      function go(query) { window.location.href = DASH + query; }
+
+      var demoBtn = document.getElementById('home-demo-btn');
+      var freshBtn = document.getElementById('home-fresh-btn');
+      var openBtn = document.getElementById('home-open-app');
+      if (demoBtn) demoBtn.addEventListener('click', function () { go('?demo=1'); });
+      if (freshBtn) freshBtn.addEventListener('click', function () { go('?reset=1'); });
+      if (openBtn) openBtn.href = DASH;
+
+      var THEME_KEY = 'fitstreak_theme_v1';
+      var themeBtn = document.getElementById('home-theme-btn');
+      var themeIcon = document.getElementById('home-theme-icon');
+      function readTheme() {
+        try { return JSON.parse(localStorage.getItem(THEME_KEY) || '"light"'); } catch (e) { return 'light'; }
+      }
+      function applyTheme(mode) {
+        var isDark = mode === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      applyTheme(readTheme());
+      if (themeBtn) themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(THEME_KEY, JSON.stringify(next)); } catch (e) {}
+        applyTheme(next);
+      });
     })();
   </script>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex items-center justify-center p-gutter-lg">
-  <main class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl max-w-md w-full flex flex-col items-center gap-gutter-md text-center">
-    <img src="assets/logo.png" alt="FitStreak logo" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shadow-sm">
-    <h1 class="font-headline text-headline-md text-light-on-surface">FitStreak</h1>
-    <p class="font-body text-body-md text-light-on-surface-variant">Smart movement tracker for students. No login, no server: every entry stays in this browser.</p>
-    <div class="flex flex-col gap-gutter-sm w-full">
-      <a href="fitstreak-desktop/FitStreakDashboard.html" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Open the dashboard (laptop &amp; desktop)</a>
-      <a href="fitstreak-mobile/FitStreakMobile.html" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">Open the mobile layout</a>
-    </div>
-  </main>
 </body>
 </html>

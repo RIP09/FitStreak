@@ -4,30 +4,52 @@ Browser-based activity tracker for students. No login, no account, no server: ev
 in the browser.
 
 This repository is the **contest copy** of the FitStreak prototype, submitted for the Ignite AI
-Buildathon (IAIB) 2026 screening round, Health and Fitness problem statement. Same screens and same visual
-design as the prototype, with one product rule changed:
+Buildathon (IAIB) 2026 screening round, Health and Fitness problem statement.
 
 > **Esports sessions are tracked but are not physical activity.** They never count towards active
 > minutes, active days, goal progress, streaks, personal bests or either alert. They stay visible
-> in the history list (marked "Tracked · not counted") and in the chart, in their own section
-> under the physical activities.
+> in the history list (marked "Tracked · not counted"), in the chart, and in their own esports
+> panel, which measures esports minutes, sessions, top title and last session on their own.
 
 ## The six required features
 
 - **F1 Add an entry** — date, category, activity, minutes, energy after. Blank fields, zero or
-  negative minutes and future dates are rejected with a specific message.
+  negative minutes and future dates are rejected with a specific message. A custom activity title
+  works too.
 - **F2 Saved history** — written to `localStorage`, newest first, survives refresh and restart.
-- **F3 Edit and delete** — any record; totals, ring, bar, chart, streak and alerts recalculate.
+- **F3 Edit and delete** — any record, on both the laptop dashboard and the phone layout. Totals,
+  ring, bar, chart, streak and alerts recalculate.
 - **F4 Filter and search** — free text, category chips, date range, clear-filters, empty state.
 - **F5 Goal and dashboard** — editable weekly goal, total active minutes for the last 7 days,
   active days, minutes by activity, progress ring and progress bar.
 - **F6 Smart alerts** — `No activity logged for 3 days. Time to move!` and
   `You're 120 minutes short of this week's goal.`, both computed from the entries.
 
+## Start state: empty, with demo data on request
+
+The log starts **empty**. A first-time student (or an organiser) sees `0 / 300 min`, `0 / 7`
+active days and an empty-state card with two buttons: *Log my first activity* and *Load demo
+data*. Nothing is pre-filled, so every number on screen is the student's own.
+
+**Demo data is one click**, from the empty state, the homepage, or the menu. It loads a sample
+week of six sessions (180 of 300 minutes, 4 of 7 active days, one esports session) and raises a
+banner saying demo data is loaded, with a *Clear demo data* button. The app stores a demo flag, so
+demo and real data are never confused.
+
+Links that do the same thing from anywhere: `?demo=1` loads the sample week, `?reset=1` empties
+the log, `?backup=1` opens the export dialog.
+
+## Homepage, section menu, logo
+
+`index.html` is a real homepage: what the app does, how esports works, and a choice between the
+demo week and a fresh log. The FitStreak logo on every page links back to it. A **Menu** button in
+every header opens a dropdown with Home, Dashboard, Esports log & titles, Global activities,
+Customize activities, Guide & legal, plus Load demo data, Backup & export and Clear all my data.
+On phone widths the menu takes the place of the tutorial shortcut, so the header never overflows.
+
 ## Screenshots
 
-Laptop dashboard, 1440 px wide. Sample week: 180 of 300 minutes, 4 of 7 active days, both required
-alerts on screen.
+Laptop dashboard with the demo week loaded: 180 of 300 minutes, 4 of 7 active days, both alerts.
 
 ![Desktop dashboard](docs/screenshots/desktop-dashboard.png)
 
@@ -46,8 +68,7 @@ The esports directory and the activity picker, which feed the same activity log.
 Fictional, and physical by design: Cycling 45, Sports 45, Walking 35, Yoga 30, Running 25 across
 four of the last seven days (180 minutes), plus one Esports session (BGMI, 30 minutes) that is
 tracked but excluded. That is why the dashboard reads 180 / 300 min, 4 / 7 days, and both
-required alerts are on screen from the first load. The laptop and phone layouts open with this
-same sample week.
+required alerts are on screen once the demo is loaded.
 
 ## Run it
 
@@ -66,27 +87,30 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
-63 checks: the six features, both exact alert strings, persistence, and the regression that
-adding an esports entry never changes the physical total, active days, goal progress or either
-alert. Writes `tests/contest-report.md`.
+164 checks: the six features on real and demo data, both exact alert strings, persistence, the
+empty-first start, the esports regression (an esports entry never moves a physical metric, an
+alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
+that every screen loads clean at 1440 px and 390 px with no horizontal overflow. Writes
+`tests/contest-report.md`.
 
 ## What is in this copy, and what is not
 
-Included: the dashboard, the phone layout, the tutorial, the four legal pages, the esports
-directory, the traditional/global activity picker and the activity customization screen.
+Included: the homepage, the laptop dashboard, the phone layout, the tutorial, the four legal
+pages, the esports directory, the traditional/global activity picker and the activity
+customization screen.
 
-Not included: the admin console and the pricing screen. Neither is required by the brief, and
-both imply things this build does not do (real authentication, published store builds, payments).
+Not included: the pricing screen. It implies things this build does not do (published store
+builds, payments).
 
 ## Tools and AI help
 
 - Design: Google Stitch export supplied by the author (the "Crisp Track" design system and logo).
 - Built with help from Instinct, an AI assistant (port, code review, tests).
-- Tailwind CSS 3.4 with the forms plugin, compiled to `assets/app.css`.
+- Tailwind CSS 3.4 with the forms plugin, compiled to `assets/app.css`. The hand-written section
+  at the end of that file carries the homepage, menu, demo and esports styling.
 - Bricolage Grotesque, Manrope, Spline Sans Mono (SIL OFL) and Material Symbols (Apache 2.0),
   embedded locally. No network requests at runtime.
-- Plain JavaScript. No framework, no bundler.
-- Tests: Node.js driving headless Chrome over the DevTools Protocol.
+- Plain JavaScript. No framework, no bundler, no API keys, no external AI calls.
 
 ## Licence and permitted use
 
