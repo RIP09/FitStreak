@@ -10,6 +10,7 @@
     lang: 'fitstreak_lang_v1',
     easy: 'fitstreak_easy_v1',
     welcomed: 'fitstreak_welcomed_v1',
+    consent: 'fitstreak_consent_v1',
     entries: 'fitstreak_entries_v1',
     goal: 'fitstreak_goal_v1',
     demo: 'fitstreak_demo_v1'
@@ -577,11 +578,38 @@
     });
   }
 
+  /* ---------------- storage consent ---------------- */
+  function consentBar() {
+    if (read(K.consent, null)) return;
+    if (document.getElementById('fs-consent')) return;
+    const hi = lang === 'hi';
+    const bar = document.createElement('div');
+    bar.id = 'fs-consent';
+    bar.className = 'fs-consent';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Storage notice');
+    bar.innerHTML = '<p class="fs-consent-text">'
+      + (hi
+        ? '<strong>आपका डेटा इसी ब्राउज़र में रहता है।</strong> फिटस्ट्रीक आपकी एंट्रियाँ local storage में रखता है ताकि रीलोड के बाद भी बनी रहें। कोई कुकी नहीं, कोई ट्रैकर नहीं, कोई सर्वर नहीं।'
+        : '<strong>Your data stays in this browser.</strong> FitStreak keeps your entries in local storage so they survive a reload. No cookies, no trackers, no server.')
+      + '</p>'
+      + '<div class="fs-consent-actions">'
+      + '<button type="button" class="fs-btn fs-btn-primary" data-consent-ok>' + (hi ? 'समझ गया' : 'Got it') + '</button>'
+      + '<a class="fs-btn fs-btn-ghost" href="' + rootPath('legal-privacy/PrivacyPolicy.html') + '">' + (hi ? 'प्राइवेसी पेज' : 'Privacy page') + '</a>'
+      + '</div>';
+    document.body.appendChild(bar);
+    bar.querySelector('[data-consent-ok]').addEventListener('click', function () {
+      write(K.consent, { choice: 'accepted', at: new Date().toISOString(), scope: 'local storage only' });
+      bar.remove();
+    });
+  }
+
   function init() {
     applyEasy();
     applyLanguage();
     addMenuExtras();
     bindToggleButtons();
+    consentBar();
     setupReveal();
     let revealTimer = null;
     const rescan = new MutationObserver(function () {

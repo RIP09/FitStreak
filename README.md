@@ -70,6 +70,14 @@ four of the last seven days (180 minutes), plus one Esports session (BGMI, 30 mi
 tracked but excluded. That is why the dashboard reads 180 / 300 min, 4 / 7 days, and both
 required alerts are on screen once the demo is loaded.
 
+## Tutorials and storage notice
+
+`tutorials/Tutorials.html` is an in-app Tutorials section: six short walkthroughs with spoken
+narration, on-screen captions (a WebVTT track per clip plus a timestamped transcript) and a
+playlist, all served from this repository. Every clip is recorded from this build. A storage notice
+appears once on every page, says exactly what is stored (entries in this browser's local storage,
+no cookies, no trackers, no server) and remembers the answer.
+
 ## Clean URLs
 
 `vercel.json` sets `cleanUrls`, so the live site is served without `.html`: `/fitstreak-desktop/FitStreakDashboard`,
@@ -92,7 +100,7 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
-202 checks: the six features on real and demo data, both exact alert strings, persistence, the
+215 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an
 alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
 that every screen loads clean at 1440 px and 390 px with no horizontal overflow, plus the

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStreak — Tutorials</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="fs-home">
+  <header class="fs-home-header">
+    <a class="fs-home-brand" href="../index.html" aria-label="FitStreak home">
+      <img src="../assets/logo.png" alt="FitStreak logo">
+      <span>
+        <h1>FitStreak Tutorials</h1>
+        <p>Short walkthroughs, recorded from this build</p>
+      </span>
+    </a>
+    <div class="fs-home-header-actions">
+      <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+      </button>
+      <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary">Open the app</a>
+    </div>
+  </header>
+
+  <main class="fs-home-main">
+    <section class="fs-hero" aria-label="About these tutorials">
+      <span class="fs-eyebrow"><span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">play_circle</span>Tutorials</span>
+      <h2>Learn FitStreak inside FitStreak.</h2>
+      <p>Six short walkthroughs, each with spoken narration and on-screen captions. Every clip was recorded from this build, so what you see is what the app does. Start with "Getting started" and stop wherever you feel comfortable.</p>
+    </section>
+
+    <section class="fs-card" aria-label="Video player">
+      <div class="fs-card-head">
+        <div class="fs-card-head-main">
+          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">smart_display</span>
+          <div>
+            <h2 class="fs-card-title" id="tut-title">Getting started</h2>
+            <p class="fs-card-sub" id="tut-summary">What FitStreak tracks, and the two alerts that tell you when to move.</p>
+          </div>
+        </div>
+        <div class="fs-card-actions">
+          <span id="tut-duration" class="fs-stat-value">0:20</span>
+        </div>
+      </div>
+
+      <div class="fs-tut-stage">
+        <video id="tut-video" controls playsinline preload="metadata" poster="../assets/logo.png" aria-label="Tutorial video">
+          <track id="tut-track" kind="captions" srclang="en" label="English captions" default>
+        </video>
+        <div id="tut-audio-fallback" class="fs-tut-audio" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span>
+          <p>Audio walkthrough with captions. The screen recording for this clip is still being rendered; the narration and captions below are final.</p>
+          <audio id="tut-audio" controls preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="fs-card-actions">
+        <button type="button" id="tut-captions-toggle" class="fs-btn fs-btn-ghost" aria-pressed="true">Captions: on</button>
+        <button type="button" id="tut-prev" class="fs-btn fs-btn-ghost">Previous</button>
+        <button type="button" id="tut-next" class="fs-btn fs-btn-primary">Next clip</button>
+      </div>
+
+      <div class="fs-tut-transcript">
+        <h3 class="fs-card-title">Transcript</h3>
+        <ol id="tut-transcript" class="fs-tut-cues"></ol>
+      </div>
+    </section>
+
+    <section aria-label="All clips">
+      <h3 class="fs-section-title">All clips</h3>
+      <div id="tut-playlist" class="fs-tut-playlist"></div>
+    </section>
+
+    <section class="fs-card" aria-label="How these were made">
+      <div class="fs-card-head">
+        <div class="fs-card-head-main">
+          <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">info</span>
+          <div>
+            <h2 class="fs-card-title">How these were made</h2>
+            <p class="fs-card-sub">Recorded from the live build with a scripted walkthrough, narrated, then captioned from the narration script. If a clip and the app ever disagree, the app is right: reload and try again. Nothing here needs an account, and no video is loaded from another site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/site-nav.js" defer></script>
+  <script src="../js/ux.js" defer></script>
+  <script src="../js/tutorials-data.js"></script>
+  <script src="../js/TutorialsPage.js"></script>
+</body></html>

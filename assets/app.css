@@ -211,3 +211,30 @@ html.dark .fs-toggle[aria-pressed="true"]{color:#06251c;}
 @media (prefers-reduced-motion: reduce){
   [data-fs-reveal]{opacity:1 !important;transform:none !important;transition:none !important;}
 }
+
+/* ---- storage consent bar ---- */
+.fs-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:110;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--fs-outline);background:var(--fs-surface);box-shadow:var(--fs-shadow);font-family:var(--fs-body);}
+.fs-consent-text{margin:0;flex:1 1 320px;font-size:13px;line-height:1.55;color:var(--fs-on-surface);}
+.fs-consent-actions{display:flex;flex-wrap:wrap;gap:8px;}
+
+/* ---- tutorials ---- */
+.fs-tut-stage{display:flex;flex-direction:column;gap:12px;}
+.fs-tut-stage video{width:100%;max-height:520px;border-radius:12px;border:1px solid var(--fs-outline);background:#0b1512;}
+.fs-tut-audio{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;border:1px dashed var(--fs-outline);background:var(--fs-surface-low);}
+.fs-tut-audio[hidden]{display:none;}
+.fs-tut-audio .material-symbols-outlined{font-size:28px;color:var(--fs-primary);}
+.fs-tut-audio p{margin:0;font-family:var(--fs-body);font-size:13px;color:var(--fs-on-surface-variant);}
+.fs-tut-audio audio{width:100%;}
+.fs-tut-transcript{display:flex;flex-direction:column;gap:8px;}
+.fs-tut-cues{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-family:var(--fs-body);font-size:13px;line-height:1.55;color:var(--fs-on-surface-variant);}
+.fs-tut-cue-time{font-family:var(--fs-mono);font-size:11px;color:var(--fs-primary);margin-right:6px;}
+.fs-tut-playlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.fs-tut-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--fs-outline);background:var(--fs-surface);text-align:left;cursor:pointer;font-family:var(--fs-body);}
+.fs-tut-item:hover{background:var(--fs-surface-low);}
+.fs-tut-item.is-active{border-color:var(--fs-primary);background:var(--fs-primary-soft);}
+.fs-tut-num{width:26px;height:26px;flex:0 0 auto;border-radius:9999px;background:var(--fs-primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+html.dark .fs-tut-num{color:#06251c;}
+.fs-tut-item-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;}
+.fs-tut-item-main strong{font-size:14px;color:var(--fs-on-surface);}
+.fs-tut-item-main span{font-size:12px;color:var(--fs-on-surface-variant);line-height:1.4;}
+.fs-tut-len{font-family:var(--fs-mono);font-size:12px;color:var(--fs-on-surface-variant);}

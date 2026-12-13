@@ -56,6 +56,14 @@ try {
   await sleep(200);
   check('tour can be skipped', (await q(`document.getElementById('fs-tour').hidden`)) === true);
   check('welcome is marked as seen', (await q(`JSON.parse(localStorage.getItem('fitstreak_welcomed_v1'))`)) === true);
+  check('storage consent bar appears on a first visit', (await q(`!!document.getElementById('fs-consent')`)) === true);
+  check('consent bar says what is stored', (await q(`document.getElementById('fs-consent').textContent.includes('local storage')`)) === true);
+  await b.click('[data-consent-ok]');
+  await sleep(200);
+  check('consent is remembered', (await q(`JSON.parse(localStorage.getItem('fitstreak_consent_v1')).choice`)) === 'accepted');
+  await b.reload();
+  await sleep(700);
+  check('consent bar does not come back', (await q(`!!document.getElementById('fs-consent')`)) === false);
 
   // ---- A first-time browser starts empty: nothing is pre-filled
   const empty = await metrics();
@@ -202,7 +210,8 @@ try {
   check('menu button exists', (await q(`!!document.getElementById('fs-menu-btn')`)) === true);
   await b.click('#fs-menu-btn');
   await sleep(150);
-  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 13, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu opens with every section', (await q(`document.getElementById('fs-menu-panel').hidden`)) === false && (await count('#fs-menu-panel .fs-menu-item')) === 14, await count('#fs-menu-panel .fs-menu-item'));
+  check('menu carries the tutorials', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Tutorials')`)) === true);
   check('menu carries the admin console', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Admin console')`)) === true);
   check('menu marks the current page', (await q(`!!document.querySelector('#fs-menu-panel .fs-menu-item.is-current')`)) === true);
   check('menu carries the data actions', (await q(`document.getElementById('fs-menu-panel').textContent.includes('Load demo data') && document.getElementById('fs-menu-panel').textContent.includes('Clear all my data')`)) === true);
@@ -388,7 +397,7 @@ try {
   for (const file of ['esports-directory/EsportsDirectory.html', 'global-discovery/TraditionalGlobalDiscovery.html',
     'sports-customization/SportsCustomizationDashboard.html', 'onboarding-tutorial/OnboardingTutorial.html',
     'legal-terms/TermsOfService.html', 'legal-privacy/PrivacyPolicy.html', 'legal-ip/IntellectualProperty.html',
-    'legal-disclaimers/Disclaimers.html', 'admin/AdminConsole.html']) {
+    'legal-disclaimers/Disclaimers.html', 'admin/AdminConsole.html', 'tutorials/Tutorials.html']) {
     for (const w of [1440, 390]) {
       await b.setViewport(w, w < 600 ? 800 : 900);
       await b.goto(base + file);
