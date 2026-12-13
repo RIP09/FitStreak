@@ -104,6 +104,33 @@
           </div>
         </footer>
       </section>
+
+      <section id="works-on" class="bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Where FitStreak works</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Checked in Chromium on a laptop at 320, 390, 768, 1024, 1280 and 1440 px wide, and built with fallbacks for the rest. No iPhone or Safari device test has been run yet, so the iOS lines below come from feature detection and the code, not from a phone.</p>
+        <dl class="flex flex-col gap-gutter-md">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Laptop or desktop, Chrome, Edge, Firefox, Safari</dt>
+            <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Logging, the weekly goal, history, the six download formats and printing. Scheduled reminders work where the browser supports push.</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">iPhone and iPad, Safari</dt>
+            <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Layout, logging and exports are built with Safari fallbacks. Scheduled reminders need FitStreak added to your Home Screen first. Vibration and the screen wake lock are partial on iOS, and the motion sensor asks for permission each visit. Steps and distance only work while the page is open.</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Android, Chrome</dt>
+            <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">The same code as desktop Chrome, using the phone layout below 768 px wide.</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Offline</dt>
+            <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">There is no offline mode yet. A page that is already open keeps working; opening a new one needs a connection.</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Screen readers and keyboards</dt>
+            <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every control has a label and a visible focus ring, and the layout follows the system's light or dark setting. Not yet tested with a screen reader.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
   </div>
 
