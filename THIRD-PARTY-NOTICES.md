@@ -54,3 +54,18 @@ and the README discloses them.
 Sport, game and tournament names in the activity, esports and sports catalogues (for example BGMI,
 Free Fire MAX, cricket, badminton) belong to their respective owners. They are used only to label
 an activity entry, and nothing here suggests any affiliation with or endorsement by those owners.
+
+## Tutorial narration audio
+
+- The five tutorial clips carry synthetic speech generated with Google Translate's
+  text-to-speech service through the `gTTS` Python library, at build time only.
+- The generated `.mp3` files are bundled in `assets/tutorials/` and shipped as part of this
+  repository. The web app does not call that service at runtime.
+- The narration text is FitStreak's own writing and is reproduced in `js/tutorials-data.js`.
+
+## Build-time tools, not distributed
+
+- **FFmpeg** encoded the tutorial videos and muxed the narration. It is a build tool; no FFmpeg
+  binary or library is shipped in this repository.
+- **Node.js** and **Python 3** run the tests and build scripts. Neither is shipped.
+- **Google Chrome** is used headless by the test suite and the recorder. It is not shipped.

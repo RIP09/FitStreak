@@ -107,6 +107,13 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
+Rebuild the tutorial clips from the current UI (needs `pip install gtts` and FFmpeg on PATH):
+
+```bash
+python3 tests/narrate.py          # narration, captions and the player manifest
+node tests/record-tutorials.mjs   # records each clip from the live DOM and muxes the narration
+```
+
 225 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an
 alert or a streak), phone edit/delete/custom-entry parity, the homepage, the section menu, and
@@ -161,15 +168,37 @@ customization screen.
 Not included: the pricing screen. It implies things this build does not do (published store
 builds, payments).
 
-## Tools and AI help
+## Tools, AI and services used
 
-- Design: Google Stitch export supplied by the author (the "Crisp Track" design system and logo).
-- Built with help from Instinct, an AI assistant (port, code review, tests).
-- Tailwind CSS 3.4 with the forms plugin, compiled to `assets/app.css`. The hand-written section
-  at the end of that file carries the homepage, menu, demo and esports styling.
-- Bricolage Grotesque, Manrope, Spline Sans Mono (SIL OFL) and Material Symbols (Apache 2.0),
-  embedded locally. No network requests at runtime.
-- Plain JavaScript. No framework, no bundler, no API keys, no external AI calls.
+The IAIB rules require every tool, AI system and library to be declared, so this is the complete
+list for this build. Nothing here is used at runtime except the compiled CSS, the embedded fonts,
+the bundled audio and the app's own JavaScript.
+
+| Tool or service | What it did here | Where it lives |
+| --- | --- | --- |
+| **Instinct (AI agent)** | Built this copy: ported the design to HTML/CSS, wrote all of the JavaScript, the 225-check test suite, the esports rule, the demo-data flow, the seven-language layer, the admin console, the tutorial clips and the preloader. Fixed the bugs found during testing. Every change was reviewed by the author before publishing. | Whole repository |
+| **Google Stitch** | Design source. The "Crisp Track" design system, the screens and the logo were exported by the author from Stitch and ported by hand. | `assets/logo.png`, layout and tokens in `assets/app.css` |
+| **Tailwind CSS 3.4** with the forms plugin | Utility CSS, compiled once at build time. No Tailwind script or CDN is loaded at runtime. | `assets/app.css` |
+| **Bricolage Grotesque, Manrope, Spline Sans Mono** (SIL OFL 1.1) | Typefaces, embedded as data URIs so nothing is fetched from the network. | `assets/fonts.css` |
+| **Material Symbols Outlined** (Apache 2.0) | Interface icons, embedded subset. | `assets/fonts.css` |
+| **Plain JavaScript (ES2017)** | The app itself. No framework, no bundler, no runtime dependency. | `js/*.js` |
+| **Node.js 22** | Runs the test suite and the local static server used while testing. | `tests/` |
+| **Google Chrome, headless, over the Chrome DevTools Protocol** | Drives the 225 automated checks, and recorded every tutorial clip frame by frame. | `tests/cdp.mjs`, `tests/record-tutorials.mjs` |
+| **Python 3** | Build scripts: narration, caption timing and the tutorial manifest. | `tests/narrate.py` |
+| **gTTS (Google Translate text-to-speech)** | Generated the spoken narration for the five tutorial clips at build time. The audio is bundled as `.mp3` files; the app makes no call to it at runtime. | `assets/tutorials/*.mp3` |
+| **FFmpeg** | Encoded the tutorial clips (H.264/AAC, faststart) and muxed the narration onto the recordings. | `assets/tutorials/*.mp4` |
+| **GitHub** | Public repository hosting for judges. | github.com/RIP09/FitStreak |
+| **Vercel (Hobby plan)** | Static hosting, deploys from the repository, clean URLs. No server functions, no environment variables. | fitstreak-pi.vercel.app |
+
+**AI, stated plainly.** The coach, the alerts and the plan are a deterministic rule engine written
+in JavaScript: they compute from the entries and never call a model. The only AI-generated material
+in the build is the tutorial narration, which is synthetic speech generated with Google's
+text-to-speech service through gTTS at build time, and the code itself, which was written with
+Instinct and reviewed by the author. No language-model API, key or endpoint is used anywhere at
+runtime.
+
+**Deliberately not used:** no analytics, no cookies, no trackers, no third-party scripts, no CDN
+requests, no server, no database, no accounts.
 
 ## Licence and permitted use
 
