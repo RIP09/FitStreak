@@ -229,3 +229,20 @@ Third-party components (Tailwind CSS, the three fonts, Material Symbols) stay un
 licences, with the full texts and attributions in `THIRD-PARTY-NOTICES.md` and
 `third-party/LICENSES/`. A public repository on GitHub can still be viewed and forked by other
 GitHub users, and the notice does not change that.
+
+## Scheduled reminders (one small function, nothing else on a server)
+
+FitStreak is browser-only for everything it records. The one exception is the reminder
+sender, which exists so a reminder can arrive when the app is closed.
+
+- `api/push-key.js` returns the VAPID public key so the browser can subscribe. The private
+  key lives only in the Vercel environment (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
+  `VAPID_SUBJECT`) and is never in this repo.
+- `api/push.js` sends one reminder with `web-push`. It is **stateless**: it sends to the
+  subscriptions handed to it and stores nothing, because this deployment has no database.
+  Until a store is added, nothing is kept server-side and no scheduled send can run.
+- The client side (`sw.js`, `js/push.js`) is off by default, asks only on a tap, and shows
+  unsupported, blocked, allowed and on states honestly. Where it cannot work, the in-page
+  alerts, local notifications and vibration keep working exactly as before.
+
+Activity data, entries, goals and history never leave the browser.

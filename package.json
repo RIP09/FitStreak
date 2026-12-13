@@ -1,0 +1,9 @@
+{
+  "name": "fitstreak",
+  "private": true,
+  "type": "module",
+  "description": "FitStreak web app. The only runtime dependency is web-push, used by the reminder function.",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
