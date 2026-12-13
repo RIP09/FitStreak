@@ -198,14 +198,15 @@ the bundled audio and the app's own JavaScript.
 | **Tailwind CSS 3.4** with the forms plugin | Utility CSS, compiled once at build time. No Tailwind script or CDN is loaded at runtime. | `assets/app.css` |
 | **Bricolage Grotesque, Manrope, Spline Sans Mono** (SIL OFL 1.1) | Typefaces, embedded as data URIs so nothing is fetched from the network. | `assets/fonts.css` |
 | **Material Symbols Outlined** (Apache 2.0) | Interface icons, embedded subset. | `assets/fonts.css` |
-| **Plain JavaScript (ES2017)** | The app itself. No framework, no bundler, no runtime dependency. | `js/*.js` |
+| **Plain JavaScript (ES2017)** | The browser app. No framework, bundler or third-party browser script. | `js/*.js` |
 | **Node.js 22** | Runs the test suite and the local static server used while testing. | `tests/` |
 | **Google Chrome, headless, over the Chrome DevTools Protocol** | Drives the 225 automated checks, and recorded every tutorial clip frame by frame. | `tests/cdp.mjs`, `tests/record-tutorials.mjs` |
 | **Python 3** | Build scripts: narration, caption timing and the tutorial manifest. | `tests/narrate.py` |
 | **gTTS (Google Translate text-to-speech)** | Generated the spoken narration for the five tutorial clips at build time. The audio is bundled as `.mp3` files; the app makes no call to it at runtime. | `assets/tutorials/*.mp3` |
 | **FFmpeg** | Encoded the tutorial clips (H.264/AAC, faststart) and muxed the narration onto the recordings. | `assets/tutorials/*.mp4` |
 | **GitHub** | Public repository hosting for judges. | github.com/RIP09/FitStreak |
-| **Vercel (Hobby plan)** | Static hosting, deploys from the repository, clean URLs. No server functions, no environment variables. | fitstreak-pi.vercel.app |
+| **Upstash Redis** and **web-push** | Keep opt-in registrations and send the reminder through the browser's push service. Server only. | `lib/push-store.js`, `lib/push-routes.js` |
+| **Vercel (Hobby plan)** | Static hosting, clean URLs, and server functions only for opt-in reminders. | fitstreak-pi.vercel.app |
 
 **AI, stated plainly.** The coach, the alerts and the plan are a deterministic rule engine written
 in JavaScript: they compute from the entries and never call a model. The only AI-generated material
@@ -232,22 +233,18 @@ licences, with the full texts and attributions in `THIRD-PARTY-NOTICES.md` and
 `third-party/LICENSES/`. A public repository on GitHub can still be viewed and forked by other
 GitHub users, and the notice does not change that.
 
-## Scheduled reminders (one small function, nothing else on a server)
+## Scheduled reminders
 
-FitStreak is browser-only for everything it records. The one exception is the reminder
-sender, which exists so a reminder can arrive when the app is closed.
+Activity data, entries, goals and history never leave the browser. Scheduled reminders are separate, off by default, and do not need an account. If you opt in, FitStreak schedules one reminder each day between **8 and 9 PM India Standard Time**. Actual receipt can be delayed or blocked by the browser, device or push provider. In-page alerts keep working without the server.
 
-- `api/push-key.js` returns the VAPID public key so the browser can subscribe. The private
-  key lives only in the Vercel environment (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
-  `VAPID_SUBJECT`) and is never in this repo.
-- `api/push.js` sends one reminder with `web-push`. It is **stateless**: it sends to the
-  subscriptions handed to it and stores nothing, because this deployment has no database.
-  Until a store is added, nothing is kept server-side and no scheduled send can run.
-- The client side (`sw.js`, `js/push.js`) is off by default, asks only on a tap, and shows
-  unsupported, blocked, allowed and on states honestly. Where it cannot work, the in-page
-  alerts, local notifications and vibration keep working exactly as before.
+**What is stored:** Upstash Redis stores your browser's push endpoint URL, its two Web Push encryption values (`p256dh` and `auth`), the fixed evening window, and a hash of the endpoint used to find the record. It also keeps a short-lived, project-wide run marker for the calendar date to prevent duplicate daily runs. It does not store names, accounts, activity entries, goals, minutes, history or sensor readings. Turning reminders off removes the server record when the app confirms removal. If storage is unavailable, the app says it could not confirm removal and lets you retry. Registrations reported expired or gone by the browser's push provider are deleted on a scheduled run.
 
-Activity data, entries, goals and history never leave the browser.
+### Deployment and checks
+
+- The production Vercel project needs `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `CRON_SECRET`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. No values belong in this repository. Preview does not enroll subscriptions in the production store.
+- `vercel.json` declares one [Vercel Schedule](https://vercel.com/docs/schedules/configuration) at 20:00 `Asia/Kolkata`. On Hobby, the scheduler has a [15-minute dispatch window](https://vercel.com/docs/schedules/limits). The handler skips runs outside 20:00–20:59 IST rather than sending them late. One nightly run sends one generic notification per active registration, with a cap of 120 registrations. No second notification or time picker is offered.
+- `GET /api/push-key` gives the browser the public VAPID key. `POST` and `DELETE` on `/api/push-subscription` are for browser opt-in and removal. The daily `GET /api/push` requires Vercel's bearer token and cannot send a custom message or use caller-supplied endpoints. When Redis cannot be reached, the write endpoints and scheduler fail without turning off local activity features.
+- Run `npm ci`, `node --test tests/push.mjs`, and `node tests/push-ui.mjs`. After production deployment, check a real test browser's opt-in and opt-out, and verify the first scheduled run in Vercel. An unauthenticated request to `/api/push` should receive 401 and cannot trigger delivery.
 
 ## Icons
 

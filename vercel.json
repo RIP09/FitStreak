@@ -1,4 +1,16 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/push.js": { "maxDuration": 60 }
+  },
+  "schedules": {
+    "fitstreak-evening-reminder": {
+      "schedule": "0 20 * * *",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/push",
+      "requestMethod": "GET"
+    }
+  }
 }

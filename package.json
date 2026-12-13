@@ -2,8 +2,9 @@
   "name": "fitstreak",
   "private": true,
   "type": "module",
-  "description": "FitStreak web app. The only runtime dependency is web-push, used by the reminder function.",
+  "description": "FitStreak web app. Server dependencies support opt-in scheduled reminders only.",
   "dependencies": {
+    "@upstash/redis": "1.41.1",
     "web-push": "^3.6.7"
   }
 }

@@ -7,7 +7,7 @@
        - Wake lock: keeps the screen on while a walk is being recorded.
        - Vibration: short haptic confirmation when a session is saved.
        - Notifications: a local notification when the weekly goal is reached
-         (only while the page is open; there is no server to push one later).
+         (only while the page is open; the evening reminder is separate).
        - Share sheet: used by the share card.
      Nothing is uploaded. Where a browser or device cannot do something, the
      row says so instead of pretending. */
@@ -276,7 +276,7 @@
       + '<label class="fs-sensor-check"><input type="checkbox" data-notify-toggle' + (read(NOTIFY, false) ? ' checked' : '') + '> ' + label('Notify on goal', 'Notify me when the weekly goal is reached') + '</label>'
       + '</div>'
       + '<p class="fs-sensor-notice" id="fs-sensor-perm-note" hidden></p>'
-      + '<p class="fs-sensor-note">' + label('Sensor note', 'Steps are estimated from the motion sensor, not read from a step counter. A notification can only appear while this page is open, because there is no server. On a laptop the motion and location rows will usually be unavailable, and the card says so.') + '</p>'
+      + '<p class="fs-sensor-note">' + label('Sensor note', 'Steps are estimated from the motion sensor, not read from a step counter. Goal notifications only run while this page is open. The optional evening reminder is separate. On a laptop the motion and location rows will usually be unavailable, and the card says so.') + '</p>'
       + '</div>';
 
     var readout = el.querySelector('#fs-walk-readout');

@@ -183,7 +183,7 @@
   function welcomeHTML() {
     const W = say().welcome || [
       'Every time you walk, play or stretch, add it with "Log activity".',
-      'Your data stays in this browser. No login, no server.',
+      'Activity entries stay in this browser. No account is needed.',
       'Esports is logged separately and never counted towards the physical goal.'
     ];
     return '<div class="fs-sheet">'
@@ -576,7 +576,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Storage notice');
     bar.innerHTML = '<p class="fs-consent-text">'
-      + (say().consent || '<strong>Your data stays in this browser.</strong> FitStreak keeps your entries in local storage so they survive a reload. No cookies, no trackers, no server.')
+      + (say().consent || '<strong>Your activity entries stay in this browser.</strong> FitStreak keeps them in local storage so they survive a reload. Scheduled reminders are optional and separate.')
       + '</p>'
       + '<div class="fs-consent-actions">'
       + '<button type="button" class="fs-btn fs-btn-primary" data-consent-ok>' + t('Got it') + '</button>'

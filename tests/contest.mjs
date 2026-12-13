@@ -453,7 +453,7 @@ try {
       check('esports note states the IOC status honestly', (await b.text('[data-note-copy="p9"]')).includes('mutually agreed to end their cooperation'));
     } else {
       check('FAQ explains why esports is not counted', (await b.text('[data-note-copy="p2"]')).includes('never add to your physical minutes'));
-      check('FAQ does not promise closed-app push', (await b.text('[data-note-copy="p13"]')).includes('never arrive as push alerts'));
+      check('FAQ distinguishes local alerts from evening push', (await b.text('[data-note-copy="p13"]')).includes('only while the page is open') && (await b.text('[data-note-copy="p14"]')).includes('8 and 9 PM India Standard Time'));
     }
     for (const code of locales) {
       await switchLanguage(code);

@@ -82,3 +82,9 @@ font and no network request is needed at runtime. Path data is unmodified.
 
 Material Symbols is still used by the pages that have not been converted yet; it is
 attributed below and will be removed from this file once the last page is converted.
+
+## Optional scheduled reminders (server only)
+
+- `@upstash/redis`, Copyright (c) 2021 Upstash, Inc., MIT License. Full text: `third-party/LICENSES/MIT-upstash-redis.txt`.
+- `web-push`, Mozilla Public License 2.0. Full text: `third-party/LICENSES/MPL-2.0-web-push.txt`.
+- These packages run in the server functions. They are not loaded into the browser.

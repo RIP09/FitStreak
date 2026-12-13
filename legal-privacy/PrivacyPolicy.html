@@ -58,8 +58,8 @@
         </header>
 
         <section class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">1. Zero-Server Architecture (100% On-Device)</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">FitStreak, created by <strong>Deepanshu Murmu</strong>, is built on a privacy-first, local-only architecture. In the web app, all activity logs, weekly targets, Exam-Week Mode preferences, hydration counts, and custom sports presets are stored exclusively on your device via browser localStorage.</p>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">1. Activity Data Stays On This Device</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">FitStreak, created by <strong>Deepanshu Murmu</strong>, stores activity data on your device. Optional scheduled reminders use the separate service described in section 7. In the web app, all activity logs, weekly targets, Exam-Week Mode preferences, hydration counts, and custom sports presets are stored exclusively on your device via browser localStorage.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
@@ -70,7 +70,7 @@
             <li><strong>Motion:</strong> while a walk is being recorded, the motion sensor is used to estimate a step count. Only the count is kept, inside the session you save.</li>
             <li><strong>Screen wake lock:</strong> the screen is kept awake only while a walk is being recorded, and released when it stops.</li>
             <li><strong>Vibration:</strong> a short vibration confirms a saved session. It carries no data.</li>
-            <li><strong>Notifications:</strong> if you switch them on, the app can show a local notification when your weekly goal is reached. It appears only while the page is open, because there is no server to deliver one later. You can switch it off again in the same card.</li>
+            <li><strong>Notifications:</strong> if you switch them on, the app can show a local notification when your weekly goal is reached. This local alert appears only while the page is open. It is separate from scheduled reminders. You can switch it off again in the same card.</li>
             <li><strong>Camera and microphone:</strong> not requested. No feature in the app needs them.</li>
           </ul>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every one of these is optional. If you refuse a permission, or your device does not have the sensor, the app keeps working and says plainly which reading is unavailable.</p>
@@ -83,12 +83,12 @@
 
         <section class="flex flex-col gap-gutter-xs">
           <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">4. Your Data Rights (Access, Portability &amp; Erasure)</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You have full control over your records: (a) <strong>Access &amp; Portability:</strong> Use the built-in Backup &amp; Export modal to copy your complete history in CSV or JSON format; (b) <strong>Erasure:</strong> Delete individual entries or clear your browser storage at any time to permanently erase all local data.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You have full control over your records: (a) <strong>Access &amp; Portability:</strong> Use the built-in Backup &amp; Export modal to download your complete history in CSV or JSON format; (b) <strong>Erasure:</strong> Delete individual entries or clear your browser storage at any time to erase local data. Use Turn off in Scheduled reminders before clearing browser storage to remove that separate server registration.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
           <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">5. Children&#39;s Privacy</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Because FitStreak operates entirely on-device without accounts or server collection, no personal data of children under 13 (or 16 where applicable) is collected or stored by Deepanshu Murmu.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">FitStreak does not create accounts or ask for your age. Activity data stays on your device. The optional scheduled-reminder service is described in section 7.</p>
         </section>
 
         <section class="flex flex-col gap-gutter-xs">
@@ -97,7 +97,8 @@
         </section>
         <section class="flex flex-col gap-gutter-xs">
           <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">7. Scheduled Reminders (the one function outside your browser)</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">If you switch on scheduled reminders, a small serverless function sends the reminder you asked for. It is the only part of FitStreak that runs outside your browser. It holds the push subscription your browser creates (an endpoint URL and its two keys) and nothing else: not your name, not your activity, not your minutes, not your history. Activity data never leaves the browser. Turning the switch off unsubscribes the browser. The sender is stateless in this build, so no subscription is stored server-side until a store is added, and the page says so.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Scheduled reminders are off by default. If you turn them on, Vercel runs the reminder sender and Upstash Redis stores your browser's push endpoint URL, its two Web Push encryption values (<code>p256dh</code> and <code>auth</code>), the fixed evening window, and a hash of the endpoint used to find the record. Upstash also keeps a short-lived, project-wide run marker for the calendar date to prevent duplicate daily runs. The sender uses your browser provider's push service to deliver one generic reminder, scheduled between 8 and 9 PM India Standard Time. The reminder contains no activity data, and the service does not store names, accounts, activity entries, goals, minutes, history or sensor readings.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose <strong>Turn off</strong> to delete your server registration. If the app cannot confirm deletion, it tells you to retry. The sender removes registrations that the browser's push provider reports as expired or gone. Disabling notifications in your browser stops display but does not by itself confirm that the FitStreak server record was removed.</p>
         </section>
       </article>
     </main>

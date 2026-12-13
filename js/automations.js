@@ -3,8 +3,8 @@
   /* A scheduler that runs inside the page. Each automation has a local time,
      runs at most once a day, records every run so it can be inspected, and
      fires an in-app alert plus a local notification and a vibration when the
-     browser allows them. There is no server: nothing can fire while the page
-     is closed, and the card says so. */
+     browser allows them. These local automations do not run when the page
+     is closed. The optional scheduled reminder is separate. */
   var RUNS = 'fitstreak_auto_runs_v1';
   var LAST = 'fitstreak_auto_last_v1';
   var ENTRIES = 'fitstreak_entries_v1';
@@ -123,7 +123,7 @@
     s.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
       + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">bolt</span>'
       + '<div><h2 class="fs-card-title">Automations, on a real clock</h2>'
-      + '<p class="fs-card-sub">These checks run inside this page at the times below and each one runs at most once a day. Every run is written to a list you can read. They fire while the page is open; a closed tab cannot wake itself, because there is no server behind this app.</p></div></div></div>'
+      + '<p class="fs-card-sub">These checks run inside this page at the times below and each one runs at most once a day. Every run is written to a list you can read. They fire only while this page is open. The optional evening reminder is separate.</p></div></div></div>'
       + '<ul class="fs-auto-list" id="fs-auto-list"></ul>'
       + '<p class="fs-auto-sub">Last runs</p><ul class="fs-auto-log" id="fs-auto-log"></ul>'
       + '<div class="fs-sensor-actions"><button type="button" class="fs-btn fs-btn-ghost" id="fs-auto-test">Test an alert now</button>'

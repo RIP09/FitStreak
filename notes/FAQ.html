@@ -77,7 +77,7 @@
 
       <section>
         <h2 data-note-copy="h7">Where does my data go?</h2>
-        <p data-note-copy="p7">Your entries stay in this browser’s local storage. FitStreak has no account, app server, cookies, trackers or cloud sync. Clearing browser storage removes your data; keep a backup if you want to save it.</p>
+        <p data-note-copy="p7">Your activity records stay in this browser. FitStreak has no accounts, trackers or cloud sync. If you opt into the evening reminder, only the push registration described below is sent. Back up your log before clearing browser storage.</p>
       </section>
 
       <section>
@@ -107,14 +107,14 @@
 
       <section>
         <h2 data-note-copy="h13">What if I don’t grant sensor or notification permission?</h2>
-        <p data-note-copy="p13">You can still log activities by hand. The walk card shows which sensors it cannot use. Notifications are optional, work only while the page is open and the browser can run it, and never arrive as push alerts after you close the app.</p>
+        <p data-note-copy="p13">You can still log activities by hand. The walk card shows which sensors are unavailable. Goal and automation alerts run locally and only while the page is open.</p>
       </section>
-    
+
       <section>
-        <h2>Do reminders arrive when the app is closed?</h2>
-        <p>Only if you switch on scheduled reminders, and only once the sender is running. That one small function sends the notification you asked for; it holds the push subscription and nothing else, and your activity data stays in the browser. Where push is unavailable or blocked, the in-page alerts and the local notifications keep working while the page is open.</p>
+        <h2 data-note-copy="h14">How does the evening reminder work when the app is closed?</h2>
+        <p data-note-copy="p14">Turn on the evening reminder in Scheduled reminders to schedule one generic push notification per day between 8 and 9 PM India Standard Time. The server stores only your browser's push address, two keys that encrypt the message, a hash of the address to find the record, and the fixed evening window. A temporary marker prevents duplicate sends on the same day. Activities, goals and history never leave your browser. Choose Turn off to remove the registration.</p>
       </section>
-</article>
+    </article>
     <div class="fs-note-foot">
       <a data-note-copy="cross" class="fs-btn fs-btn-primary" href="EsportsNote.html">Read the esports note</a>
     </div>
