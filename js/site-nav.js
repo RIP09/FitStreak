@@ -20,7 +20,8 @@
     { label: 'Customize activities', icon: 'adjustments-horizontal', href: href('sports-customization/SportsCustomizationDashboard.html') },
     { label: 'Notes & FAQ', icon: 'document-text', href: href('notes/EsportsNote.html') },
     { label: 'Tutorials', icon: 'play-circle', href: href('tutorials/Tutorials.html') },
-    { label: 'Guide & legal', icon: 'book-open', href: href('onboarding-tutorial/OnboardingTutorial.html') }
+    { label: 'Guide & legal', icon: 'book-open', href: href('onboarding-tutorial/OnboardingTutorial.html') },
+    { label: 'Contact the owner', icon: 'chat-bubble-left-right', href: href('contact-owner/ContactOwner.html') }
   ];
   var dataActions = [
     { label: 'Load demo data', icon: 'beaker', href: href(DASH) + '?demo=1', action: true },

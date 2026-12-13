@@ -1,10 +1,12 @@
 # FitStreak — IAIB 2026 contest copy
 
 Browser-based activity tracker for students. No login and no account: activity entries are saved
-in the browser and stay there. The one exception is the optional daily reminder, off by default: if
-you turn it on, a small server function keeps only your browser's push subscription, the evening
-delivery window and a short-lived date marker that prevents a second send, never activity data.
-Turning the reminder off deletes that registration.
+in the browser and stay there. Two things reach a server, and each says so in its own section. The
+optional daily reminder is off by default: if you turn it on, a small server function keeps only
+your browser's push subscription, the evening delivery window and a short-lived date marker that
+prevents a second send, never activity data, and turning the reminder off deletes that registration.
+The Contact the owner chat only does anything once you write a message: it keeps your thread, the
+messages and the times you sent them so the owner can answer, and deleting the thread removes them.
 
 This repository is the **contest copy** of the FitStreak prototype, submitted for the Ignite AI
 Buildathon (IAIB) 2026 screening round, Health and Fitness problem statement.
@@ -94,8 +96,8 @@ dismissible with one button, so it informs without trapping anyone).
 narration, on-screen captions (a WebVTT track per clip plus a timestamped transcript) and a
 playlist, all served from this repository. Every clip is recorded from this build. A storage notice
 appears once on every page, says exactly what is stored (entries in this browser's local storage,
-no cookies, no trackers) and remembers the answer. The optional reminder is the one server-side
-piece in the app, and it is described in its own section below.
+no cookies, no trackers) and remembers the answer. The optional reminder and the Contact the owner
+chat are the two server-side pieces in the app, and each is described in its own section below.
 
 ## Preloader and motion
 
@@ -124,6 +126,7 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 
 ```bash
 node tests/contest.mjs
+node tests/chat.mjs        # owner-chat API, against a stand-in Redis
 ```
 
 Rebuild the tutorial clips from the current UI (needs Python with `gtts`, Chrome, Node.js 22+, and FFmpeg/FFprobe on PATH):
@@ -184,8 +187,8 @@ admin actions, and a scope page stating what an admin can and cannot do without 
 ## What is in this copy, and what is not
 
 Included: the homepage, the laptop dashboard, the phone layout, the tutorial, the four legal
-pages, the esports directory, the traditional/global activity picker and the activity
-customization screen.
+pages, the esports directory, the traditional/global activity picker, the activity customization
+screen and the Contact the owner chat (with its separate owner app, `owner/OwnerChat.html`).
 
 Not included: the pricing screen. It implies things this build does not do (published store
 builds, payments).
@@ -209,8 +212,8 @@ the bundled audio and the app's own JavaScript.
 | **gTTS (Google Translate text-to-speech)** | Generated the spoken narration for the five tutorial clips at build time. The audio is bundled as `.mp3` files; the app makes no call to it at runtime. | `assets/tutorials/*.mp3` |
 | **FFmpeg** | Encoded the tutorial clips (H.264/AAC, faststart) and muxed the narration onto the recordings. | `assets/tutorials/*.mp4` |
 | **GitHub** | Public repository hosting for judges. | github.com/RIP09/FitStreak |
-| **Upstash Redis** and **web-push** | Keep opt-in registrations and send the reminder through the browser's push service. Server only. | `lib/push-store.js`, `lib/push-routes.js` |
-| **Vercel (Hobby plan)** | Static hosting, clean URLs, and server functions only for opt-in reminders. | fitstreak-pi.vercel.app |
+| **Upstash Redis** and **web-push** | Keep opt-in reminder registrations, keep owner-chat threads and messages, and send reminders and chat notifications through the browser's push service. Server only. | `lib/push-store.js`, `lib/push-routes.js`, `lib/chat-store.js`, `lib/chat-routes.js` |
+| **Vercel (Hobby plan)** | Static hosting, clean URLs, and server functions only for the opt-in reminder and the owner chat. | fitstreak-pi.vercel.app |
 
 **AI, stated plainly.** The coach, the alerts and the plan are a deterministic rule engine written
 in JavaScript: they compute from the entries and never call a model. The only AI-generated material
@@ -220,8 +223,8 @@ Instinct and reviewed by the author. No language-model API, key or endpoint is u
 runtime.
 
 **Deliberately not used:** no analytics, no cookies, no trackers, no third-party scripts, no CDN
-requests. The one server-side piece is the optional daily reminder, described under
-[Scheduled reminders](#scheduled-reminders); nothing else in the app talks to a server.
+requests. Two features talk to a server and nothing else does: the optional daily reminder under
+[Scheduled reminders](#scheduled-reminders) and the [Contact the owner chat](#contact-the-owner-chat).
 
 ## Licence and permitted use
 
@@ -247,9 +250,33 @@ Activity data, entries, goals and history never leave the browser. Scheduled rem
 ### Deployment and checks
 
 - The production Vercel project needs `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `CRON_SECRET`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. No values belong in this repository. Preview does not enroll subscriptions in the production store.
+- The owner chat uses the same two Upstash variables and needs no new one. `CRON_SECRET` also authorises a passphrase reset for the owner app; that path is not linked from anywhere in the site.
 - `vercel.json` declares one [Vercel Schedule](https://vercel.com/docs/schedules/configuration) at 20:00 `Asia/Kolkata`. On Hobby, the scheduler has a [15-minute dispatch window](https://vercel.com/docs/schedules/limits). The handler skips runs outside 20:00–20:59 IST rather than sending them late. One nightly run sends one generic notification per active registration, with a cap of 120 registrations. No second notification or time picker is offered.
 - `GET /api/push-key` gives the browser the public VAPID key. `POST` and `DELETE` on `/api/push-subscription` are for browser opt-in and removal. The daily `GET /api/push` requires Vercel's bearer token and cannot send a custom message or use caller-supplied endpoints. When Redis cannot be reached, the write endpoints and scheduler fail without turning off local activity features.
 - Run `npm ci`, `node --test tests/push.mjs`, and `node tests/push-ui.mjs`. After production deployment, check a real test browser's opt-in and opt-out, and verify the first scheduled run in Vercel. An unauthenticated request to `/api/push` should receive 401 and cannot trigger delivery.
+
+## Contact the owner chat
+
+`contact-owner/ContactOwner.html` is a live chat thread with the owner. There is no login: the first
+message creates a thread id and a secret in this browser's local storage, and only that browser can
+read the thread again. The page asks the server for new messages every five seconds while it is
+open, which is the cheapest free option; there is no paid realtime service.
+
+**What is stored:** Upstash Redis keeps the thread id, a hash of the browser's secret, each
+message's text and time, a short preview of the last message, unread counters, and, only if reply
+notifications are turned on, the browser's push endpoint and its two Web Push encryption values. It
+stores no name, email, account, activity entry, goal, minute or sensor reading. A thread keeps its
+last 300 messages and older ones drop off. **Delete this thread** removes the thread, its messages
+and its notification registration. Clearing site data removes the browser's key, and the old thread
+is then no longer reachable from that browser.
+
+**Owner side:** `owner/OwnerChat.html` is a separate app that lists every thread with unread counts
+and answers in one click. It is not linked from the app, it is marked `noindex`, and it asks for no
+account: a passphrase the owner sets once, stored as a salted scrypt hash, with a session token
+after that. A one-time claim link sets the passphrase and expires 24 hours after the build that
+issued it. Limits keep the free tier sane: 1000 characters per message, 10 messages a minute per
+thread, 400 threads at a time, and 300 messages kept per thread. Messages are plain text and are
+rendered as text, never as markup.
 
 ## Exporting the log
 

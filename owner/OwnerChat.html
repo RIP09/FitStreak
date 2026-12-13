@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>FitStreak owner chat</title>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/chat.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body class="fs-owner">
+
+  <div class="fs-owner-gate" id="owner-gate">
+    <form class="fs-owner-card" id="owner-form-gate">
+      <h1 id="owner-gate-title">Owner chat</h1>
+      <p id="owner-gate-copy">Checking this browser…</p>
+
+      <div id="owner-gate-setup" hidden>
+        <label for="owner-pass">Choose a passphrase</label>
+        <input id="owner-pass" type="password" autocomplete="new-password" minlength="10" maxlength="200" placeholder="At least 10 characters">
+        <label for="owner-pass2">Repeat it</label>
+        <input id="owner-pass2" type="password" autocomplete="new-password" minlength="10" maxlength="200" placeholder="Same passphrase again">
+        <p class="fs-owner-note">This is the only key to every thread. It is stored as a salted hash on the chat server, so nobody can read it back, including you. Keep it somewhere safe.</p>
+        <button type="submit" class="fs-btn fs-btn-primary" id="owner-setup-btn">Set passphrase and open</button>
+      </div>
+
+      <div id="owner-gate-login" hidden>
+        <label for="owner-login">Passphrase</label>
+        <input id="owner-login" type="password" autocomplete="current-password" maxlength="200" placeholder="Your passphrase">
+        <button type="submit" class="fs-btn fs-btn-primary" id="owner-login-btn">Open threads</button>
+      </div>
+
+      <p class="fs-owner-status" id="owner-status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="fs-owner-shell" id="owner-shell" hidden>
+    <aside class="fs-owner-side" aria-label="Threads">
+      <div class="fs-owner-side-head">
+        <h1>Owner chat</h1>
+        <p id="owner-count">No threads yet</p>
+      </div>
+      <ul class="fs-owner-list" id="owner-threads"></ul>
+      <div class="fs-owner-side-foot">
+        <button type="button" class="fs-btn fs-btn-ghost" id="owner-notify">Notify me about new messages</button>
+        <button type="button" class="fs-btn fs-btn-ghost" id="owner-logout">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="fs-owner-main" aria-label="Conversation">
+      <header class="fs-owner-head">
+        <button type="button" class="fs-owner-back" id="owner-back" aria-label="Back to threads">&#8592;</button>
+        <div>
+          <h2 id="owner-thread-title">Select a thread</h2>
+          <p id="owner-thread-sub">Every thread opened in FitStreak shows up here.</p>
+        </div>
+      </header>
+
+      <ol class="fs-owner-log" id="owner-log" aria-live="polite" aria-label="Messages">
+        <li class="fs-owner-empty">Pick a thread on the left. New user messages appear there with a badge, and the list refreshes every few seconds.</li>
+      </ol>
+
+      <form class="fs-owner-form" id="owner-form">
+        <label class="sr-only" for="owner-input">Reply</label>
+        <textarea id="owner-input" rows="2" maxlength="1000" placeholder="Reply in this thread" disabled></textarea>
+        <button type="submit" class="fs-btn fs-btn-primary" id="owner-send" disabled>Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="../js/owner-chat.js" defer></script>
+</body></html>
