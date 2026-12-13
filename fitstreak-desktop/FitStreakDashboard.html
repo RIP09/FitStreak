@@ -61,7 +61,7 @@
           </button>
 
           <!-- Backup / Export Button -->
-          <button id="open-backup-btn" type="button" aria-label="Backup &amp; Export CSV/JSON" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+          <button id="open-backup-btn" type="button" aria-label="Backup and export the log" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_download</span>
           </button>
 
@@ -529,11 +529,11 @@
 
   <!-- CSV / JSON Export & Backup Modal -->
   <div id="backup-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
-    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-lg w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+    <div class="fs-modal-panel bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-lg w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
       <header class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 id="backup-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Export &amp; Backup</h2>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy your browser history as CSV or JSON, or restore from JSON.</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Download your log in any format, print it, or restore from JSON.</p>
         </div>
         <button id="close-backup-btn" type="button" aria-label="Close backup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>

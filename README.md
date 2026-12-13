@@ -246,6 +246,27 @@ Activity data, entries, goals and history never leave the browser. Scheduled rem
 - `GET /api/push-key` gives the browser the public VAPID key. `POST` and `DELETE` on `/api/push-subscription` are for browser opt-in and removal. The daily `GET /api/push` requires Vercel's bearer token and cannot send a custom message or use caller-supplied endpoints. When Redis cannot be reached, the write endpoints and scheduler fail without turning off local activity features.
 - Run `npm ci`, `node --test tests/push.mjs`, and `node tests/push-ui.mjs`. After production deployment, check a real test browser's opt-in and opt-out, and verify the first scheduled run in Vercel. An unauthenticated request to `/api/push` should receive 401 and cannot trigger delivery.
 
+## Exporting the log
+
+**Backup & export** in the menu, or `?backup=1`, opens one row of downloads. Each button saves a
+file with a dated name, and one line under the row says what each file is for. Nothing is asked
+first, and nothing is uploaded.
+
+| Button | File | What it is for |
+| --- | --- | --- |
+| Download JSON | `fitstreak-backup-YYYY-MM-DD.json` | The full backup. Restore reads this file and puts the log back exactly as it was. |
+| Download CSV | `fitstreak-sessions-YYYY-MM-DD.csv` | The rows for a spreadsheet. Not used for restoring. |
+| Download Markdown | `fitstreak-sessions-YYYY-MM-DD.md` | A summary, minutes by activity and a table, readable anywhere Markdown is. |
+| Download text | `fitstreak-sessions-YYYY-MM-DD.txt` | The same log as plain text, grouped by day. |
+| Download HTML report | `fitstreak-report-YYYY-MM-DD.html` | One self-contained page: summary cards, the weekly bar, minutes by activity and every session. No script, no external file, opens offline. |
+| Add to calendar (.ics) | `fitstreak-sessions-YYYY-MM-DD.ics` | One all-day event per session for Google Calendar, Apple Calendar or Outlook. All-day because the log records a date, not a start time. |
+| Print or save as PDF | the browser's print dialog | Prints the same report. "Save as PDF" in that dialog is the PDF export; the app bundles no PDF library. |
+
+Every format leaves esports minutes out of the physical totals, the same as the dashboard, and says
+so. The files are built from the log in this browser. There is no XLSX export: CSV already opens in
+Excel and Google Sheets, and a spreadsheet library would add a large download for a format that was
+not asked for.
+
 ## Icons
 
 Heroicons 2.1.5 (MIT, Tailwind Labs), 24px outline, embedded inline in `js/icons.js` so nothing is fetched at runtime. The shared header and menu use Heroicons now; the remaining pages are being converted one at a time.
