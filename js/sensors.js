@@ -306,3 +306,156 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Esports session card. A gaming session is not physical activity, so this
+   card never touches the fitness numbers: it times the session, keeps the
+   screen awake while it runs, watches how long the person has been sitting,
+   and nudges a break. A break is only a nudge: nothing is logged as movement
+   unless the person logs it themselves. */
+(function () {
+  'use strict';
+  var ENTRIES = 'fitstreak_entries_v1';
+  var BREAK_MIN = 'fitstreak_break_min_v1';
+  var DEFAULT_BREAK = 45;
+
+  function read(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function iso(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p || 24); } catch (e) {} }
+
+  var session = null;
+
+  function breakMinutes() {
+    var v = Number(read(BREAK_MIN, DEFAULT_BREAK));
+    return v >= 5 && v <= 180 ? v : DEFAULT_BREAK;
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  function paint() {
+    var out = el('fs-esp-readout');
+    if (!out) return;
+    if (!session) { out.textContent = 'No session running.'; return; }
+    var secs = Math.round((Date.now() - session.startedAt) / 1000);
+    var sitting = Math.round((Date.now() - session.lastBreak) / 60000);
+    out.textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0')
+      + ' played · sitting ' + sitting + ' min · ' + session.breaks + ' break' + (session.breaks === 1 ? '' : 's')
+      + (session.wakeLock ? ' · screen kept awake' : '');
+  }
+
+  function remind() {
+    var box = el('fs-esp-break');
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = 'You have been sitting for about ' + breakMinutes()
+      + ' minutes. Stand up and stretch for two minutes. This is a nudge only: no activity is added to your log unless you log it yourself.';
+    buzz([40, 60, 40]);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification('Time to stand up', { body: 'About ' + breakMinutes() + ' minutes sitting. A short stretch now, then back to the game.', tag: 'fitstreak-break' });
+      } catch (e) {}
+    }
+  }
+
+  function tick() {
+    if (!session) return;
+    var sinceBreak = Date.now() - session.lastBreak;
+    if (sinceBreak >= breakMinutes() * 60000 && !session.reminded) {
+      session.reminded = true;
+      session.lastBreak = Date.now();
+      session.breaks += 1;
+      remind();
+    }
+    paint();
+  }
+
+  function start() {
+    if (session) return session;
+    session = { startedAt: Date.now(), lastBreak: Date.now(), breaks: 0, reminded: false, wakeLock: null };
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').then(function (lock) { session.wakeLock = lock; paint(); }).catch(function () {});
+    }
+    session.timer = setInterval(tick, 1000);
+    buzz(18);
+    paint();
+    var btn = el('fs-esp-start'), stop = el('fs-esp-stop');
+    if (btn) btn.hidden = true;
+    if (stop) stop.hidden = false;
+    return session;
+  }
+
+  function stop() {
+    if (!session) return null;
+    var s = session;
+    session = null;
+    clearInterval(s.timer);
+    if (s.wakeLock && s.wakeLock.release) { try { s.wakeLock.release(); } catch (e) {} }
+    var minutes = Math.max(1, Math.round((Date.now() - s.startedAt) / 60000));
+    var entries = read(ENTRIES, []);
+    if (!Array.isArray(entries)) entries = [];
+    entries.unshift({
+      id: 'e_esp_' + Date.now(),
+      date: iso(new Date()),
+      activity: 'Esports',
+      detail: 'Gaming session timed on this device - ' + minutes + ' min, ' + s.breaks + ' break' + (s.breaks === 1 ? '' : 's'),
+      minutes: minutes,
+      energy: 3
+    });
+    write(ENTRIES, entries);
+    buzz(60);
+    var btn = el('fs-esp-start'), st = el('fs-esp-stop'), box = el('fs-esp-break');
+    if (btn) btn.hidden = false;
+    if (st) st.hidden = true;
+    if (box) box.hidden = true;
+    var out = el('fs-esp-readout');
+    if (out) out.textContent = 'Saved an esports session of ' + minutes + ' min. Tracked, not counted: your physical minutes did not change.';
+    return { minutes: minutes, breaks: s.breaks };
+  }
+
+  function card() {
+    var c = document.createElement('section');
+    c.id = 'fs-esp-session';
+    c.className = 'fs-card';
+    c.innerHTML = '<div class="fs-card-head"><div class="fs-card-head-main">'
+      + '<span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>'
+      + '<div><h2 class="fs-card-title">Gaming session timer</h2>'
+      + '<p class="fs-card-sub">Times the session, keeps the screen awake while it runs, and nudges a stretch break after a long stretch of sitting. It reads the clock and the screen wake lock only. An esports session stays tracked and never counted, so nothing here adds physical minutes.</p></div></div></div>'
+      + '<p class="fs-sensor-readout" id="fs-esp-readout">No session running.</p>'
+      + '<div class="fs-sensor-actions">'
+      + '<button type="button" class="fs-btn fs-btn-primary" id="fs-esp-start">Start session</button>'
+      + '<button type="button" class="fs-btn fs-btn-ghost" id="fs-esp-stop" hidden>Stop and save</button>'
+      + '<label class="fs-sensor-check">Break reminder after <input type="number" min="5" max="180" step="5" value="' + breakMinutes() + '" id="fs-esp-break-min" style="width:64px"> min</label>'
+      + '</div>'
+      + '<p class="fs-esp-break" id="fs-esp-break" hidden></p>'
+      + '<p class="fs-sensor-note">Sitting time is counted from the clock, not measured by a sensor. A break reminder never logs activity: if you want the stretch to count, log it yourself.</p>';
+    return c;
+  }
+
+  function place() {
+    if (el('fs-esp-session')) return;
+    var host = el('esports-panel');
+    var node = card();
+    if (host && host.parentNode) host.parentNode.insertBefore(node, host.nextSibling);
+    else {
+      var main = document.querySelector('main');
+      if (main) main.appendChild(node);
+    }
+    el('fs-esp-start').addEventListener('click', function () { start(); });
+    el('fs-esp-stop').addEventListener('click', function () { stop(); });
+    el('fs-esp-break-min').addEventListener('change', function (e) {
+      var v = Number(e.target.value);
+      if (v >= 5 && v <= 180) write(BREAK_MIN, v);
+    });
+  }
+
+  window.FS_ESPORTS = { start: start, stop: stop, tick: tick, session: function () { return session; } };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
+  else place();
+})();

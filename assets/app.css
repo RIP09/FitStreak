@@ -379,3 +379,5 @@ body.fs-has-topbar main{padding-top:56px !important;}
 body.fs-has-topbar header{padding-right:104px !important;}
 /* the consent bar must not sit on top of the phone layout's bottom dock */
 body.fs-has-dock .fs-consent{bottom:88px;}
+
+.fs-esp-break{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(200,120,20,.12);border:1px solid rgba(200,120,20,.35);font-size:13px;line-height:1.5;color:var(--fs-on-surface);}
