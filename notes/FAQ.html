@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     .fs-note-brand-title { font-family: var(--fs-headline); font-size: 22px; font-weight: 700; line-height: 1.1; }
     @media (max-width: 600px) {
       body.fs-has-consent:has(#fs-consent) .fs-a11y-btn { bottom: var(--fs-note-consent-clearance, 96px); }
@@ -28,7 +24,7 @@
     </a>
     <div class="fs-home-header-actions">
       <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle light or dark mode" data-note-label="theme">
-        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        <span id="theme-icon"  aria-hidden="true"></span>
       </button>
       <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary" data-note-copy="open">Open the app</a>
     </div>
@@ -135,7 +131,7 @@
       function apply(mode) {
         var dark = mode === 'dark';
         document.documentElement.classList.toggle('dark', dark);
-        if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+        if (icon && window.FS_THEME_ICON) window.FS_THEME_ICON(icon, dark);
       }
       apply(read());
       if (btn) btn.addEventListener('click', function () {

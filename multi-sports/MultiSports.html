@@ -6,7 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle; }
     [hidden]{display:none !important;}
   </style>
 </head>
@@ -21,7 +20,7 @@
     </a>
     <div class="fs-home-header-actions">
       <button id="theme-toggle-btn" type="button" class="fs-menu-btn" aria-label="Toggle dark mode">
-        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        <span id="theme-icon"  aria-hidden="true"></span>
       </button>
       <a href="../fitstreak-desktop/FitStreakDashboard.html" class="fs-btn fs-btn-primary">Open the app</a>
     </div>
@@ -29,7 +28,7 @@
 
   <main class="fs-home-main">
     <section class="fs-hero">
-      <span class="fs-eyebrow"><span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">sports_soccer</span>Multi-sport week</span>
+      <span class="fs-eyebrow"><span  style="font-size:14px" aria-hidden="true" data-fs-icon="trophy"></span>Multi-sport week</span>
       <h2>One week, every sport you actually play</h2>
       <p>FitStreak counts a sport by the minutes you give it. Walking, running, cycling, team and racket sports, yoga, gym and dance all add to the same weekly goal, because they are all physical movement. Esports sits in the same list as a real sport with its own log: its minutes are recorded, and they are never added to the physical total, the streak or the goal. That is the honest split the note explains.</p>
       <div class="fs-ms-summary" id="ms-summary"></div>
@@ -42,7 +41,7 @@
 
     <section class="fs-card">
       <div class="fs-card-head"><div class="fs-card-head-main">
-        <span class="material-symbols-outlined fs-card-icon" aria-hidden="true">sports_esports</span>
+        <span class="fs-card-icon" aria-hidden="true" data-fs-icon="computer-desktop"></span>
         <div>
           <h2 class="fs-card-title">Esports — tracked, never counted</h2>
           <p class="fs-card-sub">Esports is a sport, and it is part of multi-sports. It is also not physical movement, so this app keeps its minutes in their own log instead of mixing them into the fitness score. Log a session and the physical numbers do not move.</p>
@@ -54,10 +53,10 @@
   </main>
 
   <script src="../js/i18n-data.js"></script>
+  <script src="../js/icons.js" defer></script>
   <script src="../js/a11y.js" defer></script>
   <script src="../js/page-i18n.js" defer></script>
   <script src="../js/ux.js" defer></script>
-  <script src="../js/icons.js" defer></script>
   <script src="../js/site-nav.js" defer></script>
   <script src="../js/MultiSports.js" defer></script>
 </body>

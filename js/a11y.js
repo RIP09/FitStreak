@@ -108,7 +108,7 @@
     btn.className = 'fs-a11y-btn';
     btn.setAttribute('aria-label', 'Accessibility options');
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span><span class="fs-a11y-count" hidden></span>';
+    btn.innerHTML = window.FS_ICON('user') + '<span class="fs-a11y-count" hidden></span>';
     btn.addEventListener('click', openPanel);
     document.body.appendChild(btn);
   }

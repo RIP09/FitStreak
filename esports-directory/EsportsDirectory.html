@@ -6,10 +6,6 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -41,7 +37,7 @@
 
         <div class="flex items-center gap-gutter-sm">
           <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface cursor-pointer">
-            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span id="theme-icon" class="text-title-md" aria-hidden="true"></span>
           </button>
           <span id="fav-count-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md tabular-nums">0 pinned</span>
         </div>
@@ -53,7 +49,7 @@
       <section class="bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
           <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+            <span class="text-headline-md" aria-hidden="true" data-fs-icon="eye"></span>
           </div>
           <div>
             <div class="flex items-center gap-gutter-sm">
@@ -81,7 +77,7 @@
           </div>
           <label class="relative flex items-center w-full sm:w-72">
             <span class="sr-only">Search esports titles</span>
-            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <span class="text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true" data-fs-icon="magnifying-glass"></span>
             <input id="esports-search" type="search" placeholder="Search BGMI, Valorant, CS2..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container pl-9 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
           </label>
         </div>
@@ -109,7 +105,7 @@
   <div class="fixed bottom-4 inset-x-0 z-40 pointer-events-none flex justify-center px-gutter-md">
     <div class="pointer-events-auto bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/80 dark:border-dark-outline-variant rounded-full shadow-lg px-gutter-md py-gutter-xs flex items-center gap-gutter-md">
       <div class="flex items-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">water_drop</span>
+        <span class="text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true" data-fs-icon="beaker"></span>
         <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Hydration</span>
         <span id="hydration-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">0 / 8</span>
       </div>

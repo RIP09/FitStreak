@@ -335,7 +335,7 @@ html.dark .fs-tut-num{color:#06251c;}
 .fs-ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px;}
 .fs-ms-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--fs-outline-variant,#d8e2dc);background:var(--fs-surface,#fff);}
 .fs-ms-card.is-esports{border-style:dashed;}
-.fs-ms-icon{font-size:26px;color:var(--fs-primary,#1c7a5a);}
+.fs-ms-icon{width:26px;height:26px;color:var(--fs-primary,#1c7a5a);}
 .fs-ms-card h4{margin:0;font-family:var(--fs-headline);font-size:16px;color:var(--fs-on-surface);}
 .fs-ms-note{margin:0;font-size:12.5px;line-height:1.45;color:var(--fs-on-surface-variant);}
 .fs-ms-figure{margin:4px 0 0;font-size:14px;color:var(--fs-on-surface);}
@@ -378,7 +378,7 @@ html,body{overflow-x:hidden;}
 body.fs-has-topbar main{padding-top:56px !important;}
 /* the fixed fallback controls sit over the header's right edge, so the brand
    keeps clear of them instead of running underneath */
-body.fs-has-topbar header{padding-right:104px !important;}
+body.fs-has-topbar header{padding-right:160px !important;}
 /* the consent bar must not sit on top of the phone layout's bottom dock */
 body.fs-has-dock .fs-consent{bottom:88px;}
 
@@ -458,11 +458,6 @@ body:has(.fs-note-main) .fs-a11y-panel{position:static;margin:0 auto 24px;left:a
 .fs-export-block{margin:10px 0 0;display:flex;flex-direction:column;gap:8px;}
 .fs-export-actions{display:flex;flex-wrap:wrap;gap:8px;}
 .fs-export-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--fs-on-surface-variant);}
-.fs-export-actions .fs-btn{flex:1 1 150px;min-width:0;}
-/* The export dialog now holds seven downloads plus the preview and the restore
-   box, so the panel scrolls instead of running off a phone screen. */
-.fs-modal-panel{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;}
-@supports (max-height:100dvh){.fs-modal-panel{max-height:calc(100dvh - 24px);}}
 
 .fs-sensor-notice{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(200,120,20,.12);border:1px solid rgba(200,120,20,.35);font-size:12.5px;line-height:1.55;color:var(--fs-on-surface);}
 

@@ -4,7 +4,7 @@
       function safeWrite(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
       const themeBtn = document.getElementById('theme-toggle-btn');
       const themeIcon = document.getElementById('theme-icon');
-      function applyTheme(m) { const d = m === 'dark'; document.documentElement.classList.toggle('dark', d); themeIcon.textContent = d ? 'light_mode' : 'dark_mode'; }
+      function applyTheme(m) { const d = m === 'dark'; document.documentElement.classList.toggle('dark', d); if (window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, d); }
       applyTheme(safeRead(THEME_KEY, 'light'));
       themeBtn.addEventListener('click', () => { const n = document.documentElement.classList.contains('dark') ? 'light' : 'dark'; safeWrite(THEME_KEY, n); applyTheme(n); });
 

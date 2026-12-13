@@ -58,7 +58,7 @@
     var share = cat.esports || !physicalTotal ? 0 : Math.round((mins / physicalTotal) * 100);
     var href = '../fitstreak-desktop/FitStreakDashboard.html?log=' + encodeURIComponent(cat.name);
     return '<article class="fs-ms-card' + (cat.esports ? ' is-esports' : '') + '">'
-      + '<span class="material-symbols-outlined fs-ms-icon" aria-hidden="true">' + cat.icon + '</span>'
+      + window.FS_ICON(window.FS_ICON_NAME(cat.icon), 'fs-ms-icon')
       + '<h4>' + t(cat.name) + '</h4>'
       + '<p class="fs-ms-note">' + t(cat.note) + '</p>'
       + '<p class="fs-ms-figure"><strong>' + mins + '</strong> ' + t('min this week') + '</p>'
@@ -94,7 +94,28 @@
     if (esp) esp.innerHTML = card(CATEGORIES[CATEGORIES.length - 1], data.Esports, physical);
   }
 
+  /* The header carried a theme button with nothing listening to it, so it did
+     nothing at all. It now uses the same stored choice as the other pages. */
+  function theme() {
+    var KEY = 'fitstreak_theme_v1';
+    var btn = document.getElementById('theme-toggle-btn');
+    var icon = document.getElementById('theme-icon');
+    function read2() { try { return JSON.parse(localStorage.getItem(KEY) || '"light"'); } catch (e) { return 'light'; } }
+    function apply(mode) {
+      var dark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      if (icon && window.FS_THEME_ICON) window.FS_THEME_ICON(icon, dark);
+    }
+    apply(read2());
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {}
+      apply(next);
+    });
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
+  theme();
   document.addEventListener('fs:language', render);
 })();

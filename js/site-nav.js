@@ -217,7 +217,11 @@
   function init() {
     linkLogo();
     placeMenu();
-    ensureVisible([document.getElementById('fs-sports-btn'), document.getElementById('fs-lang-btn')].filter(Boolean));
+    /* The theme button belongs with the other header controls: on a phone the
+       header row wraps it onto a line of its own, so it rides along into the
+       fixed bar instead of sitting there alone. */
+    ensureVisible([document.getElementById('fs-sports-btn'), document.getElementById('fs-lang-btn'),
+      document.getElementById('theme-toggle-btn')].filter(Boolean));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

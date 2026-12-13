@@ -13,7 +13,7 @@
   function applyTheme(mode) {
     const dark = mode === 'dark';
     document.documentElement.classList.toggle('dark', dark);
-    if (themeIcon) themeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
+    if (themeIcon && window.FS_THEME_ICON) window.FS_THEME_ICON(themeIcon, dark);
   }
   applyTheme(read(THEME_KEY, 'light'));
   if (themeBtn) themeBtn.addEventListener('click', function () {

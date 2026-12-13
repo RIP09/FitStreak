@@ -10,11 +10,11 @@
       const savedTheme = safeRead(STORAGE_THEME_KEY, 'light');
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark');
-        document.getElementById('theme-icon').textContent = 'light_mode';
+        if (window.FS_THEME_ICON) window.FS_THEME_ICON(document.getElementById('theme-icon'), true);
       }
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (window.FS_THEME_ICON) window.FS_THEME_ICON(document.getElementById('theme-icon'), isDark);
         safeWrite(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
       });
 
