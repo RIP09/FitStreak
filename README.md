@@ -122,12 +122,14 @@ python3 -m http.server 8080     # then open http://127.0.0.1:8080/
 node tests/contest.mjs
 ```
 
-Rebuild the tutorial clips from the current UI (needs `pip install gtts` and FFmpeg on PATH):
+Rebuild the tutorial clips from the current UI (needs Python with `gtts`, Chrome, Node.js 22+, and FFmpeg/FFprobe on PATH):
 
 ```bash
 python3 tests/narrate.py          # narration, captions and the player manifest
-node tests/record-tutorials.mjs   # records each clip from the live DOM and muxes the narration
+node tests/record-tutorials.mjs   # records the current checkout and adds the narration
 ```
+
+Set `TUTORIAL_BASE_URL` to a deployed FitStreak origin to capture that build instead. The recorder uses isolated browser profiles and sample sessions. Run `node tests/tutorials.mjs` to check the tours, quick start and tutorial player.
 
 254 checks: the six features on real and demo data, both exact alert strings, persistence, the
 empty-first start, the esports regression (an esports entry never moves a physical metric, an

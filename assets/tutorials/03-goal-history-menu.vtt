@@ -1,10 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.570
-Press Edit goal to change the weekly target.
+00:00:00.000 --> 00:00:06.672
+On the dashboard, choose Edit goal, type your weekly minute target, then save it.
 
-00:00:03.570 --> 00:00:12.990
-In the history you can search, filter by category or date, and edit or delete any row, and every total recalculates.
+00:00:06.672 --> 00:00:14.520
+Open Activity Log to find saved sessions. Go back to Overview to search and filter the activity history.
 
-00:00:12.990 --> 00:00:18.260
-The menu holds every other screen, the demo data and your backup.
+00:00:14.520 --> 00:00:25.416
+Open Menu, then Backup and export. Download JSON to keep a restorable backup, or CSV to open the numbers in a spreadsheet.
+
+00:00:25.416 --> 00:00:36.048
+When restoring JSON, read the preview first. Choose Merge to keep your current entries, or Replace only if you want to delete your current log.

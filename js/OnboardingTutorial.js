@@ -19,6 +19,12 @@
         applyTheme(next);
       });
 
+      // Match the dashboard route used by the shared menu.
+      const dashboard = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
+        || window.matchMedia('(max-width: 767px)').matches
+        ? '../fitstreak-mobile/FitStreakMobile.html' : '../fitstreak-desktop/FitStreakDashboard.html';
+      document.querySelectorAll('a[href*="FitStreakDashboard"]').forEach(a => { a.href = dashboard; });
+
       // Onboarding Stepper
       let step = 1;
       function setStep(s) {
@@ -29,6 +35,8 @@
         }
         document.querySelectorAll('.ob-step-dot').forEach(b => {
           const bs = Number(b.getAttribute('data-ob-step'));
+          if (bs === step) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
           b.className = bs === step
             ? 'ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-primary text-light-on-primary'
             : 'ob-step-dot px-gutter-sm py-gutter-xs rounded-full font-label text-label-md cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant';
@@ -40,8 +48,10 @@
       document.getElementById('ob-prev-btn').addEventListener('click', () => setStep(step - 1));
       document.getElementById('ob-next-btn').addEventListener('click', () => {
         if (step < 4) setStep(step + 1);
-        else { safeWrite('fitstreak_onboarded_v1', true); window.location.href = '../fitstreak-desktop/FitStreakDashboard.html'; }
+        else { safeWrite('fitstreak_onboarded_v1', true); window.location.href = dashboard; }
       });
+
+      setStep(1);
 
       // Goal Presets in Step 1
       const goalSavedEl = document.getElementById('ob-goal-saved');

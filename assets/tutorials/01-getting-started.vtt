@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.460
-Welcome to FitStreak.
+00:00:00.000 --> 00:00:07.968
+Start on the dashboard. The totals show the physical activity you have logged and how many days you were active.
 
-00:00:01.460 --> 00:00:04.730
-This is a simple tracker for how much you move.
+00:00:07.968 --> 00:00:14.928
+The ring compares your active minutes with your weekly goal. The alerts above it suggest when to move.
 
-00:00:04.730 --> 00:00:18.010
-The dashboard shows the minutes you have logged this week against your weekly goal, how many days you were active, and two alerts that tell you when to move and how far you are from the goal.
+00:00:14.928 --> 00:00:24.480
+On a phone, Device sensors can estimate distance or steps on a walk. You can log everything by hand without granting access.
 
-00:00:18.010 --> 00:00:21.000
-Everything you enter stays in this browser.
+00:00:24.480 --> 00:00:31.872
+Automations show what runs in the app. Scheduled reminders are a separate option and start switched off.

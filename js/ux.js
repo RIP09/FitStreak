@@ -233,28 +233,39 @@
   }
 
   /* ---------------- guided tour ---------------- */
+  const menuStep = { sel: '#fs-menu-btn', title: 'Find any section', body: 'Open Menu for Tutorials, Guide & legal, demo data, or Backup & export.' };
+  const languageStep = { sel: '#fs-lang-btn', title: 'Change language', body: 'Use the language button in the header to choose your preferred app language.' };
+  const sportsStep = { sel: '#fs-sports-btn', title: 'Browse activities', body: 'Multi-sports is a shortcut to sports and esports in the same place.' };
+  const accessibilityStep = { sel: '#fs-a11y-btn', title: 'Make the app easier to read', body: 'Accessibility has larger text, higher contrast and less motion. Try Easy mode in Menu for a simpler dashboard.' };
+  const sensorsStep = { sel: '#fs-sensors h2', title: 'Measure a walk if you want to', body: 'Device sensors can estimate distance and steps on supported phones. Manual logging works without permission.' };
+  const gamingStep = { sel: '#fs-esp-session h2', title: 'Time a gaming session', body: 'Start the gaming timer for a stretch reminder. Stop and save adds gaming to your log, not to your physical goal.' };
+  const automationStep = { sel: '#fs-automations h2', title: 'See what runs in the app', body: 'Automations shows the alerts FitStreak runs and when they last ran.' };
+  const remindersStep = { sel: '#fs-push h2', title: 'Scheduled reminders are optional', body: 'Check this card for your reminder status. It starts off and only asks for notifications if you turn it on.' };
   const TOUR = {
     desktop: [
-      { sel: '#goal-fraction-text', title: 'Your week at a glance', body: 'This ring shows how far you are towards the weekly goal, and the two alerts above it tell you when to move.' },
-      { sel: '#open-log-modal-btn', title: 'Add what you did', body: 'Press here after any walk, game of cricket or yoga session. Minutes are all you really need.' },
-      { sel: '#history-list', title: 'Your saved history', body: 'Every session is saved here. You can edit or delete any row, and the totals update themselves.' },
-      { sel: '#esports-panel', title: 'Esports lives here', body: 'Gaming is tracked in its own panel and never counted as physical activity.' },
-      { sel: '#fs-menu-btn', title: 'Everything else', body: 'The menu has every screen, easy mode, the language switch, demo data and backup.' }
+      { sel: '#goal-fraction-text', title: 'Check your weekly goal', body: 'See your logged physical minutes and weekly target. Use Edit goal to change the target.' },
+      { sel: '#open-log-modal-btn', title: 'Log a session', body: 'Choose a date, category and activity. Enter the minutes and save.' },
+      { sel: '[data-tab="history"]', title: 'Find saved sessions', body: 'Open Activity Log to see what you saved. You can also search, filter, edit or delete entries in the activity list on Overview.' },
+      { sel: '#log-esports-btn', title: 'Gaming is tracked separately', body: 'Log an esports session here. It appears in history, but never adds to your physical goal.' },
+      gamingStep, sensorsStep, automationStep, remindersStep, sportsStep, languageStep, accessibilityStep, menuStep
     ],
     mobile: [
-      { sel: '#m-goal-fraction', title: 'Your week at a glance', body: 'Minutes done against your weekly goal, with plain alerts underneath.' },
-      { sel: '#m-open-log-btn', title: 'Add what you did', body: 'Tap here to log a session in a few seconds.' },
-      { sel: '#m-history-list', title: 'Saved history', body: 'Every session is listed here, and you can edit or delete any of them.' },
-      { sel: '#m-esports-card', title: 'Esports lives here', body: 'Gaming is tracked separately and never counted as physical activity.' },
-      { sel: '#fs-menu-btn', title: 'Everything else', body: 'The menu has every screen, easy mode, the language switch and demo data.' }
+      { sel: '#m-goal-fraction', title: 'Check your weekly goal', body: 'See your logged physical minutes and weekly target. Use Edit goal to change the target.' },
+      { sel: '#m-open-log-btn', title: 'Log a session', body: 'Use the Log activity button. Pick a date and activity, enter the minutes, and save.' },
+      { sel: '[data-mtab="history"]', title: 'Find saved sessions', body: 'Tap History to find, edit or delete what you logged.' },
+      { sel: '#m-log-esports-btn', title: 'Gaming is tracked separately', body: 'Log an esports session here. It appears in history, but never adds to your physical goal.' },
+      gamingStep, Object.assign({ mobileTab: 'coach' }, sensorsStep), automationStep, remindersStep, sportsStep, languageStep, accessibilityStep, menuStep
     ],
     home: [
-      { sel: '#home-demo-btn', title: 'Try the demo', body: 'Loads a sample week so you can see the charts and alerts working.' },
-      { sel: '#home-fresh-btn', title: 'Or start empty', body: 'Opens a clean log, ready for your own entries.' }
+      { sel: '#home-demo-btn', title: 'Try a sample week', body: 'Load demo data to see how the dashboard looks with sample sessions.' },
+      { sel: '#home-fresh-btn', title: 'Start without sample data', body: 'Open the app to log your own activities instead.' },
+      sportsStep, languageStep, accessibilityStep, menuStep
     ]
   };
   let tourIndex = 0;
   let tourSteps = [];
+  let tourFrame = 0;
+  let tourReturnFocus = null;
 
   function tourHost() {
     let el = document.getElementById('fs-tour');
@@ -270,16 +281,31 @@
   }
 
   function startTour() {
+    tourReturnFocus = document.activeElement;
     hideSheet('fs-welcome');
     hideSheet('fs-help');
+    const menu = document.getElementById('fs-menu-panel');
+    if (menu) menu.hidden = true;
+    const menuButton = document.getElementById('fs-menu-btn');
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
     const path = location.pathname;
-    if (/FitStreakDashboard/.test(path)) tourSteps = TOUR.desktop;
-    else if (/FitStreakMobile/.test(path)) tourSteps = TOUR.mobile;
-    else if (/index\.html$|\/$/.test(path)) tourSteps = TOUR.home;
-    else tourSteps = [{ sel: '#fs-menu-btn', title: 'Navigate anywhere', body: 'The menu opens every screen, easy mode, the language switch and the data tools.' }];
-    tourSteps = tourSteps.filter(function (s) { return document.querySelector(s.sel); });
+    if (/FitStreakDashboard/.test(path)) {
+      const overview = document.querySelector('[data-tab="overview"]');
+      if (overview && document.getElementById('tab-panel-overview').hidden) overview.click();
+      tourSteps = TOUR.desktop;
+    } else if (/FitStreakMobile/.test(path)) {
+      const overview = document.querySelector('[data-mtab="overview"]');
+      if (overview && document.getElementById('m-panel-overview').hidden) overview.click();
+      tourSteps = TOUR.mobile;
+    } else if (/index(?:\.html)?$|^\/$/.test(path)) tourSteps = TOUR.home;
+    else tourSteps = [sportsStep, languageStep, accessibilityStep, menuStep];
+    tourSteps = tourSteps.filter(function (s) {
+      const node = document.querySelector(s.sel);
+      return node && (s.mobileTab || (node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden'));
+    });
     if (!tourSteps.length) return;
     tourIndex = 0;
+    document.body.classList.add('fs-tour-active');
     tourHost().hidden = false;
     renderTourStep();
   }
@@ -287,43 +313,90 @@
   function endTour() {
     const el = document.getElementById('fs-tour');
     if (el) el.hidden = true;
+    document.body.classList.remove('fs-tour-active');
+    cancelAnimationFrame(tourFrame);
+    const fallback = document.getElementById('fs-menu-btn');
+    const focus = tourReturnFocus && tourReturnFocus.getClientRects().length ? tourReturnFocus : fallback;
+    if (focus) focus.focus({ preventScroll: true });
     setTimeout(showNotePopup, 300);
   }
 
   function renderTourStep() {
     const step = tourSteps[tourIndex];
     if (!step) { endTour(); return; }
+    if (document.querySelector('[data-mtab="overview"]')) {
+      const tab = step.mobileTab || 'overview';
+      if (document.getElementById('m-panel-' + tab).hidden) document.querySelector('[data-mtab="' + tab + '"]').click();
+    }
     const target = document.querySelector(step.sel);
     if (!target) { endTour(); return; }
-    target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    setTimeout(function () {
-      const host = tourHost();
+    cancelAnimationFrame(tourFrame);
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const host = tourHost();
+    host.dataset.target = step.sel;
+    const card = host.querySelector('#fs-tour-card');
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-labelledby', 'fs-tour-title');
+    card.innerHTML = '<h3 id="fs-tour-title">' + step.title + '</h3><p>' + step.body + '</p>'
+      + '<div class="fs-tour-actions">'
+      + '<button type="button" class="fs-btn fs-btn-primary" data-tour-next>' + (tourIndex === tourSteps.length - 1 ? 'Done' : 'Next') + '</button>'
+      + (tourIndex > 0 ? '<button type="button" class="fs-btn fs-btn-ghost" data-tour-back>Back</button>' : '')
+      + '<button type="button" class="fs-btn fs-btn-ghost" data-tour-skip>Skip</button>'
+      + '<span class="fs-tour-step">' + (tourIndex + 1) + ' / ' + tourSteps.length + '</span>'
+      + '</div>';
+    card.querySelector('[data-tour-next]').addEventListener('click', function () {
+      if (tourIndex === tourSteps.length - 1) { endTour(); return; }
+      tourIndex++; renderTourStep();
+    });
+    const back = card.querySelector('[data-tour-back]');
+    if (back) back.addEventListener('click', function () { tourIndex--; renderTourStep(); });
+    card.querySelector('[data-tour-skip]').addEventListener('click', endTour);
+    card.querySelector('[data-tour-next]').focus({ preventScroll: true });
+    placeTour();
+  }
+
+  function placeTour() {
+    cancelAnimationFrame(tourFrame);
+    const host = document.getElementById('fs-tour');
+    if (!host || host.hidden) return;
+    tourFrame = requestAnimationFrame(function () {
+      const target = document.querySelector(tourSteps[tourIndex].sel);
+      if (!target) return;
       const ring = host.querySelector('#fs-tour-ring');
       const card = host.querySelector('#fs-tour-card');
+      const gap = 10;
+      const height = document.documentElement.clientHeight;
+      const width = document.documentElement.clientWidth;
+      const header = document.querySelector('body header');
+      const topBar = document.getElementById('fs-topbar-fixed');
+      const topEdge = Math.max(gap, ...[header, topBar].filter(Boolean).map(function (node) {
+        const box = node.getBoundingClientRect();
+        return box.bottom > 0 && box.top < height / 3 ? box.bottom + gap : 0;
+      }));
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
       const r = target.getBoundingClientRect();
-      ring.style.left = Math.max(6, r.left - 8) + 'px';
-      ring.style.top = Math.max(6, r.top - 8) + 'px';
-      ring.style.width = Math.max(40, r.width + 16) + 'px';
-      ring.style.height = Math.max(30, r.height + 16) + 'px';
-      const cardTop = Math.min(window.innerHeight - 220, r.bottom + 16);
-      card.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 350)) + 'px';
-      card.style.top = Math.max(12, cardTop) + 'px';
-      card.innerHTML = '<h3>' + step.title + '</h3><p>' + step.body + '</p>'
-        + '<div class="fs-tour-actions">'
-        + '<button type="button" class="fs-btn fs-btn-primary" data-tour-next>' + (tourIndex === tourSteps.length - 1 ? 'Done' : 'Next') + '</button>'
-        + (tourIndex > 0 ? '<button type="button" class="fs-btn fs-btn-ghost" data-tour-back">Back</button>' : '')
-        + '<button type="button" class="fs-btn fs-btn-ghost" data-tour-skip>Skip</button>'
-        + '<span class="fs-tour-step">' + (tourIndex + 1) + ' / ' + tourSteps.length + '</span>'
-        + '</div>';
-      card.querySelector('[data-tour-next]').addEventListener('click', function () {
-        if (tourIndex === tourSteps.length - 1) { endTour(); return; }
-        tourIndex++; renderTourStep();
-      });
-      const back = card.querySelector('[data-tour-back]');
-      if (back) back.addEventListener('click', function () { tourIndex--; renderTourStep(); });
-      card.querySelector('[data-tour-skip]').addEventListener('click', endTour);
-    }, 320);
+      const left = clamp(r.left - 5, 4, width - 4);
+      const top = clamp(r.top - 5, 4, height - 4);
+      const right = clamp(r.right + 5, 4, width - 4);
+      const bottom = clamp(r.bottom + 5, 4, height - 4);
+      Object.assign(ring.style, { left: left + 'px', top: top + 'px', width: (right - left) + 'px', height: (bottom - top) + 'px' });
+      const below = Math.max(topEdge, bottom + gap);
+      const belowSpace = Math.max(0, height - below - gap);
+      const aboveSpace = Math.max(0, top - gap - topEdge);
+      card.style.maxHeight = '';
+      const cardHeight = card.offsetHeight;
+      const onTop = belowSpace < cardHeight && aboveSpace > belowSpace;
+      card.style.maxHeight = (onTop ? aboveSpace : belowSpace) + 'px';
+      card.style.left = (width <= 480 ? gap : clamp(r.left, gap, width - card.offsetWidth - gap)) + 'px';
+      card.style.top = (onTop ? top - gap - card.offsetHeight : below) + 'px';
+    });
   }
+  window.addEventListener('resize', placeTour);
+  window.addEventListener('scroll', placeTour, { passive: true });
+  document.addEventListener('keydown', function (event) {
+    const host = document.getElementById('fs-tour');
+    if (event.key === 'Escape' && host && !host.hidden) endTour();
+  });
 
   /* ---------------- wiring ---------------- */
   function wireSheet(sheetId, html, handlers) {

@@ -190,12 +190,14 @@ html.fs-easy .reveal-section{opacity:1 !important;transform:none !important;}
 .fs-toggle[aria-pressed="true"]{background:var(--fs-primary);border-color:var(--fs-primary);color:#fff;}
 html.dark .fs-toggle[aria-pressed="true"]{color:#06251c;}
 .fs-tour{position:fixed;inset:0;z-index:130;pointer-events:none;}
-.fs-tour[hidden]{display:none;}
-.fs-tour-ring{position:absolute;border-radius:12px;border:3px solid var(--fs-primary);box-shadow:0 0 0 9999px rgba(6,18,14,.55);transition:all 200ms ease;pointer-events:none;}
-.fs-tour-card{position:absolute;max-width:330px;background:var(--fs-surface);color:var(--fs-on-surface);border:1px solid var(--fs-outline);border-radius:14px;box-shadow:var(--fs-shadow);padding:16px;display:flex;flex-direction:column;gap:10px;pointer-events:auto;font-family:var(--fs-body);}
+.fs-tour[hidden],body.fs-tour-active #fs-auto-alert{display:none;}
+body.fs-tour-active .reveal-section,body.fs-tour-active [data-fs-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
+.fs-tour-ring{position:absolute;border-radius:12px;border:3px solid var(--fs-primary);box-shadow:0 0 0 9999px rgba(6,18,14,.55);pointer-events:none;}
+.fs-tour-card{position:absolute;box-sizing:border-box;width:min(330px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--fs-surface);color:var(--fs-on-surface);border:1px solid var(--fs-outline);border-radius:14px;box-shadow:var(--fs-shadow);padding:16px;display:flex;flex-direction:column;gap:10px;pointer-events:auto;font-family:var(--fs-body);}
 .fs-tour-card h3{margin:0;font-family:var(--fs-headline);font-size:17px;}
 .fs-tour-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--fs-on-surface-variant);}
 .fs-tour-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+@media(max-width:480px){.fs-tour-card{width:calc(100% - 20px);}.fs-tour-actions .fs-btn{min-height:44px;}}
 .fs-tour-step{margin-left:auto;font-size:12px;font-weight:700;color:var(--fs-on-surface-variant);}
 .fs-help-btn{position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:9999px;border:1px solid var(--fs-outline);background:var(--fs-surface);color:var(--fs-primary);box-shadow:var(--fs-shadow);cursor:pointer;display:none;align-items:center;justify-content:center;}
 .fs-help-btn[data-visible="true"]{display:inline-flex;}

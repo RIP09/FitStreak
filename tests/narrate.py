@@ -11,42 +11,52 @@ onto fresh recordings.
 """
 import json
 import os
-import re
 import subprocess
+import tempfile
 
 from gtts import gTTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'tutorials')
 FFPROBE = os.environ.get('FFPROBE', 'ffprobe')
+FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')
 
 CLIPS = [
     ('01-getting-started', 'Getting started',
-     'What FitStreak tracks, and the two alerts that tell you when to move.',
-     'Welcome to FitStreak. This is a simple tracker for how much you move. The dashboard shows '
-     'the minutes you have logged this week against your weekly goal, how many days you were '
-     'active, and two alerts that tell you when to move and how far you are from the goal. '
-     'Everything you enter stays in this browser.'),
+     'Read your dashboard and see which tools are optional.', [
+         'Start on the dashboard. The totals show the physical activity you have logged and how many days you were active.',
+         'The ring compares your active minutes with your weekly goal. The alerts above it suggest when to move.',
+         'On a phone, Device sensors can estimate distance or steps on a walk. You can log everything by hand without granting access.',
+         'Automations show what runs in the app. Scheduled reminders are a separate option and start switched off.',
+     ]),
     ('02-log-an-activity', 'Log an activity',
-     'From the Log activity button to a saved session in under a minute.',
-     'Press Log activity. Pick the date, choose a category, tap the activity you did, then type '
-     'the minutes. Rate how you feel afterwards, and save. The ring, the active days, the chart '
-     'and both alerts update straight away, and the session appears in your history.'),
-    ('03-goal-history-menu', 'Goal, history and the menu',
-     'Change the weekly goal, find any session, and move between screens.',
-     'Press Edit goal to change the weekly target. In the history you can search, filter by '
-     'category or date, and edit or delete any row, and every total recalculates. The menu holds '
-     'every other screen, the demo data and your backup.'),
+     'Follow a practice walk from the phone log button to History.', [
+         'On the phone layout, tap Log activity to record a session. The date starts at today; you can change it if you are logging an earlier session.',
+         'Choose Walking as the category, then pick the walk you did from the activity list.',
+         'Enter the minutes and choose how you felt. Tap Save activity at the bottom of the form.',
+         'Open History to check that the session was saved. You can edit it there if you made a mistake.',
+     ]),
+    ('03-goal-history-menu', 'Goal, history and backup',
+     'Change your goal, find an entry, and keep a copy of your log.', [
+         'On the dashboard, choose Edit goal, type your weekly minute target, then save it.',
+         'Open Activity Log to find saved sessions. Go back to Overview to search and filter the activity history.',
+         'Open Menu, then Backup and export. Download JSON to keep a restorable backup, or CSV to open the numbers in a spreadsheet.',
+         'When restoring JSON, read the preview first. Choose Merge to keep your current entries, or Replace only if you want to delete your current log.',
+     ]),
     ('04-esports', 'Esports: tracked, not counted',
-     'Why gaming has its own panel and never moves your physical numbers.',
-     'Gaming is tracked too, but it is not physical activity. Esports sessions are saved in your '
-     'history and measured in their own panel: minutes, sessions, top game and last session. '
-     'They never change your active minutes, active days, goal, streak or alerts.'),
+     'Log a gaming session or use the timer without changing your goal.', [
+         'Find Esports tracking on the dashboard and choose Log an esports session.',
+         'Pick the game and enter the minutes, then save. The message in the form explains what will and will not count.',
+         'The esports panel shows gaming separately. It does not add active minutes or move your physical goal.',
+         'Use the gaming session timer to time play and set a stretch reminder. Stop and save when you finish.',
+     ]),
     ('05-easy-mode-and-hindi', 'Easy mode, language and the tour',
-     'Larger text, a plain summary, the language switch and the guided tour.',
-     'If the screen feels busy, open the menu and turn on Easy mode. Larger text, bigger buttons '
-     'and a plain summary of your week. The same menu changes the language, and replays the '
-     'guided tour whenever you want.'),
+     'Find easier reading options, choose a language, or replay the tour.', [
+         'The language button in the header opens the language picker. Choose Hindi or any listed language to change the supported text.',
+         'Open the Accessibility button for larger text, higher contrast and less motion.',
+         'For a simpler dashboard, open Menu and turn on Easy mode. It gives you larger controls and a short summary.',
+         'Choose Show me how to replay the guided tour. You can skip it at any time.',
+     ]),
 ]
 
 
@@ -63,18 +73,25 @@ def stamp(seconds):
 def main():
     os.makedirs(OUT, exist_ok=True)
     manifest = []
-    for clip_id, title, summary, script in CLIPS:
+    for clip_id, title, summary, lines in CLIPS:
         audio = os.path.join(OUT, clip_id + '.mp3')
-        gTTS(text=script, lang='en', tld='co.in', slow=False).save(audio)
-        total = duration(audio)
-
-        sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', script) if s.strip()]
-        chars = sum(len(s) for s in sentences) or 1
         cues, t = [], 0.0
-        for sentence in sentences:
-            share = total * (len(sentence) / chars)
-            cues.append({'start': round(t, 2), 'end': round(t + share, 2), 'text': sentence})
-            t += share
+        with tempfile.TemporaryDirectory() as tmp:
+            parts = []
+            for index, line in enumerate(lines):
+                part = os.path.join(tmp, f'{index}.mp3')
+                gTTS(text=line, lang='en', tld='co.in', slow=False, timeout=20).save(part)
+                end = t + duration(part)
+                cues.append({'start': round(t, 3), 'end': round(end, 3), 'text': line})
+                t = end
+                parts.append(part)
+            playlist = os.path.join(tmp, 'files.txt')
+            with open(playlist, 'w', encoding='utf-8') as fh:
+                fh.writelines(f"file '{part}'\n" for part in parts)
+            subprocess.run([FFMPEG, '-v', 'error', '-y', '-f', 'concat', '-safe', '0',
+                            '-i', playlist, '-c:a', 'copy', audio], check=True)
+        total = duration(audio)
+        script = ' '.join(lines)
 
         vtt = ['WEBVTT', '']
         for cue in cues:
