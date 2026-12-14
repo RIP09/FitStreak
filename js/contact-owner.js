@@ -2,14 +2,14 @@
   'use strict';
   /* Contact the owner: one thread per browser, no login. The thread id and its
      secret live in localStorage; the server only ever sees the secret hashed.
-     Messages are rendered with textContent, so nothing typed here is markup. */
+     Messages, edits, deletes and reactions all go through js/chat-ui.js, which
+     renders text with textContent so nothing typed here becomes markup. */
 
   var KEY = 'fitstreak_chat_thread_v1';
   var THEME_KEY = 'fitstreak_theme_v1';
   var POLL_MS = 5000;
 
   var log = document.getElementById('fs-chat-log');
-  var empty = document.getElementById('fs-chat-empty');
   var form = document.getElementById('fs-chat-form');
   var input = document.getElementById('fs-chat-input');
   var sendBtn = document.getElementById('fs-chat-send');
@@ -21,10 +21,10 @@
   var forgetBtn = document.getElementById('fs-chat-forget');
 
   var thread = read();
-  var lastSeq = 0;
   var timer = null;
   var busy = false;
   var unseen = 0;
+  var ui = null;
 
   function read() {
     try {
@@ -53,15 +53,7 @@
     return String(text).replace(/\s+/g, ' ').trim().slice(0, 90);
   }
   function when(iso) {
-    var date = new Date(iso);
-    if (isNaN(date.getTime())) return '';
-    var today = new Date();
-    var sameDay = date.toDateString() === today.toDateString();
-    try {
-      return sameDay
-        ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        : date.toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-    } catch (e) { return ''; }
+    return window.FS_CHAT_UI ? window.FS_CHAT_UI.when(iso) : '';
   }
 
   async function api(body) {
@@ -88,6 +80,11 @@
   function explain(error) {
     var code = error && error.message;
     if (code === 'too_many_messages') return 'That is a lot of messages in a minute. Wait a moment, then send again.';
+    if (code === 'too_many_changes') return 'That is a lot of changes at once. Wait a minute and try again.';
+    if (code === 'message_deleted') return 'That message was already deleted.';
+    if (code === 'not_your_message') return 'You can only change your own messages.';
+    if (code === 'message_not_found') return 'That message is no longer in the thread.';
+    if (code === 'invalid_reaction') return 'That reaction is not one of the six FitStreak allows.';
     if (code === 'message_too_long') return 'Messages are limited to 1000 characters. Shorten it and send again.';
     if (code === 'empty_message') return 'Type something first.';
     if (code === 'chat_unavailable' || code === 'request_failed') return 'The chat server is not reachable right now. Nothing was sent. Try again in a minute.';
@@ -98,48 +95,13 @@
     return 'Something went wrong. Try again.';
   }
 
-  function bubble(message) {
-    var item = document.createElement('li');
-    item.className = 'fs-chat-msg ' + (message.f === 'owner' ? 'fs-chat-msg--theirs' : 'fs-chat-msg--mine');
-    var body = document.createElement('p');
-    body.className = 'fs-chat-bubble';
-    body.textContent = message.t;
-    var meta = document.createElement('span');
-    meta.className = 'fs-chat-meta';
-    meta.textContent = (message.f === 'owner' ? 'Owner · ' : 'You · ') + when(message.at);
-    item.appendChild(body);
-    item.appendChild(meta);
-    return item;
-  }
-
-  function nearBottom() {
-    return log.scrollHeight - log.scrollTop - log.clientHeight < 80;
-  }
-
-  function append(messages) {
-    var stick = nearBottom();
-    var added = 0;
-    messages.forEach(function (message) {
-      if (!message || typeof message.seq !== 'number' || message.seq <= lastSeq) return;
-      lastSeq = message.seq;
-      log.appendChild(bubble(message));
-      added++;
-    });
-    if (!added) return;
-    if (empty && empty.parentNode) empty.remove();
-    if (stick) log.scrollTop = log.scrollHeight;
-    var replies = messages.filter(function (m) { return m.f === 'owner'; }).length;
-    if (replies && (document.hidden || !document.hasFocus())) ring(replies);
-  }
-
   function ring(count) {
     unseen += count;
     document.title = '(' + unseen + ') FitStreak — Contact the owner';
     try {
       if ('Notification' in window && Notification.permission === 'granted') {
-        var last = log.querySelector('.fs-chat-msg--theirs .fs-chat-bubble');
         new Notification('FitStreak owner replied', {
-          body: last ? preview(last.textContent) : 'Open the thread to read the reply.',
+          body: 'Open the thread to read the reply.',
           icon: '/assets/logo.png',
           tag: 'fitstreak-chat'
         });
@@ -180,23 +142,45 @@
     return thread;
   }
 
+  function messageUI() {
+    if (ui) return ui;
+    ui = window.FS_CHAT_UI.create({
+      log: log,
+      side: 'user',
+      act: function (action, payload) {
+        return api(Object.assign({ action: action, threadId: thread.id, token: thread.token }, payload));
+      },
+      onError: function (error) { setNote(explain(error)); },
+      onCount: function (count) {
+        if (!countLine) return;
+        countLine.hidden = count < 1;
+        countLine.textContent = count + (count === 1 ? ' message' : ' messages') + ' · the last 300 are kept';
+      }
+    });
+    return ui;
+  }
+
   async function poll() {
     if (!thread || busy) return;
     try {
-      var data = await api({ action: 'poll', threadId: thread.id, token: thread.token, after: lastSeq });
+      var messages = messageUI();
+      var data = await api({
+        action: 'poll',
+        threadId: thread.id,
+        token: thread.token,
+        after: messages.lastSeq(),
+        rev: messages.rev()
+      });
       setState('Live', 'live');
       setNote('');
-      append(data.messages || []);
+      var replies = (data.messages || []).filter(function (m) { return m.f === 'owner'; }).length;
+      messages.hydrate(data);
       if (typeof data.display === 'string') {
         thread.display = data.display;
         idLine.textContent = 'Thread ' + data.display;
       }
       paintNotify(Boolean(data.notify));
-      if (countLine) {
-        var count = data.count || 0;
-        countLine.hidden = count < 1;
-        countLine.textContent = count + (count === 1 ? ' message' : ' messages') + ' · the last 300 are kept';
-      }
+      if (replies && (document.hidden || !document.hasFocus())) ring(replies);
     } catch (error) {
       setState('Offline', 'offline');
       setNote(explain(error));
@@ -224,6 +208,7 @@
       await api({ action: 'send', threadId: thread.id, token: thread.token, text: text });
       input.value = '';
       setNote('');
+      busy = false;
       await poll();
     } catch (error) {
       setNote(explain(error));
@@ -293,15 +278,12 @@
       setNote(explain(error));
     } finally {
       thread = null;
-      lastSeq = 0;
       write(null);
-      log.innerHTML = '';
+      messageUI().clear();
       var fresh = document.createElement('li');
       fresh.className = 'fs-chat-empty';
-      fresh.id = 'fs-chat-empty';
       fresh.textContent = 'Thread deleted. Send a message to start a new one.';
       log.appendChild(fresh);
-      empty = fresh;
       if (countLine) countLine.hidden = true;
       paintNotify(false);
       showThread();

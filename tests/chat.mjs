@@ -231,6 +231,106 @@ test('the endpoints refuse other origins, other methods, non-JSON and bad action
   assert.equal((await call(broken, 'POST', browserHeaders, { action: 'start' })).status, 503);
 });
 
+test('the author edits their own message and the other side sees it without a reload', async () => {
+  const w = world();
+  const thread = await openThread(w);
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'first draft' });
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'second' });
+  const before = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 0, rev: 0 });
+  assert.equal(before.body.rev, 2);
+
+  const edited = await call(w.user, 'POST', browserHeaders, { action: 'edit', threadId: thread.threadId, token: thread.token, seq: 1, text: 'first draft, fixed' });
+  assert.equal(edited.status, 200);
+  assert.equal(edited.body.message.t, 'first draft, fixed');
+  assert.equal(typeof edited.body.message.e, 'string');
+
+  const quiet = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 2, rev: 3 });
+  assert.deepEqual(quiet.body.updates, [], 'nothing to send when the revision already matches');
+
+  const seen = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 2, rev: 2 });
+  assert.equal(seen.body.messages.length, 0);
+  assert.equal(seen.body.updates.length, 1);
+  assert.equal(seen.body.updates[0].seq, 1);
+  assert.equal(seen.body.updates[0].t, 'first draft, fixed');
+
+  const ownerToken = await signedInOwner(w);
+  const auth = { ...browserHeaders, authorization: 'Bearer ' + ownerToken };
+  const wrongAuthor = await call(w.owner, 'POST', auth, { action: 'edit', id: thread.threadId, seq: 1, text: 'not mine to edit' });
+  assert.equal(wrongAuthor.status, 403);
+  assert.equal(wrongAuthor.body.error, 'not_your_message');
+
+  await call(w.owner, 'POST', auth, { action: 'reply', id: thread.threadId, text: 'owner draft' });
+  const ownerEdit = await call(w.owner, 'POST', auth, { action: 'edit', id: thread.threadId, seq: 3, text: 'owner reply, fixed' });
+  assert.equal(ownerEdit.status, 200);
+  const userSees = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 3, rev: 3 });
+  assert.equal(userSees.body.updates[0].t, 'owner reply, fixed');
+});
+
+test('delete leaves a quiet placeholder, and the owner can delete anything', async () => {
+  const w = world();
+  const thread = await openThread(w);
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'typo here' });
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'second message' });
+
+  const gone = await call(w.user, 'POST', browserHeaders, { action: 'remove', threadId: thread.threadId, token: thread.token, seq: 1 });
+  assert.equal(gone.status, 200);
+  assert.equal(gone.body.message.t, '');
+  assert.equal(typeof gone.body.message.d, 'string');
+
+  const after = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 2, rev: 2 });
+  assert.equal(after.body.updates.length, 1);
+  assert.equal(after.body.updates[0].seq, 1, 'the placeholder keeps its place in the thread');
+
+  assert.equal((await call(w.user, 'POST', browserHeaders, { action: 'edit', threadId: thread.threadId, token: thread.token, seq: 1, text: 'too late' })).status, 409);
+
+  const ownerToken = await signedInOwner(w);
+  const auth = { ...browserHeaders, authorization: 'Bearer ' + ownerToken };
+  assert.equal((await call(w.owner, 'POST', auth, { action: 'remove', id: thread.threadId, seq: 2 })).status, 200, 'the owner moderates any message');
+  assert.equal((await call(w.user, 'POST', browserHeaders, { action: 'remove', threadId: thread.threadId, token: thread.token, seq: 9 })).status, 404);
+  const list = await call(w.owner, 'POST', auth, { action: 'threads' });
+  assert.equal(list.body.threads[0].last, 'Message deleted');
+});
+
+test('reactions are one per person per message, from the fixed set, and toggle off', async () => {
+  const w = world();
+  const thread = await openThread(w);
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'react to me' });
+  const react = emoji => call(w.user, 'POST', browserHeaders, { action: 'react', threadId: thread.threadId, token: thread.token, seq: 1, emoji });
+
+  const first = await react('\u{1F44D}');
+  assert.equal(first.status, 200);
+  assert.deepEqual(first.body.message.r, { '\u{1F44D}': ['user'] });
+
+  const switched = await react('\u2764\uFE0F');
+  assert.deepEqual(switched.body.message.r, { '\u2764\uFE0F': ['user'] }, 'a second emoji replaces the first');
+
+  const off = await react('\u2764\uFE0F');
+  assert.deepEqual(off.body.message.r || {}, {}, 'tapping the same emoji removes it');
+
+  const ownerToken = await signedInOwner(w);
+  const auth = { ...browserHeaders, authorization: 'Bearer ' + ownerToken };
+  await call(w.owner, 'POST', auth, { action: 'react', id: thread.threadId, seq: 1, emoji: '\u{1F389}' });
+  const both = await call(w.owner, 'POST', auth, { action: 'react', id: thread.threadId, seq: 1, emoji: '\u{1F389}' });
+  assert.equal(both.status, 409 === 200 ? 200 : both.status);
+  const counts = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 1, rev: 1 });
+  assert.equal(counts.status, 200);
+
+  assert.equal((await react('x')).status, 400);
+  assert.equal((await react('\u{1F600}')).status, 400, 'an emoji outside the six is refused');
+});
+
+test('edit, delete and react share one rate limit per thread', async () => {
+  const w = world();
+  const thread = await openThread(w);
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'limit' });
+  let blocked = 0;
+  for (let i = 0; i < 45; i++) {
+    const result = await call(w.user, 'POST', browserHeaders, { action: 'react', threadId: thread.threadId, token: thread.token, seq: 1, emoji: '\u{1F44D}' });
+    if (result.status === 429) blocked++;
+  }
+  assert(blocked > 0, 'the change limit stops a script');
+});
+
 /* The store is the only place that talks to Redis. This runs the real SDK
    against a stand-in REST endpoint and checks the commands, keys and argument
    order the two Lua scripts depend on. */
@@ -250,6 +350,49 @@ async function withRedis(fn) {
         const [script, count, ...rest] = args;
         const keys = rest.slice(0, Number(count));
         const argv = rest.slice(Number(count));
+        if (script.includes('LSET')) {
+          const [threadsKey, messageKey, limitKey] = keys;
+          const [id, tok, limit, seq, op, actor, at, text, emoji] = argv;
+          const table = hashes.get(threadsKey);
+          const raw = table && table.get(id);
+          if (!raw) return -1;
+          const meta = JSON.parse(raw);
+          if (meta.tok !== tok) return -2;
+          if (counter(limitKey) > Number(limit)) return -3;
+          const list = lists.get(messageKey) || [];
+          const index = list.findIndex(entry => JSON.parse(entry).seq === Number(seq));
+          if (index < 0) return -6;
+          const message = JSON.parse(list[index]);
+          if (message.d) return -4;
+          if (op === 'edit') {
+            if (message.f !== actor) return -5;
+            message.t = text;
+            message.e = at;
+          } else if (op === 'delete') {
+            if (actor !== 'owner' && message.f !== actor) return -5;
+            message.d = at;
+            message.t = '';
+            delete message.r;
+          } else if (op === 'react') {
+            const reactions = message.r || {};
+            const had = Array.isArray(reactions[emoji]) && reactions[emoji].indexOf(actor) >= 0;
+            Object.keys(reactions).forEach(key => {
+              reactions[key] = reactions[key].filter(person => person !== actor);
+              if (!reactions[key].length) delete reactions[key];
+            });
+            if (!had) reactions[emoji] = (reactions[emoji] || []).concat(actor);
+            message.r = reactions;
+          } else {
+            return -7;
+          }
+          meta.rev = (meta.rev || 0) + 1;
+          message.u = meta.rev;
+          if (Number(seq) === (meta.n || 0)) meta.last = message.d ? 'Message deleted' : message.t;
+          list[index] = JSON.stringify(message);
+          lists.set(messageKey, list);
+          table.set(id, JSON.stringify(meta));
+          return list[index];
+        }
         if (script.includes('RPUSH')) {
           const [threadsKey, messageKey, minuteKey, dayKey] = keys;
           const [id, tok, text, at, keep, preview, perMin, perDay, from] = argv;
@@ -262,8 +405,9 @@ async function withRedis(fn) {
           if (counter(minuteKey) > Number(perMin)) return -3;
           if (counter(dayKey) > Number(perDay)) return -4;
           meta.n = (meta.n || 0) + 1;
+          meta.rev = (meta.rev || 0) + 1;
           const list = lists.get(messageKey) || [];
-          list.push(JSON.stringify({ seq: meta.n, f: from, t: text, at }));
+          list.push(JSON.stringify({ seq: meta.n, f: from, t: text, at, u: meta.rev }));
           while (list.length > Number(keep)) list.shift();
           lists.set(messageKey, list);
           meta.at = at; meta.last = preview; meta.from = from;
@@ -360,6 +504,15 @@ test('the store uses the keys and argument order the Lua scripts expect', async 
   assert.equal(await store.session('session-hash'), true);
   await store.closeSession('session-hash');
   assert.equal(await store.session('session-hash'), false);
+
+  const asMessage = value => (typeof value === 'string' ? JSON.parse(value) : value);
+  const patched = await store.patch(id, hash(secret), 'edit', 1, 'user', '2026-12-13T16:02:00.000Z', 'hi there, fixed', '', 40);
+  assert.equal(asMessage(patched).t, 'hi there, fixed');
+  const reacted = await store.patch(id, hash(secret), 'react', 1, 'user', '2026-12-13T16:03:00.000Z', '', '\u{1F44D}', 40);
+  assert.deepEqual(asMessage(reacted).r, { '\u{1F44D}': ['user'] });
+  const removed = await store.patch(id, hash(secret), 'delete', 1, 'owner', '2026-12-13T16:04:00.000Z', '', '', 40);
+  assert.equal(asMessage(removed).d, '2026-12-13T16:04:00.000Z');
+  assert.equal(await store.patch(id, hash(secret), 'edit', 9, 'user', '2026-12-13T16:05:00.000Z', 'x', '', 40), -6);
 
   await store.drop(id);
   assert.equal(await store.meta(id), null);

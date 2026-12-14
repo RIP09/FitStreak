@@ -1,8 +1,9 @@
 (function () {
   'use strict';
   /* Owner side of the FitStreak chat. One screen lists every thread, the other
-     is the conversation. It polls while it is visible and stops when the tab is
-     hidden, so it costs the free Redis tier as little as possible. */
+     is the conversation, and js/chat-ui.js draws the messages so edit, delete
+     and reactions behave exactly as they do on the visitor page. It polls while
+     it is visible and stops when the tab is hidden. */
 
   var SESSION_KEY = 'fitstreak_owner_session_v1';
   var POLL_MS = 8000;
@@ -33,7 +34,8 @@
   var session = readSession();
   var claim = claimFromUrl();
   var threads = [];
-  var open = null;          // { id, display, lastSeq }
+  var open = null;          // { id, display }
+  var ui = null;            // message renderer for the open thread
   var timer = null;
   var busy = false;
   var unreadSeen = 0;
@@ -64,14 +66,7 @@
     status.setAttribute('data-tone', tone || '');
   }
   function when(iso) {
-    var date = new Date(iso);
-    if (isNaN(date.getTime())) return '';
-    var today = new Date();
-    try {
-      return date.toDateString() === today.toDateString()
-        ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        : date.toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-    } catch (e) { return ''; }
+    return window.FS_CHAT_UI ? window.FS_CHAT_UI.when(iso) : '';
   }
   function preview(text) {
     return String(text).replace(/\s+/g, ' ').trim().slice(0, 90);
@@ -109,6 +104,11 @@
     if (code === 'passphrase_too_short') return 'Use at least 10 characters.';
     if (code === 'chat_unavailable' || code === 'request_failed') return 'The chat server is not reachable right now.';
     if (code === 'too_many_messages') return 'Slow down a moment, then send again.';
+    if (code === 'too_many_changes') return 'Slow down a moment, then try again.';
+    if (code === 'message_deleted') return 'That message was already deleted.';
+    if (code === 'not_your_message') return 'You can only edit your own messages.';
+    if (code === 'message_not_found') return 'That message is no longer in the thread.';
+    if (code === 'invalid_reaction') return 'That reaction is not one of the six FitStreak allows.';
     if (code === 'message_too_long') return 'Replies are limited to 1000 characters.';
     if (code === 'owner_session_required') return 'The session ended. Sign in again.';
     return 'Something went wrong. Try again.';
@@ -188,6 +188,7 @@
     session = '';
     writeSession('');
     open = null;
+    ui = null;
     if (timer) clearInterval(timer);
     timer = null;
     shell.hidden = true;
@@ -294,33 +295,49 @@
       threads = data.threads || [];
       renderThreads();
       announce();
-      /* Only ask for messages when the list says there are new ones, so an idle
-         tab costs one request per tick instead of two. */
-      if (open) {
+      /* Only ask for messages when the list says the thread moved, either a new
+         message or an edit, delete or reaction, so an idle tab costs one request
+         per tick instead of two. */
+      if (open && ui) {
         var row = threads.filter(function (thread) { return thread.id === open.id; })[0];
-        if (row && row.count > open.lastSeq) await pull();
+        if (row && (row.count > ui.lastSeq() || row.rev !== ui.rev())) await pull();
         else if (row) threadSub.textContent = row.count + (row.count === 1 ? ' message' : ' messages') + ' · ' + when(row.at);
       }
     } catch (error) {
-      if (error.status === 401) { session = ''; writeSession(''); shell.hidden = true; gate.hidden = false; showLogin(); say('The session ended. Sign in again.', 'error'); return; }
+      if (error.status === 401) {
+        session = '';
+        writeSession('');
+        shell.hidden = true;
+        gate.hidden = false;
+        showLogin();
+        say('The session ended. Sign in again.', 'error');
+        return;
+      }
       say(explain(error), 'error');
     }
   }
 
+  function messageUI() {
+    if (ui) return ui;
+    ui = window.FS_CHAT_UI.create({
+      log: log,
+      side: 'owner',
+      act: function (action, payload) {
+        return api(Object.assign({ action: action, id: open.id }, payload));
+      },
+      onError: function (error) { say(explain(error), 'error'); }
+    });
+    return ui;
+  }
+
   async function pull() {
     if (!open) return;
-    var data = await api({ action: 'thread', id: open.id, after: open.lastSeq });
+    var messages = messageUI();
+    var data = await api({ action: 'thread', id: open.id, after: messages.lastSeq(), rev: messages.rev() });
     open.display = data.display || open.display;
-    open.count = data.count || 0;
     threadTitle.textContent = open.display;
-    threadSub.textContent = open.count + (open.count === 1 ? ' message' : ' messages') + ' · ' + when(data.at);
-    var fresh = (data.messages || []).filter(function (message) { return message.seq > open.lastSeq; });
-    if (fresh.length) {
-      if (open.lastSeq === 0) log.innerHTML = '';
-      var stick = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
-      fresh.forEach(function (message) { log.appendChild(bubble(message)); open.lastSeq = message.seq; });
-      if (stick) log.scrollTop = log.scrollHeight;
-    }
+    threadSub.textContent = (data.count || 0) + ((data.count || 0) === 1 ? ' message' : ' messages') + ' · ' + when(data.at);
+    messages.hydrate(data);
     if (!log.children.length) {
       var empty = document.createElement('li');
       empty.className = 'fs-owner-empty';
@@ -329,23 +346,11 @@
     }
   }
 
-  function bubble(message) {
-    var item = document.createElement('li');
-    item.className = 'fs-chat-msg ' + (message.f === 'owner' ? 'fs-chat-msg--mine' : 'fs-chat-msg--theirs');
-    var body = document.createElement('p');
-    body.className = 'fs-chat-bubble';
-    body.textContent = message.t;
-    var meta = document.createElement('span');
-    meta.className = 'fs-chat-meta';
-    meta.textContent = (message.f === 'owner' ? 'You · ' : 'User · ') + when(message.at);
-    item.appendChild(body);
-    item.appendChild(meta);
-    return item;
-  }
-
   function select(thread) {
-    open = { id: thread.id, display: thread.display, lastSeq: 0 };
+    open = { id: thread.id, display: thread.display };
     log.innerHTML = '';
+    ui = null;
+    messageUI();
     threadTitle.textContent = thread.display;
     threadSub.textContent = 'Loading…';
     input.disabled = false;
@@ -438,6 +443,7 @@
     backBtn.addEventListener('click', function () {
       document.body.classList.remove('is-thread');
       open = null;
+      ui = null;
       renderThreads();
     });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && session) tick(); });

@@ -81,6 +81,42 @@ try {
   check('the reply reaches the visitor thread', (await phone.evaluate('document.querySelector(".fs-chat-msg--theirs .fs-chat-bubble").textContent')).includes('goal dashboard'));
   await phone.screenshot(shot('user-chat-390-reply.png'));
 
+  /* ---- reactions and edits on the visitor side ---- */
+  await phone.click('[data-seq="1"] .fs-chat-tool');
+  await phone.waitFor('document.querySelector(\'[data-seq="1"] .fs-chat-picker:not([hidden])\')');
+  await phone.click('[data-seq="1"] .fs-chat-emoji');
+  await phone.waitFor('document.querySelector(\'[data-seq="1"] .fs-chat-react\')', 8000);
+  check('the visitor can react to its own message', (await phone.text('[data-seq="1"] .fs-chat-react')).indexOf('\u{1F44D}') === 0);
+
+  await phone.click('[data-seq="1"] .fs-chat-action');
+  await phone.waitFor('document.querySelector(\'[data-seq="1"] .fs-chat-edit textarea\')');
+  await phone.setValue('[data-seq="1"] .fs-chat-edit textarea', 'Namaste, mera weekly goal 300 minutes hai (edit kiya).');
+  await phone.click('[data-seq="1"] .fs-chat-edit button[type="submit"]');
+  await phone.waitFor('(document.querySelector(\'[data-seq="1"] .fs-chat-bubble\')||{}).textContent.indexOf("edit kiya") > 0', 8000);
+  check('the edit is on screen with an edited marker', (await phone.text('[data-seq="1"] .fs-chat-meta')).includes('edited'));
+
+  /* ---- the owner sees both without a reload, and reacts back ---- */
+  await laptop.waitFor('document.querySelector(\'[data-seq="1"] .fs-chat-react\')', 20000);
+  check('the owner sees the visitor reaction without a reload', (await laptop.text('[data-seq="1"] .fs-chat-react')).indexOf('\u{1F44D}') === 0);
+  check('the owner sees the edited text without a reload', (await laptop.text('[data-seq="1"] .fs-chat-bubble')).includes('edit kiya'));
+  check('the owner sees the edited marker', (await laptop.text('[data-seq="1"] .fs-chat-meta')).includes('edited'));
+
+  await laptop.click('[data-seq="1"] .fs-chat-tool');
+  await laptop.waitFor('document.querySelector(\'[data-seq="1"] .fs-chat-picker:not([hidden])\')');
+  await laptop.click('[data-seq="1"] .fs-chat-emoji:nth-of-type(2)');
+  await laptop.waitFor('document.querySelectorAll(\'[data-seq="1"] .fs-chat-react\').length === 2', 8000);
+  check('the owner can add a second reaction', (await laptop.evaluate('document.querySelectorAll(\'[data-seq="1"] .fs-chat-react\').length')) === 2);
+  await phone.waitFor('document.querySelectorAll(\'[data-seq="1"] .fs-chat-react\').length === 2', 15000);
+  check('both reactions reach the visitor', (await phone.evaluate('document.querySelectorAll(\'[data-seq="1"] .fs-chat-react\').length')) === 2);
+
+  await phone.screenshot(shot('user-chat-390-actions.png'));
+  await phone.setViewport(1280, 900);
+  await sleep(350);
+  await phone.screenshot(shot('user-chat-1280-actions.png'));
+  await phone.setViewport(390, 844);
+  await sleep(350);
+  await laptop.screenshot(shot('owner-thread-1280-actions.png'));
+
   /* ---- nothing interactive sits under the accessibility button at 390 ---- */
   async function underButton(browser) {
     return browser.evaluate(`(function () {
@@ -136,6 +172,10 @@ try {
   await laptop.waitFor('document.querySelectorAll(".fs-chat-msg").length > 0', 8000);
   await laptop.screenshot(shot('owner-thread-390.png'));
   check('the phone layout shows one pane at a time', await laptop.evaluate('document.body.classList.contains("is-thread")'));
+  await laptop.click('[data-seq="1"] .fs-chat-tool');
+  await sleep(350);
+  await laptop.screenshot(shot('owner-thread-390-actions.png'));
+  await laptop.click('[data-seq="1"] .fs-chat-tool');
 
   /* ---- the thread is guarded ---- */
   const tampered = await phone.evaluate(`(async function () {
@@ -152,6 +192,21 @@ try {
   check('markup is accepted as text and stored as text (' + injected + ')', injected === 200);
   await phone.waitFor('document.querySelectorAll(".fs-chat-msg--mine").length > 1', 8000);
   check('markup renders as text, not as an element', await phone.evaluate('!document.querySelector(".fs-chat-bubble img")'));
+
+  /* ---- the owner moderates: delete a visitor message, the visitor keeps the place ---- */
+  await phone.setViewport(390, 844);
+  await sleep(300);
+  await laptop.waitFor('document.querySelector(\'[data-seq="3"]\')', 20000);
+  await laptop.evaluate('window.confirm = function () { return true; };');
+  await laptop.click('[data-seq="3"] .fs-chat-tool');
+  await laptop.waitFor('document.querySelector(\'[data-seq="3"] .fs-chat-picker:not([hidden])\')');
+  await laptop.click('[data-seq="3"] .fs-chat-action--danger');
+  await laptop.waitFor('(document.querySelector(\'[data-seq="3"] .fs-chat-bubble\')||{}).textContent === "Message deleted"', 8000);
+  check('the owner can delete a visitor message', (await laptop.text('[data-seq="3"] .fs-chat-bubble')) === 'Message deleted');
+  await phone.waitFor('(document.querySelector(\'[data-seq="3"] .fs-chat-bubble\')||{}).textContent === "Message deleted"', 20000);
+  check('the visitor sees the placeholder, not a gap', (await phone.text('[data-seq="3"] .fs-chat-bubble')) === 'Message deleted');
+  check('the deleted message keeps its order', (await phone.evaluate('Array.from(document.querySelectorAll(".fs-chat-msg")).map(function (n) { return n.getAttribute("data-seq"); }).join(",")')) === '1,2,3');
+  await phone.screenshot(shot('user-chat-390-deleted.png'));
 
   check('no console errors on the visitor page: ' + JSON.stringify(phone.errors), phone.errors.length === 0);
   check('no console errors on the owner page: ' + JSON.stringify(laptop.errors), laptop.errors.length === 0);

@@ -270,6 +270,13 @@ last 300 messages and older ones drop off. **Delete this thread** removes the th
 and its notification registration. Clearing site data removes the browser's key, and the old thread
 is then no longer reachable from that browser.
 
+**Message actions:** each message can be edited by whoever wrote it (the other side sees an "edited"
+time), deleted (the text goes and a placeholder keeps its place in the thread, and the owner may
+delete any message in any thread as the moderation path), and reacted to with one of six fixed
+emoji, one per person per message, tapping the same emoji again to remove it. Edits, deletes and
+reactions reach the other side on its next poll without a reload, and share a limit of 40 changes a
+minute per thread.
+
 **Owner side:** `owner/OwnerChat.html` is a separate app that lists every thread with unread counts
 and answers in one click. It is not linked from the app, it is marked `noindex`, and it asks for no
 account: a passphrase the owner sets once, stored as a salted scrypt hash, with a session token

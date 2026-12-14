@@ -44,8 +44,9 @@ export function memoryStore() {
       if (bump('m:' + id) > limits.minute) return -3;
       if (bump('d:' + id) > limits.day) return -4;
       meta.n = (meta.n || 0) + 1;
+      meta.rev = (meta.rev || 0) + 1;
       const list = lists.get(id) || [];
-      list.push({ seq: meta.n, f: from, t: text, at });
+      list.push({ seq: meta.n, f: from, t: text, at, u: meta.rev });
       while (list.length > KEEP) list.shift();
       lists.set(id, list);
       meta.at = at;
@@ -54,6 +55,41 @@ export function memoryStore() {
       if (from === 'user') meta.uo = (meta.uo || 0) + 1;
       else meta.ur = (meta.ur || 0) + 1;
       return meta.n;
+    },
+    async patch(id, tokHash, op, seq, actor, at, text, emoji, limit) {
+      const meta = threads.get(id);
+      if (!meta) return -1;
+      if (meta.tok !== tokHash) return -2;
+      if (bump('p:' + id) > limit) return -3;
+      const list = lists.get(id) || [];
+      const message = list.find(entry => entry.seq === seq);
+      if (!message) return -6;
+      if (message.d) return -4;
+      if (op === 'edit') {
+        if (message.f !== actor) return -5;
+        message.t = text;
+        message.e = at;
+      } else if (op === 'delete') {
+        if (actor !== 'owner' && message.f !== actor) return -5;
+        message.d = at;
+        message.t = '';
+        delete message.r;
+      } else if (op === 'react') {
+        const reactions = message.r || {};
+        const had = Array.isArray(reactions[emoji]) && reactions[emoji].indexOf(actor) >= 0;
+        Object.keys(reactions).forEach(key => {
+          reactions[key] = reactions[key].filter(person => person !== actor);
+          if (!reactions[key].length) delete reactions[key];
+        });
+        if (!had) reactions[emoji] = (reactions[emoji] || []).concat(actor);
+        message.r = reactions;
+      } else {
+        return -7;
+      }
+      meta.rev = (meta.rev || 0) + 1;
+      message.u = meta.rev;
+      if (seq === (meta.n || 0)) meta.last = message.d ? 'Message deleted' : message.t;
+      return JSON.stringify(message);
     },
     async save(id, meta) {
       threads.set(id, { ...meta });

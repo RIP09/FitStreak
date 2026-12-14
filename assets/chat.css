@@ -210,6 +210,149 @@
   background: var(--fs-surface-low);
 }
 
+/* message actions: reactions, the picker, and the inline edit form */
+
+.fs-chat-reacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.fs-chat-react {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-outline);
+  background: var(--fs-surface);
+  color: var(--fs-on-surface);
+  font-family: var(--fs-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.fs-chat-react.is-mine {
+  border-color: var(--fs-primary);
+  background: var(--fs-primary-soft);
+  color: var(--fs-primary);
+}
+
+.fs-chat-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 1px;
+}
+
+.fs-chat-tool {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fs-on-surface-variant);
+  font-size: 12px;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 8px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.fs-chat-tool:hover,
+.fs-chat-tool[aria-expanded="true"] {
+  background: var(--fs-surface-high);
+  color: var(--fs-on-surface);
+}
+
+.fs-chat-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--fs-outline);
+  border-radius: 12px;
+  background: var(--fs-surface);
+  box-shadow: 0 8px 20px rgba(6, 30, 20, .12);
+}
+
+.fs-chat-picker[hidden] { display: none; }
+
+.fs-chat-emoji {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fs-chat-emoji:hover { background: var(--fs-surface-low); }
+
+.fs-chat-action {
+  border: 1px solid var(--fs-outline);
+  background: var(--fs-surface-low);
+  color: var(--fs-on-surface);
+  font-family: var(--fs-body);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.fs-chat-action--danger {
+  color: var(--fs-tertiary);
+  border-color: var(--fs-tertiary);
+}
+
+.fs-chat-bubble--gone,
+.fs-chat-msg--mine .fs-chat-bubble--gone {
+  font-style: italic;
+  color: var(--fs-on-surface-variant);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--fs-outline);
+}
+
+.fs-chat-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 210px;
+}
+
+.fs-chat-edit textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--fs-primary);
+  background: var(--fs-surface);
+  color: var(--fs-on-surface);
+  font-family: var(--fs-body);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.fs-chat-edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fs-chat-edit-actions .fs-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+/* an open picker needs the room its six emoji and two buttons take */
+.fs-chat-msg:has(.fs-chat-picker:not([hidden])) { max-width: 100%; }
+
 /* ---------- owner app ---------- */
 
 .fs-owner {
