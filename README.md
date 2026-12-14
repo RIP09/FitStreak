@@ -277,6 +277,14 @@ emoji, one per person per message, tapping the same emoji again to remove it. Ed
 reactions reach the other side on its next poll without a reload, and share a limit of 40 changes a
 minute per thread.
 
+**Presence:** the visitor sees one dot for the owner in the thread header, and the owner sees one
+per thread row and in the open thread, green while the other side's page has talked to the server
+in the last 30 seconds and grey otherwise. Each side stamps a last-seen time, written at most once
+every 15 seconds so a five second poll does not turn into a write on every poll; the owner's stamp
+is one short-lived key, the visitor's lives on the thread record. Nothing has to be cleared: a page
+that stops polling goes grey on its own, and a stamp that cannot be read is treated as offline
+rather than failing the poll.
+
 **Owner side:** `owner/OwnerChat.html` is a separate app that lists every thread with unread counts
 and answers in one click. It is not linked from the app, it is marked `noindex`, and it asks for no
 account: a passphrase the owner sets once, stored as a salted scrypt hash, with a session token
