@@ -30,6 +30,7 @@
   var notifyBtn = document.getElementById('owner-notify');
   var logoutBtn = document.getElementById('owner-logout');
   var backBtn = document.getElementById('owner-back');
+  var presenceLine = document.getElementById('owner-presence');
 
   var session = readSession();
   var claim = claimFromUrl();
@@ -70,6 +71,28 @@
   }
   function preview(text) {
     return String(text).replace(/\s+/g, ' ').trim().slice(0, 90);
+  }
+
+  /* One dot per thread row and one in the open thread's header: green while
+     that visitor's page has been talking to the server in the last half minute. */
+  function paintPresence(online) {
+    if (!presenceLine) return;
+    presenceLine.hidden = false;
+    presenceLine.setAttribute('data-state', online ? 'online' : 'offline');
+    presenceLine.setAttribute('aria-label', online ? 'User is online' : 'User is offline');
+    presenceLine.setAttribute('title', online ? 'User is online' : 'User is offline');
+    var label = presenceLine.querySelector('.fs-presence-text');
+    if (label) label.textContent = online ? 'Online' : 'Offline';
+  }
+
+  function clearPresence() {
+    if (!presenceLine) return;
+    presenceLine.hidden = true;
+    presenceLine.setAttribute('data-state', 'unknown');
+    presenceLine.removeAttribute('aria-label');
+    presenceLine.removeAttribute('title');
+    var label = presenceLine.querySelector('.fs-presence-text');
+    if (label) label.textContent = '';
   }
 
   async function api(body) {
@@ -189,6 +212,7 @@
     writeSession('');
     open = null;
     ui = null;
+    clearPresence();
     if (timer) clearInterval(timer);
     timer = null;
     shell.hidden = true;
@@ -231,6 +255,16 @@
       avatar.setAttribute('aria-hidden', 'true');
       avatar.textContent = 'U';
 
+      var avatarWrap = document.createElement('span');
+      avatarWrap.className = 'fs-owner-avatar-wrap';
+      avatarWrap.appendChild(avatar);
+      var dot = document.createElement('span');
+      dot.className = 'fs-dot fs-dot--avatar';
+      dot.setAttribute('data-state', thread.online ? 'online' : 'offline');
+      dot.setAttribute('aria-label', thread.online ? 'User online' : 'User offline');
+      dot.setAttribute('title', thread.online ? 'User online' : 'User offline');
+      avatarWrap.appendChild(dot);
+
       var main = document.createElement('span');
       main.className = 'fs-owner-item-main';
       var top = document.createElement('span');
@@ -249,7 +283,7 @@
       main.appendChild(top);
       main.appendChild(previewLine);
 
-      button.appendChild(avatar);
+      button.appendChild(avatarWrap);
       button.appendChild(main);
       if (thread.unread) {
         var badge = document.createElement('span');
@@ -336,6 +370,7 @@
     var data = await api({ action: 'thread', id: open.id, after: messages.lastSeq(), rev: messages.rev() });
     open.display = data.display || open.display;
     threadTitle.textContent = open.display;
+    if (typeof data.online === 'boolean') paintPresence(data.online);
     threadSub.textContent = (data.count || 0) + ((data.count || 0) === 1 ? ' message' : ' messages') + ' · ' + when(data.at);
     messages.hydrate(data);
     if (!log.children.length) {
@@ -356,6 +391,7 @@
     input.disabled = false;
     sendBtn.disabled = false;
     document.body.classList.add('is-thread');
+    clearPresence();
     renderThreads();
     pull().catch(function (error) { say(explain(error), 'error'); });
     input.focus();
@@ -444,6 +480,9 @@
       document.body.classList.remove('is-thread');
       open = null;
       ui = null;
+      clearPresence();
+      threadTitle.textContent = 'Select a thread';
+      threadSub.textContent = 'Every thread opened in FitStreak shows up here.';
       renderThreads();
     });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && session) tick(); });

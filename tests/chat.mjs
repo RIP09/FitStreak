@@ -520,3 +520,59 @@ test('the store uses the keys and argument order the Lua scripts expect', async 
   assert(history.includes('EVAL'));
   assert(history.includes('LRANGE'));
 }));
+
+test('presence: each side sees the other online, and a stale stamp reads offline', async () => {
+  let clock = new Date('2026-12-14T09:00:00.000Z');
+  const w = world({ now: () => clock });
+  const thread = await openThread(w);
+  const token = await signedInOwner(w);
+  const auth = { ...browserHeaders, authorization: 'Bearer ' + token };
+  const poll = () => call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 0 });
+
+  /* Nobody has been seen yet: the visitor's dot starts grey. */
+  assert.equal((await poll()).body.online, false, 'a missing owner stamp is offline');
+
+  /* The owner opening his app is his activity. */
+  const listed = await call(w.owner, 'POST', auth, { action: 'threads' });
+  assert.equal(listed.body.threads[0].online, true, 'the visitor polled a moment ago');
+  assert.equal((await poll()).body.online, true, 'the owner app polled a moment ago');
+
+  /* The visitor stamp is written at most once every 15 seconds. */
+  const stamped = await w.store.meta(thread.threadId);
+  assert.equal(typeof stamped.su, 'string');
+  clock = new Date(clock.getTime() + 5000);
+  await poll();
+  assert.equal((await w.store.meta(thread.threadId)).sun, stamped.sun, 'a second poll 5s later writes nothing');
+  clock = new Date(clock.getTime() + 20000);
+  await poll();
+  assert.ok((await w.store.meta(thread.threadId)).sun > stamped.sun, '25s later the stamp moves');
+
+  /* Each side going quiet turns the other's dot grey, with nothing to clear. */
+  clock = new Date(clock.getTime() + 31000);
+  const quietVisitor = await call(w.user, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 0 });
+  assert.equal(quietVisitor.body.online, false, 'the owner has not been seen for over 30s');
+  assert.equal((await call(w.owner, 'POST', auth, { action: 'threads' })).body.threads[0].online, true, 'that poll just stamped the visitor');
+
+  clock = new Date(clock.getTime() + 31000);
+  assert.equal((await call(w.owner, 'POST', auth, { action: 'threads' })).body.threads[0].online, false, 'the visitor has not been seen for over 30s');
+
+  /* The open thread carries the same fact as the list. */
+  assert.equal((await call(w.owner, 'POST', auth, { action: 'thread', id: thread.threadId, after: 0 })).body.online, false);
+  clock = new Date(clock.getTime() + 1000);
+  await poll();
+  assert.equal((await call(w.owner, 'POST', auth, { action: 'thread', id: thread.threadId, after: 0 })).body.online, true);
+});
+
+test('presence never blocks a poll when the owner stamp cannot be read', async () => {
+  const w = world();
+  const thread = await openThread(w);
+  await call(w.user, 'POST', browserHeaders, { action: 'send', threadId: thread.threadId, token: thread.token, text: 'still works' });
+  const brokenSeen = user({
+    env,
+    getStore: () => ({ ...w.store, ownerSeenAt: async () => { throw new Error('read down'); } })
+  });
+  const polled = await call(brokenSeen, 'POST', browserHeaders, { action: 'poll', threadId: thread.threadId, token: thread.token, after: 0 });
+  assert.equal(polled.status, 200);
+  assert.equal(polled.body.online, false);
+  assert.equal(polled.body.messages.length, 1, 'the messages still arrive');
+});

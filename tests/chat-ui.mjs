@@ -48,6 +48,13 @@ try {
   const threadLine = await phone.text('#fs-chat-id');
   check('a thread id is shown: ' + threadLine, /^Thread FS-[A-Z0-9]{6}$/.test(threadLine));
   check('the state line says Live', (await phone.text('#fs-chat-state')) === 'Live');
+
+  /* ---- presence, before the owner app has ever been opened ---- */
+  await phone.waitFor('!document.getElementById("fs-chat-presence").hidden', 12000);
+  check('the visitor header shows a grey dot while the owner is away',
+    (await phone.evaluate('document.getElementById("fs-chat-presence").getAttribute("data-state")')) === 'offline');
+  check('the grey dot says Offline', (await phone.text('#fs-chat-presence .fs-presence-text')) === 'Offline');
+  await phone.screenshot(shot('presence-user-390-offline.png'));
   await phone.screenshot(shot('user-chat-390.png'));
 
   /* ---- owner, laptop: claim, see the thread, reply ---- */
@@ -75,6 +82,25 @@ try {
   await laptop.waitFor('document.querySelectorAll(".fs-chat-msg--mine").length > 0', 8000);
   check('the reply is in the owner thread', (await laptop.evaluate('document.querySelector(".fs-chat-msg--mine .fs-chat-bubble").textContent')).includes('goal dashboard'));
   await laptop.screenshot(shot('owner-thread-1280.png'));
+
+  /* ---- presence, both sides open ---- */
+  await laptop.waitFor('document.querySelector(\'.fs-owner-item .fs-dot[data-state="online"]\')', 15000);
+  check('the owner list shows a green dot for the open visitor page',
+    await laptop.evaluate('!!document.querySelector(\'.fs-owner-item .fs-dot[data-state="online"]\')'));
+  check('the row dot is labelled for a screen reader',
+    (await laptop.evaluate('document.querySelector(".fs-owner-item .fs-dot").getAttribute("aria-label")')) === 'User online');
+  await laptop.screenshot(shot('presence-owner-1280.png'));
+
+  await phone.waitFor('document.getElementById("fs-chat-presence").getAttribute("data-state") === "online"', 15000);
+  check('the visitor header turns green once the owner is in the app', true);
+  check('the green dot says Online', (await phone.text('#fs-chat-presence .fs-presence-text')) === 'Online');
+  await phone.screenshot(shot('presence-user-390.png'));
+
+  await laptop.click('.fs-owner-item');
+  await laptop.waitFor('document.getElementById("owner-presence").getAttribute("data-state") === "online"', 15000);
+  check('the open thread header shows the visitor online',
+    (await laptop.evaluate('document.getElementById("owner-presence").getAttribute("data-state")')) === 'online');
+  await laptop.screenshot(shot('presence-owner-thread-1280.png'));
 
   /* ---- the reply reaches the visitor by polling ---- */
   await phone.waitFor('document.querySelectorAll(".fs-chat-msg--theirs").length > 0', 12000);
@@ -207,6 +233,21 @@ try {
   check('the visitor sees the placeholder, not a gap', (await phone.text('[data-seq="3"] .fs-chat-bubble')) === 'Message deleted');
   check('the deleted message keeps its order', (await phone.evaluate('Array.from(document.querySelectorAll(".fs-chat-msg")).map(function (n) { return n.getAttribute("data-seq"); }).join(",")')) === '1,2,3');
   await phone.screenshot(shot('user-chat-390-deleted.png'));
+
+  /* ---- presence: a page that stops polling fades to grey on its own ---- */
+  await phone.goto('about:blank');
+  const only = [...store.threads.values()][0];
+  only.sun = 0;
+  only.su = new Date(Date.now() - 120000).toISOString();
+  await laptop.waitFor('document.querySelector(\'.fs-owner-item .fs-dot[data-state="offline"]\')', 20000);
+  check('the owner row goes grey once the visitor stops polling',
+    await laptop.evaluate('!!document.querySelector(\'.fs-owner-item .fs-dot[data-state="offline"]\')'));
+  await laptop.setViewport(1280, 900);
+  await sleep(400);
+  await laptop.screenshot(shot('presence-owner-1280-offline.png'));
+  await laptop.setViewport(390, 844);
+  await sleep(400);
+  await laptop.screenshot(shot('presence-owner-390-offline.png'));
 
   check('no console errors on the visitor page: ' + JSON.stringify(phone.errors), phone.errors.length === 0);
   check('no console errors on the owner page: ' + JSON.stringify(laptop.errors), laptop.errors.length === 0);

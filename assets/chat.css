@@ -678,3 +678,62 @@
   .fs-chat-page-title p { display: none; }
   .fs-chat-page-title h1 { font-size: 15px; }
 }
+
+/* Presence: one small dot per side. Green while the other person's page has
+   been talking to the server in the last half minute, grey otherwise. */
+.fs-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #9aa5a0;
+  flex: 0 0 auto;
+}
+.fs-dot[data-state="online"],
+.fs-chat-presence[data-state="online"] .fs-dot { background: #16a34a; }
+.dark .fs-dot[data-state="online"],
+.dark .fs-chat-presence[data-state="online"] .fs-dot { background: #34d399; }
+
+.fs-chat-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  font-family: var(--fs-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: var(--fs-on-surface-variant);
+  vertical-align: middle;
+}
+.fs-chat-presence[data-state="online"] .fs-dot { box-shadow: 0 0 0 2px rgba(22, 163, 74, .18); }
+.fs-chat-presence[data-state="online"] .fs-presence-text { color: #15803d; }
+.dark .fs-chat-presence[data-state="online"] .fs-dot { box-shadow: 0 0 0 2px rgba(52, 211, 153, .22); }
+.dark .fs-chat-presence[data-state="online"] .fs-presence-text { color: #6ee7b7; }
+
+.fs-owner-head-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+/* The dot rides on the thread-id line, where a phone has room for it. */
+.fs-chat-who p.fs-chat-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fs-owner-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+.fs-dot--avatar {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  box-shadow: 0 0 0 2px var(--fs-surface);
+}
+.fs-owner-item.is-active .fs-dot--avatar { box-shadow: 0 0 0 2px var(--fs-primary-soft); }

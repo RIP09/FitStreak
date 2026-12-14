@@ -19,6 +19,7 @@
   var stateLine = document.getElementById('fs-chat-state');
   var notifyBtn = document.getElementById('fs-chat-notify');
   var forgetBtn = document.getElementById('fs-chat-forget');
+  var presenceLine = document.getElementById('fs-chat-presence');
 
   var thread = read();
   var timer = null;
@@ -51,6 +52,28 @@
   }
   function preview(text) {
     return String(text).replace(/\s+/g, ' ').trim().slice(0, 90);
+  }
+
+  /* The dot only appears once the server has answered, so it never claims
+     "offline" before anything has been checked. */
+  function paintPresence(online) {
+    if (!presenceLine) return;
+    presenceLine.hidden = false;
+    presenceLine.setAttribute('data-state', online ? 'online' : 'offline');
+    presenceLine.setAttribute('aria-label', online ? 'Owner is online' : 'Owner is offline');
+    presenceLine.setAttribute('title', online ? 'Owner is online' : 'Owner is offline');
+    var label = presenceLine.querySelector('.fs-presence-text');
+    if (label) label.textContent = online ? 'Online' : 'Offline';
+  }
+
+  function clearPresence() {
+    if (!presenceLine) return;
+    presenceLine.hidden = true;
+    presenceLine.setAttribute('data-state', 'unknown');
+    presenceLine.removeAttribute('aria-label');
+    presenceLine.removeAttribute('title');
+    var label = presenceLine.querySelector('.fs-presence-text');
+    if (label) label.textContent = '';
   }
   function when(iso) {
     return window.FS_CHAT_UI ? window.FS_CHAT_UI.when(iso) : '';
@@ -180,6 +203,7 @@
         idLine.textContent = 'Thread ' + data.display;
       }
       paintNotify(Boolean(data.notify));
+      if (typeof data.online === 'boolean') paintPresence(data.online);
       if (replies && (document.hidden || !document.hasFocus())) ring(replies);
     } catch (error) {
       setState('Offline', 'offline');
@@ -286,6 +310,7 @@
       log.appendChild(fresh);
       if (countLine) countLine.hidden = true;
       paintNotify(false);
+      clearPresence();
       showThread();
       busy = false;
     }

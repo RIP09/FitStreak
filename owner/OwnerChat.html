@@ -52,7 +52,10 @@
       <header class="fs-owner-head">
         <button type="button" class="fs-owner-back" id="owner-back" aria-label="Back to threads">&#8592;</button>
         <div>
-          <h2 id="owner-thread-title">Select a thread</h2>
+          <div class="fs-owner-head-line">
+            <h2 id="owner-thread-title">Select a thread</h2>
+            <span class="fs-chat-presence" id="owner-presence" data-state="unknown" hidden><span class="fs-dot" aria-hidden="true"></span><span class="fs-presence-text"></span></span>
+          </div>
           <p id="owner-thread-sub">Every thread opened in FitStreak shows up here.</p>
         </div>
       </header>

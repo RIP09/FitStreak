@@ -1,4 +1,4 @@
-import { CAPACITY, KEEP } from '../lib/chat-store.js';
+import { CAPACITY, KEEP, ONLINE_MS, SEEN_WRITE_MS } from '../lib/chat-store.js';
 
 /* In-memory stand-in for lib/chat-store.js, used by the route tests and by the
    local server the browser test drives. Same method names, same return codes,
@@ -10,6 +10,7 @@ export function memoryStore() {
   const ownerSubs = new Map();
   const counters = new Map();
   let owner = null;
+  let ownerSeen = 0;
 
   const bump = key => {
     const next = (counters.get(key) || 0) + 1;
@@ -97,6 +98,23 @@ export function memoryStore() {
     async drop(id) {
       threads.delete(id);
       lists.delete(id);
+    },
+    async touchUserSeen(id, tokHash, nowMs, at) {
+      const meta = threads.get(id);
+      if (!meta) return -1;
+      if (meta.tok !== tokHash) return -2;
+      if (nowMs - (meta.sun || 0) < SEEN_WRITE_MS) return 0;
+      meta.sun = nowMs;
+      meta.su = at;
+      return 1;
+    },
+    async touchOwnerSeen(nowMs) {
+      if (ownerSeen && nowMs - ownerSeen < ONLINE_MS) return 0;
+      ownerSeen = nowMs;
+      return 1;
+    },
+    async ownerSeenAt() {
+      return ownerSeen;
     },
     async ownerRecord() {
       return owner ? { ...owner } : null;
